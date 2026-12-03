@@ -16,7 +16,7 @@ export default function HomePage() {
   const [hlIdx, setHlIdx] = useState(0)
   const [hlVisible, setHlVisible] = useState(true)
   const highlights = [
-    { tag: 'FlairX', text: 'Cut recruiter screening time by 75% (2 hr → 30 min)' },
+    { tag: 'FlairX · Shipped', text: 'Résumé batch 2 hrs → 30 min · 130 hires' },
     { tag: 'Meridian · Concept', text: 'Surfaced portfolio risk in 30 sec, down from 40 min' },
     { tag: 'Lovable Hackathon', text: 'Finalist, shipped a full AI product in 48h' },
   ]
@@ -44,14 +44,17 @@ export default function HomePage() {
     previewRef.current?.classList.remove('on')
   }
   useEffect(() => {
-    const id = setInterval(() => {
-      setHlVisible(false)
-      setTimeout(() => {
-        setHlIdx(i => (i + 1) % 3)
-        setHlVisible(true)
-      }, 300)
-    }, 3200)
-    return () => clearInterval(id)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!reduced) {
+      const id = setInterval(() => {
+        setHlVisible(false)
+        setTimeout(() => {
+          setHlIdx(i => (i + 1) % 3)
+          setHlVisible(true)
+        }, 300)
+      }, 3200)
+      return () => clearInterval(id)
+    }
   }, [])
 
   useEffect(() => {
@@ -60,33 +63,6 @@ export default function HomePage() {
     // Respect reduced motion: start the skill marquees paused (WCAG 2.3.3).
     if (reduceMotion) setMarqueePaused(true)
 
-    /* ── cursor sticker trail (hero only) — skipped under reduced motion,
-       same as every other animated bit of this page. */
-    const stickers = ['☕','🎨','🏔️','🐶','🧁','🥾','🎙️','🪨','🎧','🌸','✦']
-    let idx = 0, lastX: number | null = null, lastY: number | null = null
-    const GAP = 78, MAX = 14
-    const spawn = (x: number, y: number) => {
-      if (reduceMotion) return
-      const el = document.createElement('div')
-      el.className = 'trail'
-      el.textContent = stickers[idx % stickers.length]; idx++
-      el.style.left = x + 'px'; el.style.top = y + 'px'
-      el.style.setProperty('--rot', (((idx * 47) % 20) - 10) + 'deg')
-      host.appendChild(el)
-      requestAnimationFrame(() => el.classList.add('show'))
-      setTimeout(() => { el.classList.remove('show'); el.classList.add('hide') }, 500)
-      setTimeout(() => el.remove(), 1030)
-      const live = host.querySelectorAll('.trail')
-      if (live.length > MAX) live[0].remove()
-    }
-    const seamEl = document.querySelector('.home-v2 .seam') as HTMLElement | null
-    const onMove = (e: PointerEvent) => {
-      if (seamEl && e.clientY >= seamEl.getBoundingClientRect().top) { lastX = e.clientX; lastY = e.clientY; return }
-      if (lastX == null || lastY == null) { lastX = e.clientX; lastY = e.clientY; spawn(e.clientX, e.clientY); return }
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < GAP) return
-      lastX = e.clientX; lastY = e.clientY; spawn(e.clientX, e.clientY)
-    }
-    window.addEventListener('pointermove', onMove)
 
     /* ── skill marquee + highlight ── */
     type Item = { t: string; fun?: number; href?: string }
@@ -194,7 +170,6 @@ export default function HomePage() {
     }
 
     return () => {
-      window.removeEventListener('pointermove', onMove)
       window.clearInterval(intervalId)
       revealIOs.forEach(io => io.disconnect())
       revealedEls.forEach(el => { el.style.opacity = ''; el.style.translate = ''; el.style.transition = '' })
@@ -202,7 +177,6 @@ export default function HomePage() {
       refill?.removeEventListener('click', onRefill)
       if (rowAEl) rowAEl.innerHTML = ''
       if (rowBEl) rowBEl.innerHTML = ''
-      document.querySelectorAll('.home-v2 .trail').forEach(el => el.remove())
     }
   }, [])
 
@@ -223,7 +197,6 @@ export default function HomePage() {
             <div className={`navlinks${menuOpen ? ' open' : ''}`}>
               <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
               <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-              <Link href="/recruiters" className="only-mobile" onClick={() => setMenuOpen(false)}>See if we&rsquo;re a match ↗</Link>
             </div>
             <a href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'flex', alignItems: 'center', color: '#002448', opacity: 0.7, transition: 'opacity 0.15s', flexShrink: 0 }} onMouseEnter={e => (e.currentTarget.style.opacity='1')} onMouseLeave={e => (e.currentTarget.style.opacity='0.7')}>
               <HugeiconsIcon icon={Linkedin01FreeIcons} size={22} color="currentColor" strokeWidth={1.5} />
@@ -259,7 +232,6 @@ export default function HomePage() {
               <span className="lbl">Previously in</span>
               <span className="p">Fintech</span><span className="p">AI</span><span className="p">SaaS</span>
             </div>
-            <p className="hint">move your cursor, a little trail of me ✦</p>
           </div>
         </div>
 
@@ -279,7 +251,7 @@ export default function HomePage() {
             <Link className="pc" href="/projects/flairx">
               <div className="pc-img pc-img-fx">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg" alt="FlairX upload flow — Upload your Talent Pool screen" style={{width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',borderRadius:'inherit'}} />
+                <img src="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg" alt="FlairX upload flow — Upload your Talent Pool screen" loading="lazy" style={{width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',borderRadius:'inherit'}} />
               </div>
               <div className="pc-body">
                 <div className="pc-details-inner">
@@ -291,6 +263,27 @@ export default function HomePage() {
                     <div className="pc-bullet"><span className="pc-bullet-icon pc-check-fx">✓</span>130 hires sourced through the new flow in 6 months</div>
                   </div>
                   <div className="pc-tags"><span className="pc-tag">B2B</span><span className="pc-tag">SaaS</span><span className="pc-tag">AI Workflows</span></div>
+                </div>
+                <div className="pc-cta">View case study →</div>
+              </div>
+            </Link>
+
+            {/* Trinner */}
+            <Link className="pc" href="/projects/trinner">
+              <div className="pc-img pc-img-tr">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/projects/trinner/trinner-thumb.png" alt="Trinner group road trip planner screens" loading="lazy" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',borderRadius:'inherit'}} />
+              </div>
+              <div className="pc-body">
+                <div className="pc-details-inner">
+                  <div className="pc-eye pc-eye-tr">Product Design · Trinner · 2026</div>
+                  <div className="pc-title">Planning group road trips without losing the plan</div>
+                  <div className="pc-desc">A group road-trip planner for the US, designed from the first survey to the live product.</div>
+                  <div className="pc-bullets">
+                    <div className="pc-bullet"><span className="pc-bullet-icon pc-check-tr">✓</span>Designed end to end, now live as a website and an app</div>
+                    <div className="pc-bullet"><span className="pc-bullet-icon pc-check-tr">✓</span>Survey-driven to 38 screens — 94% of participants planned trips in group chats</div>
+                  </div>
+                  <div className="pc-tags"><span className="pc-tag">Consumer</span><span className="pc-tag">Travel</span><span className="pc-tag">Zero to one</span></div>
                 </div>
                 <div className="pc-cta">View case study →</div>
               </div>
@@ -335,7 +328,7 @@ export default function HomePage() {
             <Link className="pc" href="/projects/fireside">
               <div className="pc-img pc-img-fs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/projects/fireside/exhibit-in-use.png" alt="Fireside physical terrain table with neon topographic lighting and iPad" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',borderRadius:'inherit'}} />
+                <img src="/projects/fireside/exhibit-in-use.png" alt="Fireside physical terrain table with neon topographic lighting and iPad" loading="lazy" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',borderRadius:'inherit'}} />
               </div>
               <div className="pc-body">
                 <div className="pc-details-inner">
@@ -367,7 +360,7 @@ export default function HomePage() {
           <div className="a-bento">
             <div className="a-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/sanjana-hero.png" alt="Sanjana Gangishetty"
+              <img src="/images/sanjana-hero.png" alt="Sanjana Gangishetty" loading="lazy"
                 onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/sanjana.jpg' }} />
             </div>
             <div className="a-story-card">
@@ -405,7 +398,6 @@ export default function HomePage() {
         <div className="wrap">
           <div className="foot-left">
             <p className="eyebrow2">Let&apos;s connect</p>
-            <h3>Let&apos;s talk.</h3>
             <div className="cta-row">
               <a className="btn btn-solid" href="mailto:gangishettysanjana084@gmail.com">Email me →</a>
               <a className="btn btn-ghost" href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>

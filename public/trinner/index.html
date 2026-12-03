@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trinner · Planning group road trips without losing the plan · Sanjana Gangishetty</title>
+<meta name="description" content="Case study: designing Trinner, a group road-trip planner for the US, from research to the live product.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --alt:#FAFAF8; --text:#3D4B6B; --head:#1c2a3a; --muted:#5F6F82; --faint:#6F7F92;
+  --line:rgba(61,75,107,.10); --coral:#E8A09A; --cool:#C5C9E8; --dark:#3D4B6B; --case:#CC3A25;
+  --font-head:"Cabinet Grotesk","Outfit",sans-serif; --font-body:"Satoshi","DM Sans",sans-serif; --font-accent:"Instrument Serif",Georgia,serif;
+  --fs-1:12px; --fs-2:14px; --fs-3:16px; --fs-4:18px; --fs-5:20px; --fs-6:24px; --fs-7:28px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-11:44px; --s-12:48px; --s-18:72px;
+  --pad:clamp(20px,5vw,40px); --gap:clamp(64px,8vw,112px); --sec:clamp(56px,6vw,96px);
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --d:200ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--s-4)}
+body{font-family:var(--font-body);font-size:var(--fs-3);line-height:1.7;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--font-head);color:var(--head);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+h3{font-weight:500}
+::selection{background:var(--coral);color:var(--head)}
+a,button,summary{transition:background var(--d) var(--ease-out),color var(--d) var(--ease-out),border-color var(--d) var(--ease-out),opacity var(--d) var(--ease-out)}
+.kick{font-size:var(--fs-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kick b{color:var(--case);font-weight:700}
+.skip{position:absolute;left:var(--s-3);top:-60px;z-index:60;background:var(--head);color:#fff;padding:var(--s-3) var(--s-4);border-radius:var(--s-3);font-weight:700;text-decoration:none}
+.skip:focus{top:var(--s-3)}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-1) var(--pad);max-width:1200px;margin:0 auto;font-size:var(--fs-2)}
+.in-iframe nav.top{display:none}
+nav.top .l{display:inline-flex;align-items:center;min-height:var(--s-11);font-family:var(--font-head);font-weight:700;font-size:var(--fs-4);color:var(--head);text-decoration:none}
+nav.top .r{display:flex;gap:var(--s-2);flex-wrap:wrap}
+nav.top .r a{display:inline-flex;align-items:center;min-height:var(--s-11);padding:0 var(--s-2);text-decoration:none;color:var(--head);font-weight:500}
+.back{display:inline-flex;align-items:center;min-height:var(--s-11);margin:var(--s-1) 0 var(--s-4);font-size:var(--fs-3);text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--head)}
+.trailer{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#F7F5EF}
+.trailer video{width:100%;aspect-ratio:16/9;max-height:min(46vh,440px);object-fit:contain;background:#F7F5EF}
+.snd{position:absolute;right:var(--s-4);top:var(--s-4);border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--head);font:700 var(--fs-2) var(--font-body);border-radius:99px;padding:var(--s-2) var(--s-4);min-height:var(--s-11);cursor:pointer}
+.tcap{font-size:var(--fs-2);color:var(--text);font-weight:600;margin-top:var(--s-2)}
+.tcap a{display:inline-block;padding:var(--s-4) var(--s-1);margin:calc(-1*var(--s-4)) 0}
+.hero{padding:var(--s-5) 0 var(--gap)}
+.badge{display:inline-block;margin-left:var(--s-3);font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--case);color:var(--case);border-radius:99px;padding:var(--s-1) var(--s-3);vertical-align:middle}
+.hero h1{font-size:clamp(26px,3.1vw,34px);margin:var(--s-4) 0;max-width:none}
+@media (min-width:761px){.hero h1{white-space:nowrap}}
+.hero .intro{font-size:clamp(18px,2vw,20px);max-width:58ch}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s-4) 0;margin:var(--s-8) 0 40px}
+.meta span{display:block;font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.meta p{font-size:var(--fs-3);color:var(--head);font-weight:500}
+.owned h2{font-size:clamp(24px,2.6vw,30px);margin:var(--s-2) 0 var(--s-4)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+.tile{border:1px solid var(--line);border-radius:16px;padding:var(--s-4);background:#fff}
+.tile i{font-style:normal;font-family:var(--font-head);font-weight:700;color:var(--case);font-size:var(--fs-3)}
+.tile h3{font-size:var(--fs-4);margin:var(--s-1) 0}
+.tile p{font-size:var(--fs-2);line-height:1.5}
+.journey{display:flex;flex-wrap:wrap;gap:var(--s-2);position:sticky;top:0;z-index:50;background:var(--bg);padding:var(--s-3) 0;border-bottom:1px solid var(--line)}
+.journey a{display:inline-flex;align-items:center;min-height:var(--s-11);text-decoration:none;font-size:var(--fs-2);font-weight:500;color:var(--head);border:1px solid var(--line);border-radius:99px;padding:0 var(--s-4)}
+.journey a b{color:var(--case);margin-right:var(--s-2)}
+.journey a:hover{border-color:var(--head)}
+section.s{padding:var(--sec) 0}
+section.s.alt{background:var(--alt)}
+.s h2{font-size:clamp(24px,3vw,32px);max-width:none;text-wrap:wrap;margin:var(--s-3) 0 var(--s-4)}
+p,.lead,.intro,figcaption{text-wrap:pretty}
+.s .lead{max-width:56ch;font-size:var(--fs-5)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:var(--s-2) var(--s-4);font-size:var(--fs-3);color:var(--head);font-weight:500}
+.chip.dim{color:var(--muted);border-style:dashed}
+.fig{margin-top:var(--s-6)}
+.fig .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in}
+.fig img{width:100%;height:auto}
+.fig figcaption{font-size:var(--fs-2);font-weight:500;color:var(--muted);margin-top:var(--s-2)}
+/* ── Annotated before-state carousel ── */
+.ar-carousel{position:relative;overflow:hidden;margin:var(--s-5) calc(-1 * var(--pad)) 0}
+.ar-track{display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.ar-slide{min-width:100%;box-sizing:border-box;padding:0 var(--pad)}
+.ar-screens{display:grid;grid-template-columns:1fr .42fr;gap:var(--s-4);align-items:start;margin-bottom:var(--s-4)}
+.ar-screen{position:relative;border-radius:12px;overflow:hidden;height:480px}
+.ar-screen img{width:100%;height:100%;display:block;filter:saturate(.38) brightness(.96);object-fit:cover;object-position:center}
+.ar-screen.ar-desktop{background:transparent}
+.ar-screen.ar-desktop img{object-fit:contain;object-position:center}
+.ar-overlay{position:absolute;inset:0;pointer-events:none}
+.ar-overlay svg{width:100%;height:100%;position:absolute;inset:0}
+.ar-label{position:absolute;top:10px;left:12px;font:600 11px/1 'IBM Plex Mono',monospace;color:#fff;background:rgba(0,0,0,.55);border-radius:4px;padding:3px 7px;letter-spacing:.04em}
+.ar-caption{border-left:3px solid var(--case);padding-left:var(--s-4)}
+.ar-tag{display:inline-block;font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--case);margin-bottom:var(--s-2)}
+.ar-caption p{font-size:var(--fs-3);line-height:1.7;color:var(--head);margin:0;max-width:72ch}
+.ar-nav{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+.ar-btn{background:none;border:1.5px solid var(--line);color:var(--head);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:1rem;transition:border-color .2s,color .2s}
+.ar-btn:hover{border-color:var(--case);color:var(--case)}
+.ar-dots{display:flex;gap:8px}
+.ar-dot{width:8px;height:8px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.ar-dot.active{background:var(--case);transform:scale(1.3)}
+@media(max-width:680px){.ar-screens{grid-template-columns:1fr;}.ar-phone{max-width:300px;margin:0 auto}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);align-items:start}
+.app-embed{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 48px rgba(28,42,58,.13);margin:var(--s-5) 0}
+.app-embed-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#f1f3f5;border-bottom:1px solid var(--line)}
+.app-embed-dots{display:flex;gap:6px;flex-shrink:0}
+.app-embed-dots span{width:11px;height:11px;border-radius:50%}
+.app-embed-dots span:nth-child(1){background:#ff5f57}
+.app-embed-dots span:nth-child(2){background:#febc2e}
+.app-embed-dots span:nth-child(3){background:#28c840}
+.app-embed-url{flex:1;text-align:center;font-size:12px;color:rgba(28,42,58,.45);font-family:var(--font-body);letter-spacing:.01em}
+.app-embed-open{font-size:12px;color:var(--case);text-decoration:none;white-space:nowrap;flex-shrink:0;font-weight:600;letter-spacing:.01em}
+.app-embed-open:hover{text-decoration:underline}
+.app-embed-frame{width:100%;height:740px;border:none;display:block;background:#fafaf9}
+.app-embed-preview{position:relative;display:block;overflow:hidden;height:740px;cursor:pointer;text-decoration:none}
+.app-embed-preview img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s ease}
+.app-embed-preview:hover img{transform:scale(1.015)}
+.app-embed-cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(28,42,58,.18);opacity:0;transition:opacity .2s}
+.app-embed-preview:hover .app-embed-cta{opacity:1}
+.app-embed-cta-pill{background:#fff;color:var(--head);font-size:var(--fs-2);font-weight:600;letter-spacing:.01em;padding:var(--s-2) var(--s-5);border-radius:100px;box-shadow:0 4px 24px rgba(28,42,58,.18)}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,260px));gap:var(--s-4);justify-content:start;align-items:start}
+.phones-note{padding:var(--s-4) 0;display:flex;flex-direction:column;gap:var(--s-3)}
+.ph{border:1.5px dashed var(--coral);border-radius:16px;background:rgba(232,160,154,.10);min-height:152px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s-5);color:var(--head);font-size:var(--fs-2);margin-top:var(--s-6)}
+.ph b{display:block;font-size:var(--fs-1);letter-spacing:.12em;text-transform:uppercase;color:var(--case);margin-bottom:var(--s-1)}
+.todo{background:rgba(232,160,154,.16);border:1px dashed var(--coral);border-radius:var(--s-3);padding:var(--s-3) var(--s-4);color:var(--head);font-size:var(--fs-2);margin-top:var(--s-4);max-width:70ch}
+.todo b{letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-1);color:var(--case);margin-right:var(--s-2)}
+.card .todo{background:none;border:0;border-top:1px dashed var(--coral);border-radius:0;padding:var(--s-3) 0 0}
+.q{border-left:3px solid var(--coral);padding:var(--s-1) 0 var(--s-1) var(--s-4);margin-top:var(--s-4);font-family:var(--font-accent);font-size:var(--fs-6);color:var(--head);line-height:1.3}
+.q span{display:block;font-family:var(--font-body);font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:var(--s-1)}
+.flow{display:grid;gap:var(--s-2);margin-top:var(--s-2)}
+.row{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:var(--s-2);align-items:center}
+.row .b{border:1px solid var(--line);background:#fff;border-radius:16px;padding:var(--s-3) var(--s-4);font-size:var(--fs-2);line-height:1.4;color:var(--head)}
+.row .b.dim{color:var(--muted);border-style:dashed}
+.row .b.go{background:var(--head);color:#fff;border-color:var(--head)}
+.row .ar{color:var(--faint);text-align:center;font-size:var(--fs-4)}
+.flowhead{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:var(--s-2);margin-top:var(--s-6);font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-4);margin-top:var(--s-6)}
+.card{border:1px solid var(--line);border-radius:16px;padding:var(--s-5);background:#fff}
+.card .n{font-family:var(--font-head);font-weight:700;font-size:var(--fs-7);color:var(--case);line-height:1;margin-bottom:var(--s-2);display:block}
+.card h3{font-size:var(--fs-5);margin-bottom:var(--s-2)}
+.card p{font-size:var(--fs-3);line-height:1.55}
+.card p+p{margin-top:var(--s-2)}
+.card .k{font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3);margin-top:var(--s-4)}
+.mini .card{padding:var(--s-4)}
+.mini h3{font-size:var(--fs-3);margin-bottom:var(--s-1)}
+.mini p{font-size:var(--fs-2)}
+details{margin-top:var(--s-4)}
+summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:var(--s-11);font-size:var(--fs-2);font-weight:700;color:var(--head);border:1px solid var(--line);border-radius:99px;padding:0 var(--s-4)}
+.card summary{border:0;padding:0;text-decoration:underline;text-underline-offset:4px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}
+details[open] summary::after{content:" −"}
+summary:hover{border-color:var(--head)}
+details .more{margin-top:var(--s-4);max-width:66ch;font-size:var(--fs-3)}
+details .more p+p,details .more ul+p,details .more p+ul{margin-top:var(--s-3)}
+details .more ul{padding-left:var(--s-5)}
+details .more b{color:var(--head)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3);margin-top:var(--s-6)}
+.tl .st{border-top:3px solid var(--head);padding-top:var(--s-3)}
+.tl .st i{font-style:normal;font-family:var(--font-head);font-weight:700;color:var(--case);font-size:var(--fs-3)}
+.tl .st h3{font-size:var(--fs-3);margin:var(--s-1) 0}
+.tl .st p{font-size:var(--fs-2);line-height:1.5}
+table{width:100%;border-collapse:collapse;margin-top:var(--s-4);font-size:var(--fs-2)}
+th{font-size:var(--fs-1);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:var(--s-2) var(--s-3);border-bottom:1px solid var(--line)}
+td{padding:var(--s-3);border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--head);font-weight:500}
+.btnlink{display:inline-flex;align-items:center;min-height:var(--s-11);margin-top:var(--s-4);border:1px solid var(--head);color:var(--head);border-radius:99px;padding:0 var(--s-5);font-weight:700;font-size:var(--fs-2);text-decoration:none}
+.btnlink:hover{background:var(--head);color:#fff}
+.btnlink[aria-disabled="true"]{border-style:dashed;border-color:var(--coral);color:var(--muted);cursor:not-allowed;background:none}
+.pull{font-family:var(--font-accent);font-size:clamp(28px,3.4vw,40px);line-height:1.2;color:var(--head);max-width:none;margin:var(--s-6) 0 0;text-align:left}
+.end{padding:var(--s-12) 0 var(--s-18);display:flex;justify-content:space-between;gap:var(--s-5);flex-wrap:wrap;border-top:1px solid var(--line);font-size:var(--fs-3)}
+.end a{display:inline-flex;align-items:center;min-height:var(--s-11);text-decoration:none;color:var(--head);font-weight:500}
+main:focus{outline:none}
+.lb{position:fixed;inset:0;background:rgba(28,42,58,.86);display:none;align-items:center;justify-content:center;padding:var(--s-6);z-index:50;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:92vh;max-width:96vw;border-radius:var(--s-3);background:#fff}
+:focus-visible{outline:2px solid var(--head);outline-offset:3px;border-radius:6px}
+@media (max-width:760px){
+  nav.top{flex-direction:column;align-items:flex-start;gap:var(--s-2)}
+  .trailer{margin:0 calc(-1*var(--pad));border-radius:0;border-left:0;border-right:0}
+  .tiles,.cards,.pair,.mini{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr}
+  .phones{grid-template-columns:1fr 1fr;gap:var(--s-2)}
+  .phones-note{display:none}
+  .meta{grid-template-columns:1fr 1fr}
+  .hero h1{max-width:none}
+  .row,.flowhead{grid-template-columns:1fr}
+  .row .ar{display:none}.flowhead span:nth-child(even){display:none}
+  .row{padding-bottom:var(--s-2);border-bottom:1px solid var(--line)}
+  .statstrip{grid-template-columns:repeat(2,1fr)}
+  .statstrip>div:nth-child(4n){border-right:1px solid var(--line)}
+  .statstrip>div:nth-child(2n){border-right:none}
+  .statstrip>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+  .statstrip>div:nth-last-child(-n+2){border-bottom:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.sidenav{position:fixed;left:clamp(16px,2.5vw,36px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:var(--s-8);pointer-events:none}
+.sidenav a{pointer-events:all;text-decoration:none;display:flex;flex-direction:column;gap:4px;color:var(--muted);transition:color var(--d) var(--ease-out),opacity var(--d) var(--ease-out);opacity:.35;padding-left:var(--s-4);border-left:2px solid transparent}
+.sidenav a .sn-num{font-family:var(--font-head);font-weight:700;font-size:var(--fs-3);line-height:1;letter-spacing:-.01em}
+.sidenav a .sn-label{display:none;font-size:var(--fs-2);font-weight:600;white-space:nowrap;letter-spacing:.02em;margin-top:2px}
+.sidenav a:hover{opacity:.8;color:var(--head)}
+.sidenav a.active{opacity:1;color:var(--case);border-left-color:var(--case)}
+.sidenav a.active .sn-label{display:block}
+@media(max-width:1000px){.sidenav{display:none}}
+.statstrip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 var(--s-8)}
+.statstrip>div{display:flex;flex-direction:column;justify-content:space-between;padding:var(--s-5) var(--s-5) var(--s-4);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.statstrip>div:nth-child(4n){border-right:none}
+.statstrip>div:nth-last-child(-n+2){border-bottom:none}
+.statstrip>div>b{font-family:var(--font-head);font-weight:700;font-size:clamp(26px,3vw,38px);color:var(--case);line-height:1;margin-bottom:5px}
+.statstrip>div>span{font-size:var(--fs-1);font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}
+.pprofile{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-top:var(--s-6)}
+.pprofile .card h3{font-size:var(--fs-4)}
+.pprofile .card p{font-size:var(--fs-2)}
+.pprofile .card ul{font-size:var(--fs-2);padding-left:var(--s-5);line-height:1.6;margin-top:var(--s-2)}
+.aicall{display:grid;grid-template-columns:auto 1fr;gap:var(--s-5);align-items:start;border:1px solid var(--line);border-radius:16px;padding:var(--s-5);background:#fff;margin-top:var(--s-6)}
+.aicall .n{font-family:var(--font-head);font-weight:700;font-size:clamp(36px,4.5vw,52px);color:var(--case);line-height:1;white-space:nowrap}
+.aicall h3{font-size:var(--fs-5);margin-bottom:var(--s-2)}
+.aicall p{font-size:var(--fs-3)}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4);margin-top:var(--s-6)}
+.outcome-tag{display:inline-block;font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:2px var(--s-3);margin-bottom:var(--s-2)}
+.outcome-tag.live{background:rgba(204,58,37,.12);color:var(--case)}
+.outcome-tag.validated{background:rgba(197,201,232,.30);color:#3D4B6B}
+.outcome-tag.pending{background:rgba(61,75,107,.08);color:var(--muted)}
+.considered{background:var(--alt);border-radius:8px;padding:var(--s-3) var(--s-4);margin:var(--s-3) 0}
+.considered .chead{font-size:var(--fs-1);font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s-2)}
+.copt{display:flex;align-items:baseline;gap:var(--s-2);padding:4px 0;line-height:1.4;font-size:var(--fs-2)}
+.copt+.copt{border-top:1px solid var(--line)}
+.copt .rej{color:var(--muted);font-size:var(--fs-1)}
+.copt .chosen-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--case);background:rgba(204,58,37,.10);border-radius:99px;padding:1px 6px;margin-left:4px}
+.copt:has(.chosen-tag){background:rgba(204,58,37,.06);border-radius:5px;padding:5px var(--s-2);margin-left:calc(-1*var(--s-2));margin-right:calc(-1*var(--s-2));border-left:2px solid var(--case)}
+@media (max-width:760px){.pprofile,.outcomes{grid-template-columns:1fr}.aicall{grid-template-columns:1fr;gap:var(--s-3)}}
+/* ── Problem diagram ── */
+.prob-vis{margin-top:var(--s-10)}
+.prob-vis .pd-flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;gap:0}
+.prob-vis .pd-panel{background:#ffffff;border:1px solid rgba(61,75,107,.18);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prob-vis .pd-panel.solve{border-color:rgba(204,58,37,.30);box-shadow:0 0 0 1px rgba(204,58,37,.10),0 16px 48px rgba(204,58,37,.07)}
+.prob-vis .pd-head{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.prob-vis .pd-state{font-family:var(--font-head);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.prob-vis .pd-panel.solve .pd-state{color:var(--case)}
+.prob-vis .pd-title{font-family:var(--font-head);font-size:12.5px;font-weight:700;color:var(--head);line-height:1.4;text-wrap:balance}
+.prob-vis .pd-scene{padding:16px;background:#F0F4F8;border-bottom:1px solid var(--line);flex:1}
+.prob-vis .pd-scene svg{width:100%;display:block}
+.prob-vis .pd-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px}
+.prob-vis .pd-note{font-family:var(--font-head);font-size:11px;font-weight:500;border-radius:6px;padding:4px 9px;line-height:1.45}
+.prob-vis .pd-note.bad{background:rgba(204,58,37,.06);border:1px solid rgba(204,58,37,.20);color:var(--case)}
+.prob-vis .pd-note.good{background:rgba(39,174,76,.07);border:1px solid rgba(39,174,76,.22);color:#177a35}
+.prob-vis .pd-arr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding-top:0}
+.prob-vis .pd-arr-label{font-family:var(--font-head);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.35}
+@media(max-width:680px){
+  .prob-vis .pd-flow{grid-template-columns:1fr}
+  .prob-vis .pd-arr{flex-direction:row;padding-top:0;padding:8px 0}
+  .prob-vis .pd-arr svg{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<script>if(window.self!==window.top){document.documentElement.classList.add('in-iframe')}</script>
+<nav class="top" aria-label="Site">
+  <a class="l" href="https://gangishettysanjana.com/">Sanjana Gangishetty</a>
+  <div class="r">
+    <a href="https://gangishettysanjana.com/#work">Work</a>
+    <a href="https://gangishettysanjana.com/#about">About</a>
+    <a href="https://gangishettysanjana.com/playground">Playground</a>
+    <a href="https://gangishettysanjana.com/recruiters">Résumé ↗</a>
+  </div>
+</nav>
+
+<nav class="sidenav" aria-label="Page sections">
+  <a href="#problem"><span class="sn-num">01</span><span class="sn-label">Problem</span></a>
+  <a href="#synthesis"><span class="sn-num">02</span><span class="sn-label">Research</span></a>
+  <a href="#as-received"><span class="sn-num">03</span><span class="sn-label">As received</span></a>
+  <a href="#user-flow"><span class="sn-num">04</span><span class="sn-label">User flow</span></a>
+  <a href="#front-door"><span class="sn-num">05</span><span class="sn-label">Front door</span></a>
+  <a href="#product"><span class="sn-num">06</span><span class="sn-label">Product</span></a>
+  <a href="#design-system"><span class="sn-num">07</span><span class="sn-label">Design system</span></a>
+  <a href="#handoff"><span class="sn-num">08</span><span class="sn-label">Handoff</span></a>
+  <a href="#skill"><span class="sn-num">09</span><span class="sn-label">Skills</span></a>
+  <a href="#review"><span class="sn-num">10</span><span class="sn-label">Review</span></a>
+  <a href="#impact"><span class="sn-num">11</span><span class="sn-label">Impact</span></a>
+</nav>
+<main id="main" tabindex="-1">
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="https://gangishettysanjana.com/#work">← Back to work</a>
+
+    <div class="trailer">
+      <video id="trailer" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Concept trailer: a group plans a road trip together on a phone and a laptop">
+        <source src="assets/trinner-trailer.mp4" type="video/mp4">
+      </video>
+      <button class="snd" id="snd" type="button" aria-pressed="false">Sound on</button>
+    </div>
+    <p class="tcap">Concept video. Try it: <a href="https://trinner.app/welcome">live website</a> · <a href="https://trinner.app/#/">live app</a></p>
+
+    <div class="kick" style="margin-top:24px">Founding design · Trinner<span class="badge">Live</span></div>
+    <h1>Planning group road trips without losing the plan</h1>
+    <p class="intro">Trinner helps a group plan a US road trip: pick the stops, check the budget, find a stay, and lock the plan. I took it from the first conversations to handing screens to the developer.</p>
+
+    <div class="meta">
+      <div><span>Role</span><p>Founding designer, UI/UX lead</p></div>
+      <div><span>Team</span><p>Trinner, 2-person founding team</p></div>
+      <div><span>Year</span><p>2026</p></div>
+      <div><span>Status</span><p>Currently live</p></div>
+    </div>
+
+    <div class="statstrip" aria-label="Project at a glance">
+      <div><b>18</b><span>Survey responses</span></div>
+      <div><b style="font-size:22px;line-height:1.2">Oct 2026 – Now</b><span>Timeline</span></div>
+      <div><b>38</b><span>Screens</span></div>
+      <div><b>17</b><span>DS components</span></div>
+      <div style="grid-column:span 2;justify-content:flex-start">
+        <span>Sanjana owned</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Brand &amp; product design</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Design system</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Product direction</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">PM</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Frontend</span>
+        </div>
+      </div>
+      <div style="grid-column:span 2;justify-content:flex-start">
+        <span>Developer owned</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Engineering</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Frontend</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Deployment</span>
+          <span style="font-size:var(--fs-2);font-weight:600;color:var(--case);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;letter-spacing:0;text-transform:none">Data science</span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</header>
+
+
+<section class="s alt" id="problem">
+  <div class="wrap">
+    <div class="kick"><b>01</b> · The problem</div>
+    <h2>Planning the road trip was fun, but the collaboration in between was always chaotic.</h2>
+    <p class="lead">Everyone says yes in the group chat, then the plan has no owner.</p>
+    <div class="prob-vis">
+      <div class="pd-flow">
+
+        <!-- PANEL 1: BEFORE -->
+        <div class="pd-panel">
+          <div class="pd-head">
+            <p class="pd-state">Before the trip</p>
+            <p class="pd-title">The plan lives in four different apps, owned by no one.</p>
+          </div>
+          <div class="pd-scene">
+            <svg viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(112,78)">
+                <ellipse cx="28" cy="80" rx="16" ry="5" fill="#E8714A" opacity=".12"/>
+                <circle cx="28" cy="20" r="10" fill="#E8714A"/>
+                <line x1="28" y1="30" x2="28" y2="52" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="37" x2="11" y2="26" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="37" x2="45" y2="26" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="52" x2="18" y2="70" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="52" x2="38" y2="70" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <line x1="140" y1="102" x2="58"  y2="50"  stroke="#CC3A25" stroke-width="1.2" stroke-dasharray="4 3" opacity=".35"/>
+              <line x1="140" y1="102" x2="224" y2="50"  stroke="#CC3A25" stroke-width="1.2" stroke-dasharray="4 3" opacity=".35"/>
+              <line x1="140" y1="140" x2="58"  y2="192" stroke="#CC3A25" stroke-width="1.2" stroke-dasharray="4 3" opacity=".35"/>
+              <line x1="140" y1="140" x2="224" y2="192" stroke="#CC3A25" stroke-width="1.2" stroke-dasharray="4 3" opacity=".35"/>
+              <rect x="8" y="12" width="90" height="66" rx="10" fill="#ffffff" stroke="#E5F5EC" stroke-width="1.5"/>
+              <rect x="14" y="18" width="22" height="22" rx="6" fill="#34C759" opacity=".18"/>
+              <path d="M25 23 C22.2 23 20 25.2 20 28 C20 31.5 25 37 25 37 C25 37 30 31.5 30 28 C30 25.2 27.8 23 25 23Z" fill="#1a7a35" opacity=".7"/>
+              <circle cx="25" cy="28" r="2.5" fill="white" opacity=".9"/>
+              <text x="40" y="27" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="800" fill="#1a7a35" opacity=".9">Maps</text>
+              <text x="40" y="37" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" font-weight="500" fill="#5F6F82">Route saved</text>
+              <rect x="14" y="46" width="76" height="6" rx="3" fill="#34C759" opacity=".12"/>
+              <text x="52" y="51" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#1a7a35" opacity=".7">NYC → Philly → DC</text>
+              <rect x="14" y="56" width="52" height="5" rx="2.5" fill="rgba(61,75,107,.10)" opacity=".8"/>
+              <text x="52" y="68" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#5F6F82" opacity=".6">📍 Alex has this</text>
+              <rect x="182" y="12" width="90" height="66" rx="10" fill="#ffffff" stroke="#FFF3CC" stroke-width="1.5"/>
+              <rect x="188" y="18" width="22" height="22" rx="6" fill="#FFCC00" opacity=".22"/>
+              <rect x="192" y="22" width="14" height="2" rx="1" fill="#806600" opacity=".5"/>
+              <rect x="192" y="26" width="11" height="2" rx="1" fill="#806600" opacity=".4"/>
+              <rect x="192" y="30" width="12" height="2" rx="1" fill="#806600" opacity=".35"/>
+              <text x="214" y="27" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="800" fill="#806600" opacity=".85">Notes</text>
+              <text x="214" y="37" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" font-weight="500" fill="#5F6F82">Hotel info</text>
+              <rect x="188" y="46" width="76" height="6" rx="3" fill="#FFCC00" opacity=".12"/>
+              <text x="226" y="51" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#806600" opacity=".7">Marriott, Mar 14–16</text>
+              <rect x="188" y="56" width="52" height="5" rx="2.5" fill="rgba(61,75,107,.10)" opacity=".8"/>
+              <text x="226" y="68" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#5F6F82" opacity=".6">📋 Priya has this</text>
+              <rect x="8" y="156" width="90" height="66" rx="10" fill="#ffffff" stroke="#D6E4FD" stroke-width="1.5"/>
+              <rect x="14" y="162" width="22" height="22" rx="6" fill="#4285F4" opacity=".15"/>
+              <rect x="18" y="165" width="14" height="17" rx="2" fill="#1a4bbf" opacity=".5"/>
+              <rect x="20" y="169" width="10" height="1.5" rx=".75" fill="#4285F4" opacity=".7"/>
+              <rect x="20" y="172" width="8" height="1.5" rx=".75" fill="#4285F4" opacity=".6"/>
+              <rect x="20" y="175" width="9" height="1.5" rx=".75" fill="#4285F4" opacity=".5"/>
+              <text x="40" y="171" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="800" fill="#1a4bbf" opacity=".85">Docs</text>
+              <text x="40" y="181" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" font-weight="500" fill="#5F6F82">Budget split</text>
+              <rect x="14" y="190" width="76" height="6" rx="3" fill="#4285F4" opacity=".10"/>
+              <text x="52" y="195" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#1a4bbf" opacity=".7">Gas + hotels = $340 ea</text>
+              <rect x="14" y="200" width="52" height="5" rx="2.5" fill="rgba(61,75,107,.10)" opacity=".8"/>
+              <text x="52" y="212" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#5F6F82" opacity=".6">📄 Sam has this</text>
+              <rect x="182" y="156" width="90" height="66" rx="10" fill="#ffffff" stroke="#E5F5EC" stroke-width="1.5"/>
+              <rect x="188" y="162" width="22" height="22" rx="6" fill="#34C759" opacity=".15"/>
+              <path d="M192 165 Q192 163 194 163 L208 163 Q210 163 210 165 L210 172 Q210 174 208 174 L200 174 L197 177 L197 174 Q192 174 192 172 Z" fill="#1a7a35" opacity=".5"/>
+              <text x="214" y="171" font-family="Cabinet Grotesk,sans-serif" font-size="8" font-weight="800" fill="#1a7a35" opacity=".85">iMessage</text>
+              <text x="214" y="181" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" font-weight="500" fill="#5F6F82">Group chat</text>
+              <rect x="188" y="190" width="76" height="6" rx="3" fill="#34C759" opacity=".10"/>
+              <text x="226" y="195" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#1a7a35" opacity=".7">"who's driving day 2?"</text>
+              <rect x="188" y="200" width="52" height="5" rx="2.5" fill="rgba(61,75,107,.10)" opacity=".8"/>
+              <text x="226" y="212" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="6.5" fill="#5F6F82" opacity=".6">💬 nobody answered</text>
+            </svg>
+          </div>
+          <div class="pd-body">
+            <p class="pd-note bad">Same trip. 4 apps, 4 owners</p>
+            <p class="pd-note bad">No one has the full picture</p>
+          </div>
+        </div>
+
+        <!-- ARROW 1 -->
+        <div class="pd-arr">
+          <svg width="28" height="18" viewBox="0 0 32 20"><path d="M3 10 H23" stroke="rgba(61,75,107,.18)" stroke-width="2" stroke-linecap="round"/><path d="M17 4 L25 10 L17 16" stroke="rgba(61,75,107,.18)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span class="pd-arr-label">trip<br>day</span>
+        </div>
+
+        <!-- PANEL 2: DAY OF -->
+        <div class="pd-panel">
+          <div class="pd-head">
+            <p class="pd-state">Day of the trip</p>
+            <p class="pd-title">Everyone shows up. Nothing is confirmed. The plan isn't real.</p>
+          </div>
+          <div class="pd-scene">
+            <svg viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(20,60)">
+                <ellipse cx="22" cy="82" rx="14" ry="4" fill="#4A90D9" opacity=".12"/>
+                <circle cx="22" cy="20" r="10" fill="#4A90D9"/>
+                <line x1="22" y1="30" x2="22" y2="52" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="37" x2="6" y2="28" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="37" x2="38" y2="28" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="52" x2="13" y2="70" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="52" x2="31" y2="70" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="36" y="6" width="88" height="28" rx="8" fill="#CC3A25" opacity=".08" stroke="#CC3A25" stroke-width="1" stroke-opacity=".25"/>
+                <path d="M36 22 L28 28 L36 28" fill="#CC3A25" opacity=".08"/>
+                <text x="80" y="22" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#CC3A25" opacity=".8">Wait, what hotel?</text>
+                <text x="80" y="34" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="500" fill="#5F6F82">I never got the address</text>
+              </g>
+              <g transform="translate(100,100)">
+                <ellipse cx="22" cy="82" rx="14" ry="4" fill="#9B72CF" opacity=".12"/>
+                <circle cx="22" cy="20" r="10" fill="#9B72CF"/>
+                <line x1="22" y1="30" x2="22" y2="52" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="37" x2="6" y2="28" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="37" x2="38" y2="28" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="52" x2="13" y2="70" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="52" x2="31" y2="70" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="36" y="6" width="80" height="28" rx="8" fill="#5F6F82" opacity=".07" stroke="#5F6F82" stroke-width="1" stroke-opacity=".2"/>
+                <path d="M36 22 L28 28 L36 28" fill="#5F6F82" opacity=".07"/>
+                <text x="76" y="22" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#5F6F82">Check the doc?</text>
+                <text x="76" y="34" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="500" fill="#5F6F82" opacity=".7">Which doc tho lol</text>
+              </g>
+              <g transform="translate(180,70)">
+                <ellipse cx="22" cy="82" rx="14" ry="4" fill="#E8714A" opacity=".12"/>
+                <circle cx="22" cy="20" r="10" fill="#E8714A"/>
+                <line x1="22" y1="30" x2="22" y2="52" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="37" x2="6" y2="28" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="37" x2="38" y2="28" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="52" x2="13" y2="70" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="52" x2="31" y2="70" stroke="#E8714A" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="36" y="6" width="62" height="28" rx="8" fill="#5F6F82" opacity=".07" stroke="#5F6F82" stroke-width="1" stroke-opacity=".2"/>
+                <path d="M36 22 L28 28 L36 28" fill="#5F6F82" opacity=".07"/>
+                <text x="67" y="22" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#5F6F82">idk ask</text>
+                <text x="67" y="34" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="500" fill="#5F6F82" opacity=".7">Priya??</text>
+              </g>
+              <g transform="translate(116,172)">
+                <path d="M24 0 C15 0 8 7 8 15 C8 24 24 38 24 38 C24 38 40 24 40 15 C40 7 33 0 24 0Z" fill="#5F6F82" opacity=".12" stroke="#5F6F82" stroke-width="1" stroke-opacity=".3"/>
+                <circle cx="24" cy="15" r="8" fill="#FAFAF8" opacity=".8"/>
+                <path d="M20 11 L28 19 M28 11 L20 19" stroke="#CC3A25" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+                <text x="24" y="50" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="600" fill="#5F6F82" opacity=".6">no plan confirmed</text>
+              </g>
+            </svg>
+          </div>
+          <div class="pd-body">
+            <p class="pd-note bad">No single decision moment before the trip</p>
+            <p class="pd-note bad">Group arrives. Nothing is confirmed</p>
+          </div>
+        </div>
+
+        <!-- ARROW 2 (red) -->
+        <div class="pd-arr">
+          <svg width="28" height="18" viewBox="0 0 32 20"><path d="M3 10 H23" stroke="#CC3A25" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M17 4 L25 10 L17 16" stroke="#CC3A25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".55"/></svg>
+          <span class="pd-arr-label" style="color:var(--case);opacity:.65">trinner</span>
+        </div>
+
+        <!-- PANEL 3: TRINNER -->
+        <div class="pd-panel solve">
+          <div class="pd-head">
+            <p class="pd-state">With Trinner</p>
+            <p class="pd-title">One live plan, shared with the whole group.</p>
+          </div>
+          <div class="pd-scene" style="background:rgba(204,58,37,.03)">
+            <svg viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- TRINNER brand mark -->
+              <text x="140" y="22" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="13" font-weight="900" fill="#CC3A25" opacity=".85" letter-spacing=".08em">TRINNER</text>
+              <!-- Route row -->
+              <rect x="40" y="34" width="200" height="38" rx="9" fill="#ffffff" stroke="#CC3A25" stroke-width="1" stroke-opacity=".18"/>
+              <text x="56" y="50" font-family="Cabinet Grotesk,sans-serif" font-size="8" font-weight="700" fill="#5F6F82" opacity=".6">ROUTE</text>
+              <text x="56" y="62" font-family="Cabinet Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#1c2a3a">NYC → Philly → DC</text>
+              <text x="228" y="57" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="14" font-weight="700" fill="#177a35" opacity=".8">✓</text>
+              <!-- Hotel row -->
+              <rect x="40" y="80" width="200" height="38" rx="9" fill="#ffffff" stroke="#CC3A25" stroke-width="1" stroke-opacity=".18"/>
+              <text x="56" y="96" font-family="Cabinet Grotesk,sans-serif" font-size="8" font-weight="700" fill="#5F6F82" opacity=".6">HOTEL</text>
+              <text x="56" y="108" font-family="Cabinet Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#1c2a3a">Marriott Downtown DC</text>
+              <text x="228" y="103" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="14" font-weight="700" fill="#177a35" opacity=".8">✓</text>
+              <!-- Costs row -->
+              <rect x="40" y="126" width="200" height="38" rx="9" fill="#ffffff" stroke="#177a35" stroke-width="1" stroke-opacity=".25"/>
+              <text x="56" y="142" font-family="Cabinet Grotesk,sans-serif" font-size="8" font-weight="700" fill="#5F6F82" opacity=".6">COSTS</text>
+              <text x="56" y="154" font-family="Cabinet Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#177a35">$340 per person</text>
+              <text x="228" y="149" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="14" font-weight="700" fill="#177a35" opacity=".8">✓</text>
+              <!-- Blue person (left) with resolved bubble -->
+              <g transform="translate(8,170)">
+                <ellipse cx="22" cy="62" rx="12" ry="4" fill="#4A90D9" opacity=".12"/>
+                <circle cx="22" cy="10" r="10" fill="#4A90D9"/>
+                <line x1="22" y1="20" x2="22" y2="40" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="27" x2="8" y2="18" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="27" x2="36" y2="18" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="40" x2="14" y2="56" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="40" x2="30" y2="56" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="38" y="-2" width="88" height="24" rx="7" fill="#177a35" opacity=".10" stroke="#177a35" stroke-width="1" stroke-opacity=".3"/>
+                <path d="M38 10 L30 16 L38 16" fill="#177a35" opacity=".10"/>
+                <text x="82" y="10" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="700" fill="#177a35" opacity=".9">Hotel confirmed ✓</text>
+                <text x="82" y="20" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" fill="#5F6F82">I can see the address</text>
+              </g>
+              <!-- Purple person (right) with resolved bubble -->
+              <g transform="translate(190,170)">
+                <ellipse cx="22" cy="62" rx="12" ry="4" fill="#9B72CF" opacity=".12"/>
+                <circle cx="22" cy="10" r="10" fill="#9B72CF"/>
+                <line x1="22" y1="20" x2="22" y2="40" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="27" x2="8" y2="18" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="27" x2="36" y2="18" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="40" x2="14" y2="56" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="40" x2="30" y2="56" stroke="#9B72CF" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="-74" y="-2" width="68" height="24" rx="7" fill="#177a35" opacity=".10" stroke="#177a35" stroke-width="1" stroke-opacity=".3"/>
+                <path d="M-6 10 L2 16 L-6 16" fill="#177a35" opacity=".10"/>
+                <text x="-40" y="10" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="8.5" font-weight="700" fill="#177a35" opacity=".9">Route's in Trinner ✓</text>
+                <text x="-40" y="20" text-anchor="middle" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" fill="#5F6F82">One plan, we all see it</text>
+              </g>
+            </svg>
+          </div>
+          <div class="pd-body">
+            <p class="pd-note good">Route, hotel, costs. Owned by everyone</p>
+            <p class="pd-note good">Everyone sees the same live plan</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="synthesis">
+  <div class="wrap">
+    <div class="kick"><b>02</b> · Research synthesis</div>
+    <h2>From what I heard to what I built.</h2>
+    <p class="lead">Each need became one decision in the product.</p>
+    <div class="flowhead"><span>What I heard</span><span></span><span>The need</span><span></span><span>What it became</span></div>
+    <div class="flow">
+      <div class="row"><div class="b">94% plan in a group chat. Most had never thought of a planning app, and none had ever used one.</div><div class="ar">→</div><div class="b">One place for the plan, and one next step</div><div class="ar">→</div><div class="b go">A bar that says what comes next</div></div>
+      <div class="row"><div class="b">78% already use a cost-splitting app. 72% say money gets awkward at least sometimes.</div><div class="ar">→</div><div class="b">Money is clear from the start</div><div class="ar">→</div><div class="b go">A budget per person</div></div>
+      <div class="row"><div class="b">Frustrations people wrote in: "Satisfying everyone" and "Not agreeing on one thing as a group".</div><div class="ar">→</div><div class="b">Everyone knows they're in, and is asked again if the plan changes</div><div class="ar">→</div><div class="b go">Sign-off, and a new ask on changes</div></div>
+      <div class="row"><div class="b">44% vote or discuss as a group. 28% let one person plan, the rest don't decide in advance.</div><div class="ar">→</div><div class="b">A moment when the plan is decided</div><div class="ar">→</div><div class="b go">Lock the plan, two views</div></div>
+    </div>
+    <p class="tcap">Source: discovery survey, October 2026.</p>
+    <div class="pprofile" style="margin-top:var(--s-6)">
+      <div class="card">
+        <h3>Who I surveyed</h3>
+        <p>Students and young professionals aged 18–25 who had planned at least one group road trip, based in the US. Recruited through personal networks and university groups over 3 days.</p>
+        <ul>
+          <li>Group sizes ranged from 2 to 8 people per trip</li>
+          <li>Trips ranged from weekend drives to 10-day cross-country routes</li>
+          <li>Mix of first-time organizers and repeat group travelers</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What the numbers validated</h3>
+        <p>The survey confirmed that group road trip planning is a recurring behavior with consistent friction, not an edge case.</p>
+        <ul>
+          <li><b>94%</b> plan in a group chat</li>
+          <li><b>72%</b> had never thought of a planning app</li>
+          <li><b>78%</b> already use a cost-splitting app</li>
+          <li><b>72%</b> say money gets awkward at least sometimes</li>
+          <li><b>44%</b> vote or discuss as a group</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kick" style="margin-top:var(--s-10)">Discovery survey · Who I talked to</div>
+    <div class="statstrip" style="margin-top:var(--s-4)">
+      <div><b>94%</b><span>Plan in a group chat</span></div>
+      <div><b>100%</b><span>Never used a trip-planning app</span></div>
+      <div><b>78%</b><span>Use a cost-splitting app</span></div>
+      <div><b>72%</b><span>Say coordination is the hard part</span></div>
+    </div>
+    <div class="pprofile">
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(204,58,37,.1);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--case);flex-shrink:0">AK</div>
+          <div>
+            <p style="font-size:var(--fs-3);font-weight:700;margin:0 0 2px;color:var(--head)">Avery K.</p>
+            <p style="font-size:var(--fs-2);color:var(--muted);margin:0">Grad student · 22–25</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px">
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Trips / year</div><div style="font-size:var(--fs-2);color:var(--text)">1–2</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Group size</div><div style="font-size:var(--fs-2);color:var(--text)">2–3 people</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Plans via</div><div style="font-size:var(--fs-2);color:var(--text)">Group chat</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Splits costs</div><div style="font-size:var(--fs-2);color:var(--text)">Venmo / Zelle</div></div>
+        </div>
+        <blockquote style="background:rgba(204,58,37,.06);border-left:3px solid var(--case);border-radius:0 6px 6px 0;padding:10px 12px;margin:0;font-size:var(--fs-2);font-style:italic;color:var(--text);line-height:1.5">"Finding a travel partner and syncing schedules with others."<cite style="display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:5px">Biggest frustration</cite></blockquote>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(204,58,37,.1);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--case);flex-shrink:0">JM</div>
+          <div>
+            <p style="font-size:var(--fs-3);font-weight:700;margin:0 0 2px;color:var(--head)">Jordan M.</p>
+            <p style="font-size:var(--fs-2);color:var(--muted);margin:0">Working professional · 22–25</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px">
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Trips / year</div><div style="font-size:var(--fs-2);color:var(--text)">1–2</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Group size</div><div style="font-size:var(--fs-2);color:var(--text)">4–5 people</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Plans via</div><div style="font-size:var(--fs-2);color:var(--text)">Google Docs + texts</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Splits costs</div><div style="font-size:var(--fs-2);color:var(--text)">Splitwise</div></div>
+        </div>
+        <blockquote style="background:rgba(204,58,37,.06);border-left:3px solid var(--case);border-radius:0 6px 6px 0;padding:10px 12px;margin:0;font-size:var(--fs-2);font-style:italic;color:var(--text);line-height:1.5">"Mapping a schedule that works for everyone."<cite style="display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:5px">Biggest frustration</cite></blockquote>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(204,58,37,.1);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--case);flex-shrink:0">RP</div>
+          <div>
+            <p style="font-size:var(--fs-3);font-weight:700;margin:0 0 2px;color:var(--head)">Riley P.</p>
+            <p style="font-size:var(--fs-2);color:var(--muted);margin:0">Undergrad · 18–21</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px">
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Trips / year</div><div style="font-size:var(--fs-2);color:var(--text)">3–5</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Group size</div><div style="font-size:var(--fs-2);color:var(--text)">9+ people</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Plans via</div><div style="font-size:var(--fs-2);color:var(--text)">Group chat</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Splits costs</div><div style="font-size:var(--fs-2);color:var(--text)">Venmo / Zelle</div></div>
+        </div>
+        <blockquote style="background:rgba(204,58,37,.06);border-left:3px solid var(--case);border-radius:0 6px 6px 0;padding:10px 12px;margin:0;font-size:var(--fs-2);font-style:italic;color:var(--text);line-height:1.5">"Not agreeing on one thing as a group."<cite style="display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:5px">Biggest frustration</cite></blockquote>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(204,58,37,.1);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--case);flex-shrink:0">SC</div>
+          <div>
+            <p style="font-size:var(--fs-3);font-weight:700;margin:0 0 2px;color:var(--head)">Sam C.</p>
+            <p style="font-size:var(--fs-2);color:var(--muted);margin:0">Grad student · 22–25</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px">
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Trips / year</div><div style="font-size:var(--fs-2);color:var(--text)">6+</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Group size</div><div style="font-size:var(--fs-2);color:var(--text)">6–8 people</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Plans via</div><div style="font-size:var(--fs-2);color:var(--text)">Spreadsheet</div></div>
+          <div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Splits costs</div><div style="font-size:var(--fs-2);color:var(--text)">Splitwise</div></div>
+        </div>
+        <blockquote style="background:rgba(204,58,37,.06);border-left:3px solid var(--case);border-radius:0 6px 6px 0;padding:10px 12px;margin:0;font-size:var(--fs-2);font-style:italic;color:var(--text);line-height:1.5">"Getting everyone's availability to line up, it derails planning every time."<cite style="display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:5px">Biggest frustration</cite></blockquote>
+      </div>
+    </div>
+    <p class="tcap" style="margin-top:var(--s-4)">Nobody in the survey had used a dedicated road-trip planning app, not because they don't plan, but because nothing felt built for the actual messiness of group coordination. They were patching together group chats, spreadsheets, and payment apps to do what one tool should handle.</p>
+  </div>
+</section>
+
+<section class="s" id="as-received">
+  <div class="wrap">
+    <div class="kick"><b>03</b> · As received</div>
+    <h2>What I started with.</h2>
+    <p class="lead">The product existed. The design didn't hold together yet: inconsistent type, no clear hierarchy, jarring colour use. My job was to bring it into one coherent system without breaking what was working.</p>
+    <!-- ANNOTATED CAROUSEL -->
+    <div class="ar-carousel" id="ar-carousel">
+      <div class="ar-track" id="ar-track">
+
+        <!-- SLIDE 1: Home -->
+        <div class="ar-slide">
+          <div class="ar-screens">
+            <div class="ar-screen ar-desktop">
+              <img src="assets/ar-desktop-01.jpg" alt="Home screen desktop — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout 1: color picker -->
+                  <circle cx="525" cy="338" r="14" fill="#E05C3A" opacity=".92"/>
+                  <text x="525" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="525" y1="354" x2="525" y2="420" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="400" y="420" width="250" height="34" rx="6" fill="#E05C3A"/>
+                  <text x="525" y="441" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">10 swatches, no grouping</text>
+                  <!-- callout 2: CTA button -->
+                  <circle cx="600" cy="480" r="14" fill="#C58A1C" opacity=".92"/>
+                  <text x="600" y="485" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">2</text>
+                  <line x1="600" y1="494" x2="600" y2="555" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="470" y="555" width="260" height="34" rx="6" fill="#C58A1C"/>
+                  <text x="600" y="576" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">CTA not full-width: weak affordance</text>
+                  <!-- callout 3: logo -->
+                  <circle cx="80" cy="30" r="14" fill="#56645C" opacity=".92"/>
+                  <text x="80" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">3</text>
+                  <line x1="94" y1="30" x2="160" y2="30" stroke="#56645C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="160" y="16" width="200" height="28" rx="6" fill="#56645C"/>
+                  <text x="260" y="33" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">No distinct brand mark</text>
+                </svg>
+              </div>
+              <span class="ar-label">Desktop</span>
+            </div>
+            <div class="ar-screen ar-phone">
+              <img src="assets/ar-phone-01.jpg" alt="Home screen phone — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 390 844" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout: color picker wraps -->
+                  <circle cx="210" cy="262" r="13" fill="#E05C3A" opacity=".92"/>
+                  <text x="210" y="267" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="210" y1="275" x2="210" y2="320" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="100" y="320" width="220" height="30" rx="6" fill="#E05C3A"/>
+                  <text x="210" y="339" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Wraps to 2 rows on phone</text>
+                </svg>
+              </div>
+              <span class="ar-label">Phone</span>
+            </div>
+          </div>
+          <div class="ar-caption">
+            <span class="ar-tag">Hierarchy absent</span>
+            <p>Ten colour swatches with no grouping or label. The CTA sits inline with other controls rather than anchoring the action. No brand mark beyond the word "Trinner" in the header.</p>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: Stops -->
+        <div class="ar-slide">
+          <div class="ar-screens">
+            <div class="ar-screen ar-desktop">
+              <img src="assets/ar-desktop-02.jpg" alt="Stops screen desktop — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout 1: paragraph explainer -->
+                  <circle cx="1150" cy="200" r="14" fill="#E05C3A" opacity=".92"/>
+                  <text x="1150" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="1136" y1="200" x2="1070" y2="200" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="850" y="186" width="220" height="28" rx="6" fill="#E05C3A"/>
+                  <text x="960" y="204" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Priority tag: wall of text</text>
+                  <!-- callout 2: overlapping leg labels -->
+                  <circle cx="440" cy="380" r="14" fill="#C58A1C" opacity=".92"/>
+                  <text x="440" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">2</text>
+                  <line x1="440" y1="366" x2="440" y2="300" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="310" y="272" width="260" height="28" rx="6" fill="#C58A1C"/>
+                  <text x="440" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Leg labels stack and overlap</text>
+                </svg>
+              </div>
+              <span class="ar-label">Desktop</span>
+            </div>
+            <div class="ar-screen ar-phone">
+              <img src="assets/ar-phone-02.jpg" alt="Stops screen phone — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 390 844" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout: map labels overlap -->
+                  <circle cx="310" cy="300" r="13" fill="#C58A1C" opacity=".92"/>
+                  <text x="310" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">2</text>
+                  <line x1="310" y1="287" x2="310" y2="240" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="180" y="218" width="260" height="22" rx="5" fill="#C58A1C"/>
+                  <text x="310" y="233" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">6 overlapping distance chips</text>
+                  <!-- callout: paragraph -->
+                  <circle cx="195" cy="680" r="13" fill="#E05C3A" opacity=".92"/>
+                  <text x="195" y="685" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="195" y1="667" x2="195" y2="620" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="60" y="598" width="270" height="22" rx="5" fill="#E05C3A"/>
+                  <text x="195" y="613" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Explanation paragraph above list</text>
+                </svg>
+              </div>
+              <span class="ar-label">Phone</span>
+            </div>
+          </div>
+          <div class="ar-caption">
+            <span class="ar-tag">Information overload</span>
+            <p>The priority-tag system is explained in a full paragraph sitting above the stop list. On phone, map distance chips stack and collide. The panel competes with the verdict bar for attention. No breathing room.</p>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: Invite preview -->
+        <div class="ar-slide">
+          <div class="ar-screens">
+            <div class="ar-screen ar-desktop">
+              <img src="assets/ar-desktop-13.jpg" alt="Invite preview desktop — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 1440 868" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout 1: equal-weight CTAs -->
+                  <circle cx="1225" cy="837" r="14" fill="#E05C3A" opacity=".92"/>
+                  <text x="1225" y="842" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="1225" y1="823" x2="1225" y2="790" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="1070" y="762" width="310" height="28" rx="6" fill="#E05C3A"/>
+                  <text x="1225" y="780" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Join and Sign in look equal weight</text>
+                  <!-- callout 2: no welcome moment -->
+                  <circle cx="700" cy="440" r="14" fill="#C58A1C" opacity=".92"/>
+                  <text x="700" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">2</text>
+                  <line x1="700" y1="426" x2="700" y2="370" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="550" y="342" width="300" height="28" rx="6" fill="#C58A1C"/>
+                  <text x="700" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">No onboarding moment: cold drop-in</text>
+                </svg>
+              </div>
+              <span class="ar-label">Desktop</span>
+            </div>
+            <div class="ar-screen ar-phone">
+              <img src="assets/ar-phone-13.jpg" alt="Invite preview phone — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 390 844" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout 1: equal-weight CTAs -->
+                  <circle cx="195" cy="750" r="13" fill="#E05C3A" opacity=".92"/>
+                  <text x="195" y="755" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="195" y1="737" x2="195" y2="700" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="45" y="678" width="300" height="22" rx="5" fill="#E05C3A"/>
+                  <text x="195" y="693" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Guest join = Sign in: no primary CTA</text>
+                </svg>
+              </div>
+              <span class="ar-label">Phone</span>
+            </div>
+          </div>
+          <div class="ar-caption">
+            <span class="ar-tag">Competing affordances</span>
+            <p>This is the highest-stakes screen: the moment a friend decides whether to join. "Join as a guest" and "Sign in" sit at identical visual weight. No friendly welcome copy. The user drops cold into someone else's trip map.</p>
+          </div>
+        </div>
+
+        <!-- SLIDE 4: Sign in -->
+        <div class="ar-slide">
+          <div class="ar-screens">
+            <div class="ar-screen ar-desktop">
+              <img src="assets/ar-desktop-14.jpg" alt="Sign in desktop — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 1388 868" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout 1: empty canvas -->
+                  <circle cx="694" cy="600" r="14" fill="#C58A1C" opacity=".92"/>
+                  <text x="694" y="605" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="694" y1="586" x2="694" y2="540" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="534" y="512" width="320" height="28" rx="6" fill="#C58A1C"/>
+                  <text x="694" y="530" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">60% of page is empty background</text>
+                  <!-- callout 2: brand absent -->
+                  <circle cx="530" cy="155" r="14" fill="#E05C3A" opacity=".92"/>
+                  <text x="530" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">2</text>
+                  <line x1="530" y1="141" x2="530" y2="100" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="380" y="72" width="300" height="28" rx="6" fill="#E05C3A"/>
+                  <text x="530" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Brand mark = wordmark only</text>
+                </svg>
+              </div>
+              <span class="ar-label">Desktop</span>
+            </div>
+            <div class="ar-screen ar-phone">
+              <img src="assets/ar-phone-14.jpg" alt="Sign in phone — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 390 844" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout: 50%+ empty space below card -->
+                  <circle cx="195" cy="600" r="13" fill="#C58A1C" opacity=".92"/>
+                  <text x="195" y="605" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="195" y1="587" x2="195" y2="560" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="45" y="538" width="300" height="22" rx="5" fill="#C58A1C"/>
+                  <text x="195" y="553" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Half the screen is dead air</text>
+                </svg>
+              </div>
+              <span class="ar-label">Phone</span>
+            </div>
+          </div>
+          <div class="ar-caption">
+            <span class="ar-tag">Brand absent</span>
+            <p>A floating white card on a beige void. The mark is a wordmark only: no icon, no atmosphere. For a first-time user this is the whole product impression. More than half the viewport is unused background.</p>
+          </div>
+        </div>
+
+        <!-- SLIDE 5: Money -->
+        <div class="ar-slide">
+          <div class="ar-screens">
+            <div class="ar-screen ar-desktop">
+              <img src="assets/ar-desktop-06.jpg" alt="Money screen desktop — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 1388 868" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- callout 1: estimate vs logged confusion -->
+                  <circle cx="1120" cy="220" r="14" fill="#E05C3A" opacity=".92"/>
+                  <text x="1120" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="1106" y1="220" x2="1040" y2="220" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="790" y="206" width="250" height="28" rx="6" fill="#E05C3A"/>
+                  <text x="915" y="224" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Estimate vs logged: tiny monospace text</text>
+                  <!-- callout 2: color-only encoding -->
+                  <circle cx="1360" cy="650" r="14" fill="#C58A1C" opacity=".92"/>
+                  <text x="1360" y="655" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">2</text>
+                  <line x1="1346" y1="650" x2="1300" y2="650" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="1050" y="636" width="250" height="28" rx="6" fill="#C58A1C"/>
+                  <text x="1175" y="654" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Color-only balance: red = owes money</text>
+                </svg>
+              </div>
+              <span class="ar-label">Desktop</span>
+            </div>
+            <div class="ar-screen ar-phone">
+              <img src="assets/ar-phone-06.jpg" alt="Money screen phone — original design">
+              <div class="ar-overlay">
+                <svg viewBox="0 0 390 844" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="195" cy="300" r="13" fill="#E05C3A" opacity=".92"/>
+                  <text x="195" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">1</text>
+                  <line x1="195" y1="287" x2="195" y2="250" stroke="#E05C3A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="45" y="228" width="300" height="22" rx="5" fill="#E05C3A"/>
+                  <text x="195" y="243" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="IBM Plex Sans,sans-serif">Estimate + logged look identical</text>
+                </svg>
+              </div>
+              <span class="ar-label">Phone</span>
+            </div>
+          </div>
+          <div class="ar-caption">
+            <span class="ar-tag">Undifferentiated data types</span>
+            <p>Estimated costs and logged (actual) costs share the same visual treatment. The only difference is a small monospace note beneath each line. Balance totals use red and green alone — no icon or word to reinforce meaning.</p>
+          </div>
+        </div>
+
+      </div><!-- /ar-track -->
+
+      <div class="ar-nav">
+        <button class="ar-btn ar-prev" onclick="arMove(-1)" aria-label="Previous screen">&#8592;</button>
+        <div class="ar-dots" id="ar-dots">
+          <button class="ar-dot active" onclick="arGo(0)"></button>
+          <button class="ar-dot" onclick="arGo(1)"></button>
+          <button class="ar-dot" onclick="arGo(2)"></button>
+          <button class="ar-dot" onclick="arGo(3)"></button>
+          <button class="ar-dot" onclick="arGo(4)"></button>
+        </div>
+        <button class="ar-btn ar-next" onclick="arMove(1)" aria-label="Next screen">&#8594;</button>
+      </div>
+    </div><!-- /ar-carousel -->
+
+    <script>
+    (function(){
+      var cur=0, total=5;
+      function arGo(n){
+        cur=Math.max(0,Math.min(total-1,n));
+        document.getElementById('ar-track').style.transform='translateX(-'+cur+'00%)';
+        document.querySelectorAll('.ar-dot').forEach(function(d,i){d.classList.toggle('active',i===cur);});
+      }
+      window.arMove=function(d){arGo(cur+d);};
+      window.arGo=arGo;
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="s" id="user-flow">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);align-items:end;margin-bottom:var(--s-6)">
+      <div>
+        <div class="kick"><b>04</b> · User flow</div>
+        <h2>Navigation and user flow were the core problem.</h2>
+        <p class="lead">Going through all the screens and existing design, the biggest issue wasn't visual. It was structural. The app had no clear path. So before touching any screen, I mapped the full user flow to give the product a skeleton.</p>
+        <p style="color:var(--case);font-size:var(--fs-2);margin-top:16px">This flow defined who does what, when: organizer vs member, and every branch point where the app needs to respond.</p>
+      </div>
+      <div class="card">
+        <h3>User-flow skill</h3>
+        <p>Draws one task as a flowchart: standard shapes, every Yes and No branch spelled out, a legend, and who is deciding.</p>
+        <a class="btnlink" href="https://github.com/GangishettySanjana/user-flow-diagram" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <details style="margin-top:var(--s-4)"><summary style="cursor:pointer;font-size:var(--fs-2);font-weight:600;text-underline-offset:4px">The story and the rules+</summary>
+          <div style="margin-top:var(--s-3);font-size:var(--fs-2);line-height:1.6;color:var(--case)">
+            <p>The developer had started building with AI help, and the first screens had a basic interface that I found hard to follow from start to finish. I gave everything to my AI assistant and asked it to explain. I love user flows, so I asked it to draw one next. The first flow it drew looked right but left out the real branches.</p>
+            <p style="margin-top:var(--s-2)">So I wrote down what a trustworthy user flow needs and published it on GitHub.</p>
+            <ul style="padding-left:var(--s-5);margin-top:var(--s-2)">
+              <li><b>One task, one product.</b> No feelings or other channels. That's a journey map.</li>
+              <li><b>Standard shapes.</b> Ovals, rectangles, diamonds, parallelograms, and a legend.</li>
+              <li><b>Every branch spelled out.</b> Each exit starts with "Yes" or "No".</li>
+              <li><b>Who is deciding.</b> A person choosing, or the app checking.</li>
+            </ul>
+            <p style="margin-top:var(--s-2)">The conventions come from Figma's guide, the Nielsen Norman Group, and the Interaction Design Foundation.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <img src="assets/user-flow.jpg" alt="Trinner user flow, drawn by the user-flow skill" style="width:100%;display:block;border-radius:12px">
+  </div>
+</section>
+
+<section class="s alt" id="front-door">
+  <div class="wrap">
+    <div class="kick"><b>05</b> · The front door</div>
+    <h2>The marketing site and how a shared plan looks.</h2>
+    <p class="lead">Understand Trinner in one line. Trust the link a friend sends.</p>
+    <figure class="fig" style="margin-bottom:var(--s-5)">
+      <div class="frame" style="padding:0;overflow:hidden;border-radius:12px;background:#000">
+        <video src="trinner-frontdoor.mp4" autoplay muted loop playsinline style="width:100%;display:block;border-radius:12px" aria-label="Live scroll through the Trinner marketing site"></video>
+      </div>
+      <figcaption>trinner.app/welcome — live product</figcaption>
+    </figure>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)">
+      <figure class="fig" style="margin:0"><div class="frame"><img src="assets/share-link.jpg" alt="Share link card: Plan the trip collaboratively, on the web and in the app"></div><figcaption>Share link card</figcaption></figure>
+      <figure class="fig" style="margin:0"><div class="frame"><img src="assets/invite-card.jpg" alt="Invite card: You're invited. Let's get on the road."></div><figcaption>Invite card</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="product">
+  <div class="wrap">
+    <div class="kick"><b>06</b> · The product</div>
+    <h2>Four decisions that shaped the product.</h2>
+    <p class="lead">Walking every flow screen by screen showed me where a group would get stuck.</p>
+    <div class="cards" style="display:flex;flex-direction:column;gap:var(--s-6)">
+      <div class="card" style="display:flex;flex-direction:column;gap:var(--s-5)">
+        <div style="overflow:hidden;border-radius:8px;border:1px solid var(--line)"><img src="assets/deck-add-stop.jpg" alt="Add stops screen" style="width:100%;display:block"></div>
+        <div><span class="n">01</span><h3>One main action per screen</h3>
+          <p>One primary CTA, so the next step is clear.</p>
+          <div class="considered">
+            <div class="chead">We considered</div>
+            <div class="copt"><span>Two equal-weight buttons per screen (Save + Next step)</span><span class="rej">→ parallel paths cluttered every branch in the flow</span></div>
+            <div class="copt"><span>One primary CTA, everything else quiet</span><span class="chosen-tag">Chosen</span></div>
+          </div>
+          <details><summary>The full story</summary><div class="more"><p><b>Earlier approach.</b> Early screens had two equal-weight buttons side by side: "Save" and "Next step". In the user-flow review, both paths branched off every screen, which made the flow chart look like a web. That was the signal to simplify.</p><p><b>What I did.</b> Each screen has one primary CTA. Everything else is a thin outline or a quiet button.</p><p><b>Why.</b> A group plans together, so the next step has to be obvious to someone opening the app for the first time. When two buttons compete, people don't know which one to press.</p><p><b>What I'd do differently.</b> I'd test whether people who skim miss the quiet buttons.</p></div></details></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:var(--s-5)">
+        <div style="overflow:hidden;border-radius:8px;border:1px solid var(--line)"><img src="assets/deck-fit-check.jpg" alt="Fit check screen" style="width:100%;display:block"></div>
+        <div><span class="n">02</span><h3>A bar that says if the plan fits</h3>
+          <p>One Next button, never the step you're already on.</p>
+          <div class="considered">
+            <div class="chead">We considered</div>
+            <div class="copt"><span>Tabbed navigation: Stops · Dates · Stay · Budget · Sign-off</span><span class="rej">→ no clear order, users jumped tabs out of sequence</span></div>
+            <div class="copt"><span>Single-step status bar with one next action</span><span class="chosen-tag">Chosen</span></div>
+          </div>
+          <details><summary>The full story</summary><div class="more"><p><b>Earlier approach.</b> The first prototype used a tabbed nav (Stops · Dates · Stay · Budget · Sign-off). This created a "which tab is next?" problem; the order wasn't clear, and I found myself clicking tabs in a different sequence each time I tested it.</p><p><b>What I did.</b> A bar at the top says whether the plan fits ("This fits comfortably") and has one button for the next step.</p><p><b>Why.</b> Planning has an order: stops, dates, stay, sign-off, lock. The bar always says what's next, so nobody has to hunt through tabs.</p><p><b>What I'd do differently.</b> The bar counts dates voting and dates locked as one step. I'd watch whether people expect two.</p></div></details></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:var(--s-5)">
+        <div style="overflow:hidden;border-radius:8px;border:1px solid var(--line)"><img src="assets/deck-money.jpg" alt="Money tab with budget per person" style="width:100%;display:block"></div>
+        <div><span class="n">03</span><h3>A budget per person</h3>
+          <p>The organizer sets it. Everyone else can see it, not change it.</p>
+          <div class="considered">
+            <div class="chead">We considered</div>
+            <div class="copt"><span>Inline budget field on the Add stops screen</span><span class="rej">→ easy to skip, buried; nobody entered one in flow testing</span></div>
+            <div class="copt"><span>Standalone Money tab, set by the organizer</span><span class="chosen-tag">Chosen</span></div>
+          </div>
+          <details><summary>The full story</summary><div class="more"><p><b>Earlier approach.</b> The first version put budget entry inline on the Add stops screen, a small field next to the first stop. The survey found that 14 of 18 people already use a cost-splitting app separately, so money was clearly a bigger topic than a footnote. I moved it to its own tab.</p><p><b>What I did.</b> The organizer sets a budget per person on the Money tab, or when creating the trip. Everyone else sees "Budget set by Mira." If there's no budget yet, a quiet note on Add stops asks for one.</p><p><b>Why.</b> When I walked through the flow myself, I couldn't tell who should add the budget, and I never entered one. That told me it was hidden. The fit check needs a number to compare against.</p><p><b>What I'd do differently.</b> A budget per person doesn't work for groups that split costs unevenly, like a couple sharing a room.</p></div></details></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:var(--s-5)">
+        <div style="overflow:hidden;border-radius:8px;border:1px solid var(--line)"><img src="assets/deck-lock.jpg" alt="Lock the plan screen" style="width:100%;display:block"></div>
+        <div><span class="n">04</span><h3>A locked moment, two views</h3>
+          <p>Organizers lock the plan. Members see who did, with no Unlock.</p>
+          <div class="considered">
+            <div class="chead">We considered</div>
+            <div class="copt"><span>One lock screen shown to everyone identically</span><span class="rej">→ organizers need to act, members only need to know; same screen confused both</span></div>
+            <div class="copt"><span>Organizer lock action + member read-only confirmation</span><span class="chosen-tag">Chosen</span></div>
+          </div>
+          <details><summary>The full story</summary><div class="more"><p><b>What I did.</b> When everyone is in, the organizer sees Lock the plan. Once locked, the screen says what happened: who was told, who can change things, and how to unlock. Members see "Locked by Mira."</p><p><b>Why.</b> Locking is when a chat becomes a plan. It needed a real moment, not a one-line message.</p><p><b>What I'd do differently.</b> I'd watch how members feel when they can't change anything. A "request a change" button might help.</p></div></details></div>
+      </div>
+    </div>
+
+    <div class="app-embed">
+      <video src="assets/trinner-walkthrough-trimmed.mp4" autoplay loop muted playsinline style="width:100%;display:block;border-radius:0"></video>
+    </div>
+    <p style="margin-top:var(--s-5);text-align:center"><a href="https://trinner.app/#/" target="_blank" rel="noopener" style="color:var(--case);font-weight:600;font-size:var(--fs-3);letter-spacing:.01em;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px">Visit the live app here for more ↗</a></p>
+    <div class="phones">
+      <figure class="fig"><div class="frame"><img src="assets/phone-money.jpg" alt="Money on the phone"></div><figcaption>Phone: Money</figcaption></figure>
+      <figure class="fig"><div class="frame"><img src="assets/phone-signoff.jpg" alt="Sign-off on the phone"></div><figcaption>Phone: everyone's in</figcaption></figure>
+      <figure class="fig"><div class="frame"><img src="assets/phone-locked.jpg" alt="The plan is locked on the phone"></div><figcaption>Phone: the plan is locked</figcaption></figure>
+      <div class="phones-note" style="align-self:center;padding-left:var(--s-3)">
+        <p style="font-size:var(--fs-3);font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.3">Same flows, built for phone.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:64px;align-items:start">
+      <div>
+        <div class="kick">Edge cases I designed for</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin-top:var(--s-5)">
+          <div class="card"><h3 style="color:var(--case)">The plan changes</h3><p>Everyone is asked "I'm in" again, with a reason.</p></div>
+          <div class="card"><h3 style="color:var(--case)">Organizer vs member</h3><p>Different screens, same plan.</p></div>
+          <div class="card"><h3 style="color:var(--case)">No budget yet</h3><p>An estimate, plus a quiet nudge.</p></div>
+          <div class="card"><h3 style="color:var(--case)">Someone's missing</h3><p>The list shows who's in and who's waiting.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="kick">What we dropped</div>
+        <div style="display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-5)">
+          <span class="chip dim" style="display:block;width:fit-content">Repeated buttons</span>
+          <span class="chip dim" style="display:block;width:fit-content">Emoji reactions</span>
+          <span class="chip dim" style="display:block;width:fit-content">Tabbed navigation</span>
+          <span class="chip dim" style="display:block;width:fit-content">Inline budget on stops screen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="design-system">
+  <div class="wrap">
+    <div class="kick"><b>07</b> · The design system</div>
+    <h2>The product had drifted from its own design, so I wrote the system down.</h2>
+    <p class="lead">One source a person or an AI assistant can follow, and the developer can build from.</p>
+    <div class="chips">
+      <span class="chip">Colors, type, spacing</span><span class="chip">17 components</span><span class="chip">A Conditions page</span><span class="chip">Light and dark</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--s-4)">
+      <figure class="fig"><div class="frame"><img src="assets/ds-02.jpg" alt="Design system page: the audit"></div><figcaption>Design system: the audit</figcaption></figure>
+      <figure class="fig"><div class="frame"><img src="assets/ds-03.jpg" alt="Design system color page"></div><figcaption>Design system: color</figcaption></figure>
+      <figure class="fig"><div class="frame"><img src="assets/ds-08.jpg" alt="Design system conditions page"></div><figcaption>Design system: conditions</figcaption></figure>
+      <figure class="fig"><div class="frame"><img src="assets/ds-11.jpg" alt="Design system: 17 components"></div><figcaption>Design system: 17 components</figcaption></figure>
+    </div>
+    <div style="margin-top:var(--s-8);border:1.5px solid var(--case);border-radius:12px;padding:var(--s-4) var(--s-5);background:#fff;display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <p style="font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--case);text-transform:uppercase;margin-bottom:4px">Skill built alongside this</p>
+        <p style="font-size:var(--fs-4);font-weight:600;color:var(--head);margin-bottom:4px">design-system-keeper</p>
+        <p style="font-size:var(--fs-2);color:var(--muted)"><span style="font-weight:600;color:var(--head);letter-spacing:.06em;font-size:10px;text-transform:uppercase">SAVE</span> decided &nbsp;·&nbsp; <span style="font-weight:600;color:var(--head);letter-spacing:.06em;font-size:10px;text-transform:uppercase">PARK</span> undecided &nbsp;·&nbsp; <span style="font-weight:600;color:var(--head);letter-spacing:.06em;font-size:10px;text-transform:uppercase">SKIP</span> noise</p>
+      </div>
+      <a href="https://github.com/GangishettySanjana/design-system-keeper" target="_blank" rel="noopener" class="btnlink" style="flex-shrink:0">View on GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="handoff">
+  <div class="wrap">
+    <div class="kick"><b>08</b> · The handoff</div>
+    <h2>Every decision packaged for the developer to build from.</h2>
+    <p class="lead">Slide decks walked through each change: what to fix, where, and why, alongside a written spec and annotated screens.</p>
+    <div style="position:relative;margin:var(--s-5) calc(-1 * var(--pad)) 0;overflow:hidden;transition:height .35s cubic-bezier(.4,0,.2,1)" id="handoff-carousel">
+      <div style="display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1);align-items:flex-start" id="handoff-track">
+        <div style="min-width:100%;box-sizing:border-box;padding:0 var(--pad)"><div class="frame"><img src="assets/deck-01.jpg" alt="Handoff deck summary"></div></div>
+        <div style="min-width:100%;box-sizing:border-box;padding:0 var(--pad)"><div class="frame"><img src="assets/deck-03.jpg" alt="Handoff deck change 1"></div></div>
+        <div style="min-width:100%;box-sizing:border-box;padding:0 var(--pad)"><div class="frame"><img src="assets/deck-06.jpg" alt="Handoff deck zoomed detail"></div></div>
+        <div style="min-width:100%;box-sizing:border-box;padding:0 var(--pad)"><div class="frame"><img src="assets/deck-12.jpg" alt="Handoff deck small details"></div></div>
+      </div>
+    </div>
+    <p id="handoff-caption" style="font-size:var(--fs-2);font-weight:500;color:var(--muted);margin-top:var(--s-3)">Handoff deck: summary</p>
+    <div class="ar-nav" style="margin-top:24px">
+      <button class="ar-btn" id="handoff-prev">←</button>
+      <div class="ar-dots" id="handoff-dots" style="flex:1;justify-content:center">
+        <button class="ar-dot active"></button>
+        <button class="ar-dot"></button>
+        <button class="ar-dot"></button>
+        <button class="ar-dot"></button>
+      </div>
+      <button class="ar-btn" id="handoff-next">→</button>
+    </div>
+    <script>
+    (function(){
+      var track=document.getElementById('handoff-track');
+      var carousel=document.getElementById('handoff-carousel');
+      var cap=document.getElementById('handoff-caption');
+      var dots=document.querySelectorAll('#handoff-dots .ar-dot');
+      var captions=['Handoff deck: summary','Handoff deck: one change in full','Handoff deck: zoomed-in detail','Handoff deck: small details'];
+      var idx=0,total=4;
+      function setHeight(){var frame=track.children[idx].querySelector('.frame');carousel.style.height=frame.offsetHeight+'px';}
+      function go(n){idx=(n+total)%total;track.style.transform='translateX(-'+idx*100+'%)';dots.forEach(function(d,i){d.classList.toggle('active',i===idx);});cap.textContent=captions[idx];setHeight();}
+      document.getElementById('handoff-prev').addEventListener('click',function(){go(idx-1);});
+      document.getElementById('handoff-next').addEventListener('click',function(){go(idx+1);});
+      dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
+      if(document.readyState==='complete'){setHeight();}else{window.addEventListener('load',setHeight);}
+    })();
+    </script>
+    <div class="cards">
+      <div class="card"><span class="n">1</span><h3>The package</h3><p>Every decision in one document, a token map, 38 screens in light and dark, two clickable prototypes.</p></div>
+      <div class="card"><span class="n">2</span><h3>The decks</h3><p>The finished design next to what the build showed, with what to fix and why.</p></div>
+    </div>
+    <details><summary>Why decks</summary><div class="more"><p>They gave the developer and me the same picture: this is what I mean, this is what I want built, these parts don't look right yet, and these details worry me. They also walked through the edge cases one at a time.</p></div></details>
+    <p class="tcap">Full handoff decks are available on request.</p>
+  </div>
+</section>
+
+<section class="s alt" id="skill">
+  <div class="wrap">
+    <div class="kick"><b>09</b> · The skills I built</div>
+    <h2>When I couldn't read the build, I built a way to read it.</h2>
+    <p class="lead">A skill that draws a user flow from a product's real docs and screens, and one that keeps design decisions from getting lost.</p>
+    <div class="cards">
+      <div class="card"><h3>User-flow skill</h3>
+        <p>Draws one task as a flowchart: standard shapes, every Yes and No branch spelled out, a legend, and who is deciding.</p>
+        <a class="btnlink" href="https://github.com/GangishettySanjana/user-flow-diagram" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <details><summary>The story and the rules</summary><div class="more">
+          <p>The developer had started building with AI help, and the first screens had a basic interface that I found hard to follow from start to finish. I gave everything to my AI assistant and asked it to explain. I love user flows, so I asked it to draw one next. The first flow it drew looked right but left out the real branches.</p>
+          <p>So I wrote down what a trustworthy user flow needs and published it on GitHub. Feel free to download it and use it.</p>
+          <ul><li><b>One task, one product.</b> No feelings or other channels. That's a journey map.</li><li><b>Standard shapes.</b> Ovals, rectangles, diamonds, parallelograms, and a legend.</li><li><b>Every branch spelled out.</b> Each exit starts with "Yes" or "No".</li><li><b>Who is deciding.</b> A person choosing, or the app checking.</li></ul>
+          <p>The conventions come from Figma's guide, the Nielsen Norman Group, and the Interaction Design Foundation.</p></div></details></div>
+      <div class="card"><h3>design-system-keeper</h3>
+        <p>Reads a working project, compares it with the saved design system, and decides what to keep so nothing is lost.</p>
+        <p><span class="k">Save</span> decided · <span class="k">Park</span> undecided · <span class="k">Skip</span> noise</p>
+        <a class="btnlink" href="https://github.com/GangishettySanjana/design-system-keeper" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <details><summary>How it works and how I tested it</summary><div class="more">
+          <p>It finds the sources (code, prototypes, written decisions, assets, the existing system). A script collects the colors, radii, sizes, spacing, shadows and layers actually used. It adds changes without deleting anything, then reports what it saved, parked and skipped.</p>
+          <p><b>Save</b> when a person decided it, it keeps coming up, or breaking it causes a visible problem. <b>Park</b> when it's undecided or two sources disagree. <b>Skip</b> for test data, rejected experiments, private data and typos.</p>
+          <p><b>Tested.</b> A fresh agent got only the skill and a small sample project. It saved decided rules with reasons, recorded a rejected color as rejected, parked an undecided question, and flagged a 30px tab bar as a conflict with the 44px rule.</p></div></details>
+        <div class="todo"><b>Where it stands</b> Tested once on a sample project, not yet on the full product.</div></div>
+    </div>
+    <div class="aicall">
+      <div class="n">~30</div>
+      <div>
+        <h3>Issues found and fixed before handoff</h3>
+        <p>Four rounds of AI test agents, each playing a different kind of user: a new user trying the first flow, a "roast" user looking for ways to break it, an edge-case agent checking every branch, and an accessibility agent checking contrast, tap targets and screen-reader labels. The biggest round returned about 30 issues. Long names running off cards. Members seeing Delete trip. Tap targets under 44px. I fixed every one and ran two more passes.</p>
+        <p style="margin-top:var(--s-3)">This wasn't testing with real groups, it was using AI to cover the ground I couldn't cover alone, so the developer received something that had already been stress-tested.</p>
+      </div>
+    </div>
+    <figure class="fig"><div class="frame"><img src="assets/ds-18.jpg" alt="design-system-keeper skill page"></div><figcaption>design-system-keeper: skill page</figcaption></figure>
+  </div>
+</section>
+
+<section class="s" id="review">
+  <div class="wrap">
+    <div class="kick"><b>10</b> · Review and updates</div>
+    <h2>Keeping the build and the design in step.</h2>
+    <p class="lead">I treated review as part of the design, not something after it.</p>
+    <div class="tl">
+      <div class="st"><i>1</i><h3>Test</h3><p>AI test agents tried the prototypes. About 30 issues found and fixed.</p></div>
+      <div class="st"><i>2</i><h3>Review the build</h3><p>I compared the live app with the design.</p></div>
+      <div class="st"><i>3</i><h3>List what changed</h3><p>23 items, only what was new.</p></div>
+      <div class="st"><i>4</i><h3>Check my list</h3><p>I read it against the developer's code.</p></div>
+      <div class="st"><i>5</i><h3>Build safely</h3><p>A prompt for small, undoable changes.</p></div>
+    </div>
+    <details><summary>Read each step</summary><div class="more">
+      <p><b>1. Testing before I handed anything over.</b> I used AI test agents that played new users, "roast" users who try to break the flow, and agents that checked flows, edge cases and accessibility. The biggest round found about 30 issues, like long names running off cards, members seeing Delete trip, and tap targets under 44px. I fixed them all and ran two more passes. This was testing with agents, not with real groups yet.</p>
+      <p><b>2. A review of the live build.</b> I signed in, opened a test trip and compared it with the design, without creating or editing anything. It followed the design closely. I found one bug (Money split costs by 5 on a one-person trip), a few features marked "Coming soon", and some small gaps.</p>
+      <p><b>3. A short list of what changed.</b> I compared the newest release with the design and wrote down only what was new: 23 items, each with where to start in the code, the exact wording, and the reason.</p>
+      <p><b>4. I checked my own list.</b> I read it against the developer's code and corrected it. I'd assumed a Share step the app doesn't have, and I'd missed duplicate buttons in the bar.</p>
+      <p><b>5. A safe way to build it.</b> A prompt for the developer's AI coding assistant: smallest edits, one item at a time, one commit per item, and checks after each. The footer went out as its own package.</p></div></details>
+  </div>
+</section>
+
+<section class="s alt" id="impact">
+  <div class="wrap">
+    <div class="kick"><b>11</b> · Outcomes and reflection</div>
+    <h2>What shipped, what this validated, what's still open.</h2>
+    <p class="lead">From October: first research conversation to a live product with a full design system behind it.</p>
+
+    <div class="outcomes">
+      <div class="card">
+        <span class="outcome-tag live">Shipped</span>
+        <h3>End-to-end for two platforms</h3>
+        <p>38 screens across a phone app and a marketing website, in light and dark. The developer received a complete package: clickable prototypes, token spec, 17 component definitions, and 5 rounds of handoff decks.</p>
+      </div>
+      <div class="card">
+        <span class="outcome-tag live">Shipped</span>
+        <h3>Live at trinner.app</h3>
+        <p>The product is live. The developer has the design system, the decks, and a prompt for making safe, undoable changes one item at a time. The design is in the build, not just in Figma.</p>
+      </div>
+      <div class="card">
+        <span class="outcome-tag live">Shipped</span>
+        <h3>Two AI skills on GitHub</h3>
+        <p>user-flow-diagram and design-system-keeper, built to do work this project needed, now published for anyone to use. Both emerged from real problems I hit on this project.</p>
+      </div>
+      <div class="card">
+        <span class="outcome-tag validated">Validated</span>
+        <h3>Survey → product decisions</h3>
+        <p>Every major product decision traces back to a specific survey finding. The flow from "17 of 18 plan in a group chat" to "a bar that says what comes next" is documented and legible.</p>
+      </div>
+      <div class="card">
+        <span class="outcome-tag validated">Validated</span>
+        <h3>AI testing as a design stage</h3>
+        <p>Four rounds of AI test agents caught ~30 issues before the developer touched the design. This is now part of how I work: testing with agents before handoff, not after.</p>
+      </div>
+      <div class="card">
+        <span class="outcome-tag pending">Still to test</span>
+        <h3>Real-group usage</h3>
+        <p>No usage data yet, so I'm not showing any. The real test is a group that doesn't know I designed it, planning a trip they actually go on. That hasn't happened yet.</p>
+      </div>
+    </div>
+
+    <p class="pull">The hardest part wasn't any one screen. It was keeping the design and the build in step.</p>
+    <details><summary>What I'd do differently</summary><div class="more"><p>I'd build the update list from the developer's code from the start, not from my memory of the prototype, and agree a quick smoke test before each release. I'd get into the build earlier. And I'd test the whole flow with a real group, not just walk through it myself.</p></div></details>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><div class="end"><a href="/#work" target="_parent">← Back to work</a><span>Sanjana Gangishetty · Product Designer · 2026</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image" tabindex="-1"><img alt=""></div>
+<script>
+(function(){
+  var v=document.getElementById('trailer'),b=document.getElementById('snd');
+  b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused){v.play().catch(function(){});}b.textContent=v.muted?'Sound on':'Sound off';b.setAttribute('aria-pressed',String(!v.muted));});
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  var opener=null;
+  function open(f){var i=f.querySelector('img');li.src=i.src;li.alt=i.alt;opener=f;lb.classList.add('on');lb.focus();}
+  document.querySelectorAll('.fig .frame').forEach(function(f){
+    var i=f.querySelector('img');f.setAttribute('tabindex','0');f.setAttribute('role','button');f.setAttribute('aria-label','Enlarge: '+(i&&i.alt?i.alt:'image'));
+    f.addEventListener('click',function(){open(f);});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f);}});
+  });
+  function close(){lb.classList.remove('on');if(opener){opener.focus();opener=null;}}
+  lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+(function(){
+  var secs=['problem','synthesis','as-received','user-flow','front-door','product','design-system','handoff','skill','review','impact'];
+  var links=document.querySelectorAll('.sidenav a');
+  if(!links.length)return;
+  var active=null;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id=e.target.id;
+        links.forEach(function(l){
+          var isActive=l.getAttribute('href')==='#'+id;
+          l.classList.toggle('active',isActive);
+        });
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px',threshold:0});
+  secs.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
