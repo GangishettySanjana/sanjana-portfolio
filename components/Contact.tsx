@@ -31,7 +31,7 @@ export default function Contact() {
         <div style={{ marginBottom: 48 }}>
           <p style={{
             fontFamily: "'Cabinet Grotesk', sans-serif",
-            fontSize: 'clamp(32px, 5vw, 60px)',
+            fontSize: '40px',
             fontWeight: 400,
             color: '#111827',
             lineHeight: 1.1,
@@ -48,7 +48,7 @@ export default function Contact() {
             <a
               href={`mailto:${email}`}
               style={{
-                fontFamily: "'Satoshi', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: 15,
                 fontWeight: 500,
                 color: '#111827',
@@ -74,7 +74,7 @@ export default function Contact() {
                 border: `1px solid ${copied ? 'rgba(34,197,94,0.3)' : '#111827'}`,
                 borderRadius: 999,
                 padding: '7px 16px',
-                fontFamily: "'Satoshi', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: 10,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
@@ -120,7 +120,7 @@ export default function Contact() {
               style={{
                 display: 'flex', alignItems: 'center', gap: 12,
                 textDecoration: 'none',
-                fontFamily: "'Satoshi', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: '#111827',
                 transition: 'opacity 0.2s',
@@ -144,18 +144,18 @@ export default function Contact() {
           gap: 24,
         }} className="footer-bottom">
           <div>
-            <p style={{ fontFamily: "'Satoshi', sans-serif", fontSize: 13, color: '#111827', margin: '0 0 4px' }}>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#111827', margin: '0 0 4px' }}>
               © 2026 Sanjana Gangishetty
             </p>
-            <p style={{ fontFamily: "'Satoshi', sans-serif", fontSize: 13, color: '#6B7280', margin: 0, fontStyle: 'italic' }}>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#6B7280', margin: 0, fontStyle: 'italic' }}>
               Still thinking about why seamlessness is so rare.
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <p style={{ fontFamily: "'Satoshi', sans-serif", fontSize: 13, color: '#111827', margin: '0 0 4px' }}>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#111827', margin: '0 0 4px' }}>
               Made in the US, by yours truly.
             </p>
-            <p style={{ fontFamily: "'Satoshi', sans-serif", fontSize: 13, color: '#6B7280', margin: 0 }}>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#6B7280', margin: 0 }}>
               Last updated May 2026
             </p>
           </div>

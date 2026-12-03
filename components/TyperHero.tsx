@@ -13,7 +13,7 @@ export default function TyperHero() {
     const el = ref.current
     if (!el) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const typer = new Typer(el, { fps: 20, cycles: 3, initVisible: reduced })
+    const typer = new Typer(el, { fps: 20, cycles: 0, initVisible: true, variations: [] })
 
     if (reduced) return () => typer.destroy()
 

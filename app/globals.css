@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Skip-to-main link (WCAG 2.4.1) — hidden until focused by keyboard */
+.skip-to-main {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #fff;
+  color: #1e5dac;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #1e5dac;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: top 0.15s;
+}
+.skip-to-main:focus {
+  top: 16px;
+}
+
 /* Site-wide keyboard-focus safety net (WCAG 2.4.7). Components define their
    own :focus-visible ring where they need a custom offset/radius; this just
    guarantees nothing interactive is ever silently outline:none. */
@@ -60,7 +80,7 @@ video { pointer-events: none; }
   text-decoration: none;
   transition: color 0.3s ease-in-out, background 0.3s ease-in-out;
   user-select: none;
-  font-size: 11px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 .fancy::before {
@@ -146,7 +166,7 @@ video { pointer-events: none; }
   /* Display font token — all var(--font-serif) references resolve here.
      Previously Gemunu Libre (self-hosted woff2), now Cabinet Grotesk. */
   /* ── 3-font system ──────────────────────────────
-     1. Satoshi      → body copy, UI labels (everywhere)
+     1. Inter          → body copy, UI labels (everywhere)
      2. Cabinet Grotesk → headings, display (everywhere)
      3. Instrument Serif → accent-only: About hero, pull quotes,
         key moments where you want the eye to pause
@@ -154,8 +174,8 @@ video { pointer-events: none; }
   --font-serif: 'Cabinet Grotesk', sans-serif;
   --font-display: 'Cabinet Grotesk', sans-serif;
   --font-heading: 'Cabinet Grotesk', sans-serif;
-  --font-body: 'Satoshi', sans-serif;
-  --font-label: 'Satoshi', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
   --font-accent: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   /* Color tokens */
   --color-bg: #FFFFFF;
@@ -269,7 +289,7 @@ aside::-webkit-scrollbar { display: none; }
 /* iMessage-style Sanju chat */
 .imsg {
   position: relative; max-width: 80%; padding: 8px 13px; border-radius: 18px;
-  font-size: 14.5px; line-height: 1.38; word-break: break-word;
+  font-size: 12px; line-height: 1.4; word-break: break-word;
   font-family: var(--font-body), 'Inter', system-ui, sans-serif;
 }
 .imsg-received { background: #e9e9eb; color: #1c1c1e; border-bottom-left-radius: 5px; }
@@ -291,7 +311,7 @@ aside::-webkit-scrollbar { display: none; }
   background: #fff; border-bottom-left-radius: 12px;
 }
 .imsg-chip {
-  font-size: 12.5px; color: #0a7cff; border: 1px solid rgba(10, 124, 255, 0.4);
+  font-size: 13px; color: #0a7cff; border: 1px solid rgba(10, 124, 255, 0.4);
   border-radius: 999px; padding: 6px 13px; background: #fff; text-align: left;
   transition: background 0.15s ease, transform 0.12s ease;
 }
@@ -303,7 +323,7 @@ aside::-webkit-scrollbar { display: none; }
 }
 .imsg-input {
   flex: 1; min-width: 0; border: 1px solid #d5d5da; border-radius: 999px;
-  padding: 8px 15px; font-size: 14.5px; line-height: 1.2; outline: none;
+  padding: 8px 15px; font-size: 14px; line-height: 1.2; outline: none;
   background: #fff; color: #1c1c1e;
 }
 .imsg-input::placeholder { color: #a1a1a6; }
@@ -701,6 +721,14 @@ aside::-webkit-scrollbar { display: none; }
   gap: clamp(36px, 5vw, 72px);
   align-items: center;
 }
+.about-para-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.5vw, 24px);
+}
+@media (max-width: 600px) {
+  .about-para-grid { grid-template-columns: 1fr; }
+}
 
 /* 2 · journey: three beats alternating either side of a centre line */
 .about-journey-line {
@@ -747,7 +775,7 @@ aside::-webkit-scrollbar { display: none; }
 /* ── Lanyard ID badge ─────────────────────────────────────────────
    Recolour the whole thing from --badge-accent. */
 .idbadge {
-  --badge-accent: #BE3A2B;
+  --badge-accent: #3D4B6B;
   --badge-card: #F5F0E4;
   position: relative;
   display: flex;
@@ -1305,8 +1333,11 @@ aside::-webkit-scrollbar { display: none; }
 }
 .site-nav-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; max-width: 1200px; margin: 0 auto;
-  padding: 14px clamp(20px, 5vw, 40px);
+  gap: 16px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px clamp(24px, 5vw, 40px);
 }
 .site-nav.scrolled {
   background: rgba(255, 255, 255, 0.62);
@@ -1320,17 +1351,17 @@ aside::-webkit-scrollbar { display: none; }
 }
 .site-status {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 12.5px; font-weight: 600; color: rgba(28, 42, 58, 0.72); white-space: nowrap;
+  font-size: 13px; font-weight: 600; color: rgba(28, 42, 58, 0.72); white-space: nowrap;
 }
 a.site-status { text-decoration: none; transition: color 0.15s ease; }
 .site-status-cta { color: #1c2a3a; }
 a.site-status:hover .site-status-cta { text-decoration: underline; text-underline-offset: 2px; }
 .site-dot { width: 8px; height: 8px; border-radius: 50%; background: #25c26e; box-shadow: 0 0 0 3px rgba(37,194,110,0.2); }
-.site-nav-right { display: flex; align-items: center; gap: 22px; }
-.site-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
-.site-links a { color: #1c2a3a; text-decoration: none; opacity: 0.85; transition: opacity 0.15s; }
+.site-nav-right { display: flex; align-items: center; gap: 24px; }
+.site-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
+.site-links a { color: #1c2a3a; text-decoration: none; opacity: 0.85; transition: opacity 0.15s; padding-block: 12px; }
 .site-links a:hover { opacity: 1; }
-.site-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px;
+.site-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px;
   padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 10px; }
 .site-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #1c2a3a;
   margin: 0 auto; transition: transform 0.22s ease, opacity 0.22s ease; }
@@ -1339,16 +1370,17 @@ a.site-status:hover .site-status-cta { text-decoration: underline; text-underlin
 .site-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .site-resume {
   background: #1c2a3a; color: #fff !important; opacity: 1 !important;
-  padding: 9px 18px; border-radius: 999px; font-weight: 600;
+  padding: 12px 18px; min-height: 44px; border-radius: 999px; font-weight: 600;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: inline-flex; align-items: center;
 }
 .site-resume:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -10px rgba(20,40,70,0.5); }
 @media (max-width: 760px) {
   .site-status { display: none; }
   .site-brand { font-size: 18px; }
-  .site-nav-inner { padding: 12px 20px; position: relative; }
+  .site-nav-inner { padding: 16px 20px; position: relative; }
   .site-nav-right { gap: 8px; }
-  .site-resume { padding: 7px 14px; font-size: 13px; }
+  .site-resume { padding: 12px 14px; font-size: 13px; }
   .site-toggle { display: flex; }
   .site-links {
     position: absolute; top: calc(100% + 8px); right: 20px; flex-direction: column; align-items: stretch;

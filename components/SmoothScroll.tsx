@@ -93,6 +93,7 @@ export default function SmoothScroll() {
       document.removeEventListener('click', onClick)
       setLenis(null)
       lenis.destroy()
+      ScrollTrigger.getAll().forEach(t => t.kill())
     }
   }, [pathname])
 

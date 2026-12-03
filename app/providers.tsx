@@ -8,6 +8,9 @@ export function PHProvider({ children }: { children: React.ReactNode }) {
       options={{
         api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
         person_profiles: 'identified_only',
+        disable_session_recording: true,
+        enable_heatmaps: false,
+        disable_surveys: true,
       }}
     >
       {children}

@@ -28,7 +28,7 @@
 
   /* Fonts */
   --fx-display: var(--font-display, 'Cabinet Grotesk'), sans-serif;
-  --fx-sans:    var(--font-body, 'Satoshi'), sans-serif;
+  --fx-sans:    var(--font-body, 'Inter'), sans-serif;
 
   /* Palette */
   --base:       #FAFAF8;
@@ -38,8 +38,8 @@
   --border-hi:  rgba(102,169,169,0.3);
   --border-hero: rgba(102,169,169,0.15);
   --text:       #002448;
-  --muted:      rgba(0,36,72,0.65);
-  --dim:        rgba(0,36,72,0.4);
+  --muted:      rgba(0,36,72,0.72);
+  --dim:        rgba(0,36,72,0.72);
   --accent:     #66a9a9;
   /* published to the shared CaseKit primitives (stats, bands, frames) */
   --case-accent: #66a9a9;
@@ -107,6 +107,7 @@
   color: var(--muted);
   line-height: var(--lh-relaxed);
   margin-bottom: 18px;
+  max-width: 680px;
 }
 .fx-prose p:last-child { margin-bottom: 0; }
 
@@ -190,9 +191,6 @@
 
 /* ── summary card ───────────────────────────────────────────────── */
 .fx-summary-card {
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
   margin-top: 52px;
 }
 .fx-summary-top {
@@ -212,8 +210,6 @@
 .fx-summary-meta {
   display: flex;
   padding: 16px 28px;
-  border-top: 1px dashed var(--border);
-  border-bottom: 1px solid var(--border);
 }
 .fx-smeta-item {
   flex: 1;
@@ -223,7 +219,6 @@
   padding-right: 20px;
 }
 .fx-smeta-item:not(:last-child) {
-  border-right: 1px solid var(--border);
   margin-right: 20px;
 }
 .fx-smeta-k {
@@ -246,9 +241,7 @@
 }
 .fx-sum-col {
   padding: 20px 22px;
-  border-right: 1px solid var(--border);
 }
-.fx-sum-col:last-child { border-right: none; }
 .fx-sum-head {
   display: flex;
   align-items: center;
@@ -263,9 +256,9 @@
   letter-spacing: 0.09em;
   color: var(--dim);
 }
-.fx-sum-problem  { background: rgba(102,169,169,0.05); }
-.fx-sum-approach { background: rgba(0,36,72,0.028); }
-.fx-sum-result   { background: rgba(102,169,169,0.08); }
+.fx-sum-problem  { background: transparent; }
+.fx-sum-approach { background: transparent; }
+.fx-sum-result   { background: transparent; }
 .fx-sum-col ul {
   list-style: none;
   padding: 0; margin: 0;
@@ -820,7 +813,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 8px 12px;
+  padding: 10px 14px;
+  min-height: 44px;
   text-decoration: none;
   border-radius: 100px;
   transition: background 0.2s ease, color 0.2s ease;
@@ -832,7 +826,7 @@
 .fx-float-item.fx-float-active .fx-float-lbl  { color: rgba(255,255,255,0.92); }
 .fx-float-num {
   font-family: var(--fx-sans);
-  font-size: 0.5625rem;              /* 9px, deliberately smaller than xs */
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--dim);
   letter-spacing: 0.03em;
@@ -955,7 +949,7 @@
   }
 
   /* Summary card */
-  .fx-summary-card   { margin-top: 32px; border-radius: 14px; }
+  .fx-summary-card   { margin-top: 32px; }
   .fx-summary-top    { flex-direction: column; gap: 12px; padding: 16px 18px; }
   .fx-summary-meta   { padding: 14px 18px; gap: 12px; }
   .fx-smeta-item     { flex: 0 0 100%; }

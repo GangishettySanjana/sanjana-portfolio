@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RiskExplorer from './RiskExplorer'
+import NextProject from '@/components/NextProject'
 import './meridian.css'
 
 /* ── Page ─────────────────────────────────────────────────────── */
@@ -80,7 +81,7 @@ export default function MeridianPage() {
         <div className="mx-container">
           <Link href="/#work" className="mx-back-link" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</Link>
           <p className="mx-eyebrow">Private Wealth · B2B Fintech</p>
-          <h1 className="mx-hero-title">When finding risk takes 40 minutes</h1>
+          <h1 className="mx-hero-title">A Risk Console for Wealth Advisors</h1>
           <p className="mx-hero-sub">
             Wealth advisors had no way to see over-exposed clients at a glance.
             I designed a risk console that surfaces the right clients in 30 seconds, not 40 minutes.
@@ -355,7 +356,7 @@ export default function MeridianPage() {
             {[
               {
                 label: 'Rate Exposure',
-                color: '#3b82f6',
+                color: '#2f6bd6',
                 icon: '≈',
                 desc: 'Portfolio duration vs. benchmark. Clients with long-duration fixed income in a rising-rate environment surface first.',
               },
@@ -456,7 +457,7 @@ export default function MeridianPage() {
           <div className="mx-proto-embed" style={{ marginTop: 32 }}>
             <RiskExplorer />
           </div>
-          <p className="mx-proto-caption" style={{ marginTop: 12, textAlign: 'center' }}>
+          <p className="mx-proto-caption" style={{ marginTop: 12, textAlign: 'left' }}>
             Built in React · 200 generated clients · sort, filter, and drill-down all work
           </p>
         </div>
@@ -561,7 +562,7 @@ export default function MeridianPage() {
             },
             {
               tag: 'Empty state (all filtered out)',
-              tagColor: '#3b82f6',
+              tagColor: '#2f6bd6',
               scenario: 'An advisor sets the risk threshold filter high enough that no clients meet it.',
               problem: 'A blank table with no explanation is alarming. Did something break? Is the data still loading?',
               decision: 'Show an explicit empty state: "No clients above this threshold" with the current filter value visible. The message is the outcome — a clean book is good news, not an error.',
@@ -572,7 +573,7 @@ export default function MeridianPage() {
                     <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>✓</div>
                     <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)' }}>No clients above this threshold</div>
                     <div style={{ fontSize: 11, color: 'var(--muted)' }}>Filter: composite risk &gt; 0.80 · 0 of 200 clients match</div>
-                    <div style={{ fontSize: 10, color: '#3b82f6', marginTop: 4 }}>Lower the threshold to see more clients</div>
+                    <div style={{ fontSize: 10, color: '#2f6bd6', marginTop: 4 }}>Lower the threshold to see more clients</div>
                   </div>
                 </div>
               ),
@@ -657,6 +658,15 @@ export default function MeridianPage() {
           </div>
         </div>
       </section>
+
+      {/* ── NEXT PROJECT ──────────────────────────────── */}
+      <NextProject
+        href="/projects/fireside"
+        title="A Wildfire Exhibit Anyone Could Use"
+        label="Physical UX · Fireside"
+        outcome="Deployed at 4 public science events. 0 instructions needed — usable in under 10 seconds."
+        image="/projects/fireside/thumbnail.png"
+      />
 
       {/* ── FOOTER ──────────────────────────────────── */}
       <footer className="mx-footer">

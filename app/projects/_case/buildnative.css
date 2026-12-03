@@ -109,7 +109,7 @@
 .fx-page .fx-v-fill { background: var(--accent); }
 .fx-page .fx-v-link {
   display: flex; align-items: center; gap: 10px;
-  font-family: var(--fx-mono); font-size: 10.5px; letter-spacing: 0.02em;
+  font-family: var(--fx-mono); font-size: 11px; letter-spacing: 0.02em;
   text-transform: lowercase; text-decoration: none; color: var(--dim);
   transition: color 0.3s ease;
 }

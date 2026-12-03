@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trinner User Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --panel: #ffffff;
+  --ink: #1B2A24;
+  --ink-soft: #56645C;
+  --moss: #2E5C48;
+  --river: #2A6078;
+  --amber: #C58A1C;
+  --line: rgba(27,42,36,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A16; --panel: #1A2B24;
+    --ink: #EDE8DA; --ink-soft: #A9B5AC;
+    --moss: #8FCBA7; --river: #8AC3E0;
+    --amber: #E6B65C;
+    --line: rgba(237,232,218,.10);
+    color-scheme: dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body {
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 24px 16px 40px;
+}
+h1 { font-size:18px;font-weight:600;margin-bottom:4px }
+.sub { font-size:12px;color:var(--ink-soft);margin-bottom:20px;line-height:1.5 }
+.wrap { overflow-x:auto;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:20px 12px }
+.legend { display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:11px;color:var(--ink-soft) }
+.li { display:flex;align-items:center;gap:7px }
+</style>
+</head>
+<body>
+<h1>Trinner — User Flow</h1>
+<p class="sub">After mapping the major problems, navigation and user flow emerged as the core issue.<br>This flow was designed first to give the product structure before screen work began.</p>
+
+<div class="wrap">
+<svg viewBox="0 0 880 1600" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:880px;display:block;margin:0 auto" aria-label="Trinner user flow diagram showing organizer and member paths">
+<defs>
+  <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="#56645C"/></marker>
+  <marker id="ad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="#C58A1C"/></marker>
+  <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="#2A6078"/></marker>
+</defs>
+
+<!-- Lane backgrounds -->
+<rect x="6" y="6" width="412" height="1588" rx="10" fill="none" stroke="#2E5C48" stroke-width="1.5" stroke-dasharray="6 4" opacity=".3"/>
+<rect x="462" y="6" width="412" height="1588" rx="10" fill="none" stroke="#2A6078" stroke-width="1.5" stroke-dasharray="6 4" opacity=".3"/>
+
+<!-- Lane headers -->
+<rect x="6" y="6" width="412" height="32" rx="10" fill="#2E5C48" fill-opacity=".10"/>
+<text x="212" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="#2E5C48" letter-spacing=".06em" font-family="IBM Plex Sans,sans-serif">★  ORGANIZER</text>
+<rect x="462" y="6" width="412" height="32" rx="10" fill="#2A6078" fill-opacity=".10"/>
+<text x="668" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="#2A6078" letter-spacing=".06em" font-family="IBM Plex Sans,sans-serif">MEMBER</text>
+
+<!-- ─── NODES ─── -->
+<!-- 1 START -->
+<ellipse cx="212" cy="72" rx="150" ry="20" fill="#2E5C48" fill-opacity=".12" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="212" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Organizer visits trinner.app</text>
+
+<!-- 2 Sign in -->
+<rect x="112" y="110" width="200" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="132" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Sign in with Google</text>
+
+<!-- 3 Create trip -->
+<rect x="92" y="166" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="188" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Name trip, pick colour, hit Start</text>
+
+<!-- 4 INPUT trip created -->
+<polygon points="212,222 322,222 342,242 322,262 102,262 122,242" fill="none" stroke="#2E5C48" stroke-width="1.5" font-family="IBM Plex Sans,sans-serif"/>
+<text x="222" y="246" text-anchor="middle" font-size="11" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Trip record created in app</text>
+
+<!-- 5 Add stops -->
+<rect x="92" y="282" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="304" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Search &amp; add stops to route</text>
+
+<!-- 6 Tag stops -->
+<rect x="92" y="338" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="360" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Tag stops: Must / Nice / Idea</text>
+
+<!-- 7 INPUT share link -->
+<polygon points="212,394 322,394 342,414 322,434 102,434 122,414" fill="none" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="222" y="418" text-anchor="middle" font-size="11" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Share invite link to group chat</text>
+
+<!-- 8 Propose dates -->
+<rect x="92" y="456" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="478" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Propose date options</text>
+
+<!-- MEMBER SIDE ─── -->
+<!-- 9 Member opens link -->
+<rect x="518" y="394" width="300" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="668" y="416" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Member opens invite link</text>
+
+<!-- 10 See preview -->
+<rect x="518" y="450" width="300" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="668" y="472" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">See trip preview: map, route, verdict</text>
+
+<!-- 11 DECISION join how -->
+<polygon points="668,506 748,522 668,538 588,522" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="668" y="525" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="500" font-family="IBM Plex Sans,sans-serif">Join as guest or sign in?</text>
+
+<!-- 12 Guest name -->
+<rect x="518" y="558" width="130" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="583" y="580" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Enter name + colour</text>
+
+<!-- 13 Sign in -->
+<rect x="690" y="558" width="130" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="755" y="580" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Sign in (Google)</text>
+
+<!-- 14 React to stops -->
+<rect x="518" y="616" width="300" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="668" y="638" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">React to stops 👍 🤷 👎, suggest own</text>
+
+<!-- 15 INPUT member votes on dates -->
+<polygon points="668,672 778,672 798,692 778,712 558,712 578,692" fill="none" stroke="#2A6078" stroke-width="1.5"/>
+<text x="678" y="696" text-anchor="middle" font-size="11" fill="#2A6078" font-family="IBM Plex Sans,sans-serif">Members vote on date options</text>
+
+<!-- BACK TO ORG ─── -->
+<!-- 16 Review votes -->
+<rect x="92" y="526" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="548" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Review vote rankings</text>
+
+<!-- 17 Choose date -->
+<rect x="92" y="582" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="604" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Choose the winning date option</text>
+
+<!-- 18 DECISION / system: does it fit -->
+<polygon points="212,638 292,654 212,670 132,654" fill="#C58A1C" fill-opacity=".08" stroke="#C58A1C" stroke-width="1.5"/>
+<text x="212" y="650" text-anchor="middle" font-size="10" fill="#C58A1C" font-weight="600" font-family="IBM Plex Sans,sans-serif">SYSTEM: Does it fit?</text>
+<text x="212" y="663" text-anchor="middle" font-size="9.5" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">(verdict bar)</text>
+
+<!-- 19 Make it fit -->
+<rect x="92" y="692" width="240" height="36" rx="7" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="212" y="714" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">"Make it fit" — review suggested cuts</text>
+
+<!-- 20 DECISION apply cuts -->
+<polygon points="212,748 292,764 212,780 132,764" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="767" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="500" font-family="IBM Plex Sans,sans-serif">Apply cuts?</text>
+
+<!-- 21 Everyone says I'm in -->
+<rect x="92" y="808" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="830" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Each member taps "I'm in"</text>
+
+<!-- 22 INPUT agreement recorded -->
+<polygon points="212,862 322,862 342,882 322,902 102,902 122,882" fill="none" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="222" y="886" text-anchor="middle" font-size="11" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Agreement recorded per person</text>
+
+<!-- 23 SYSTEM all approved -->
+<polygon points="212,922 292,938 212,954 132,938" fill="#C58A1C" fill-opacity=".08" stroke="#C58A1C" stroke-width="1.5"/>
+<text x="212" y="934" text-anchor="middle" font-size="10" fill="#C58A1C" font-weight="600" font-family="IBM Plex Sans,sans-serif">SYSTEM: All members approved?</text>
+<text x="212" y="946" text-anchor="middle" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">(tally + waiting banner)</text>
+
+<!-- 24 Lock plan -->
+<rect x="92" y="978" width="240" height="36" rx="7" fill="none" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="212" y="1000" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Organizer taps "Lock the plan"</text>
+
+<!-- 25 INPUT status LOCKED -->
+<polygon points="212,1032 322,1032 342,1052 322,1072 102,1072 122,1052" fill="none" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="222" y="1056" text-anchor="middle" font-size="11" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Status chip → LOCKED</text>
+
+<!-- 26 Day-by-day review -->
+<rect x="92" y="1092" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="1114" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Review day-by-day plan + map</text>
+
+<!-- 27 Check off stops -->
+<rect x="92" y="1148" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="1170" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Check off stops as group arrives</text>
+
+<!-- 28 SYSTEM running late -->
+<polygon points="212,1204 292,1220 212,1236 132,1220" fill="#C58A1C" fill-opacity=".08" stroke="#C58A1C" stroke-width="1.5"/>
+<text x="212" y="1216" text-anchor="middle" font-size="10" fill="#C58A1C" font-weight="600" font-family="IBM Plex Sans,sans-serif">SYSTEM: Running late?</text>
+<text x="212" y="1228" text-anchor="middle" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">(verdict bar recalculates)</text>
+
+<!-- 29 Suggest cuts / reorder (late branch) -->
+<rect x="336" y="1210" width="122" height="40" rx="7" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="397" y="1228" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">App suggests</text>
+<text x="397" y="1242" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">reorder / cut</text>
+
+<!-- 30 Log expenses -->
+<rect x="92" y="1278" width="240" height="36" rx="7" fill="none" stroke="#56645C" stroke-width="1.5"/>
+<text x="212" y="1300" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Log expenses as you go</text>
+
+<!-- 31 INPUT settle up -->
+<polygon points="212,1332 322,1332 342,1352 322,1372 102,1372 122,1352" fill="none" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="222" y="1356" text-anchor="middle" font-size="11" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Settle-up summary generated</text>
+
+<!-- 32 END -->
+<ellipse cx="212" cy="1420" rx="130" ry="20" fill="#2E5C48" fill-opacity=".14" stroke="#2E5C48" stroke-width="1.5"/>
+<text x="212" y="1425" text-anchor="middle" font-size="12" font-weight="600" fill="#2E5C48" font-family="IBM Plex Sans,sans-serif">Trip done · plan archived</text>
+
+<!-- ── ALWAYS AVAILABLE PANEL ── -->
+<rect x="472" y="808" width="398" height="380" rx="10" fill="#2A6078" fill-opacity=".05" stroke="#2A6078" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="671" y="830" text-anchor="middle" font-size="10" font-weight="600" fill="#2A6078" letter-spacing=".07em" font-family="IBM Plex Sans,sans-serif">ALWAYS AVAILABLE · ONCE TRIP EXISTS</text>
+
+<rect x="490" y="844" width="172" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="576" y="862" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Chat (E2E encrypted)</text>
+
+<rect x="680" y="844" width="172" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="766" y="862" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Activity log + Undo</text>
+
+<rect x="490" y="884" width="172" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="576" y="902" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Tasks (assign &amp; tick)</text>
+
+<rect x="680" y="884" width="172" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="766" y="902" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Along the way (hotels)</text>
+
+<rect x="490" y="924" width="172" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="576" y="942" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">People (roles, guests)</text>
+
+<rect x="680" y="924" width="172" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="766" y="942" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Share (invite + read-only)</text>
+
+<rect x="490" y="964" width="362" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="671" y="982" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Money (expenses, budget, settle-up)</text>
+
+<rect x="490" y="1004" width="362" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".7"/>
+<text x="671" y="1022" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">Verdict bar (always visible — fits / over)</text>
+
+<rect x="490" y="1044" width="362" height="22" rx="4" fill="none" stroke="#56645C" stroke-width="1" stroke-dasharray="4 3" opacity=".45"/>
+<text x="671" y="1059" text-anchor="middle" font-size="10" fill="var(--ink-soft)" font-family="IBM Plex Sans,sans-serif">Notifications · theme toggle · settings</text>
+
+<rect x="490" y="1082" width="362" height="22" rx="4" fill="none" stroke="#56645C" stroke-width="1" stroke-dasharray="4 3" opacity=".45"/>
+<text x="671" y="1097" text-anchor="middle" font-size="10" fill="var(--ink-soft)" font-family="IBM Plex Sans,sans-serif">Days tab: day-by-day plan view</text>
+
+<rect x="490" y="1116" width="362" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" opacity=".45"/>
+<text x="671" y="1134" text-anchor="middle" font-size="10" fill="var(--ink-soft)" font-family="IBM Plex Sans,sans-serif">Notifications · theme toggle · settings</text>
+
+<rect x="490" y="1150" width="362" height="28" rx="6" fill="none" stroke="#56645C" stroke-width="1" stroke-dasharray="4 3" opacity=".35"/>
+<text x="671" y="1168" text-anchor="middle" font-size="10" fill="var(--ink-soft)" font-family="IBM Plex Sans,sans-serif">More menu: tasks, chat, share, activity</text>
+
+<!-- ══ ARROWS ══ -->
+<line x1="212" y1="92" x2="212" y2="108" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="212" y1="146" x2="212" y2="164" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="212" y1="202" x2="212" y2="220" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="212" y1="264" x2="212" y2="280" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="212" y1="320" x2="212" y2="336" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="212" y1="376" x2="212" y2="392" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N7 share → N8 member (cross-lane, dashed) -->
+<path d="M342,414 Q430,414 518,414" fill="none" stroke="#56645C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<text x="430" y="408" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Sans,sans-serif">invite link</text>
+<!-- N7 → N8 org side continues down -->
+<line x1="212" y1="436" x2="212" y2="454" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N8 → N9 -->
+<line x1="668" y1="430" x2="668" y2="448" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N9 → N10 -->
+<line x1="668" y1="486" x2="668" y2="504" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N10 guest → N11 -->
+<path d="M588,522 Q553,522 553,556" fill="none" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="559" y="542" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">✓ Guest</text>
+<!-- N10 sign in → N12 -->
+<path d="M748,522 Q785,522 755,556" fill="none" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="772" y="542" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">✓ Sign in</text>
+<!-- N11 N12 → N13 react -->
+<path d="M583,594 Q583,605 618,616" fill="none" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M755,594 Q755,605 718,616" fill="none" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N13 member reacts → N15 (member side, votes) -->
+<line x1="668" y1="652" x2="668" y2="670" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N15 member votes → N16 org review (cross-lane) -->
+<path d="M558,692 Q430,692 342,544" fill="none" stroke="#56645C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<text x="434" y="688" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Sans,sans-serif">votes in</text>
+<!-- N8 prop dates: org side -->
+<!-- N15 member reacts → org review: also from N14 member reacts stops cross-lane -->
+<path d="M518,634 Q430,634 342,540" fill="none" stroke="#56645C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<!-- N16 → N17 -->
+<line x1="212" y1="562" x2="212" y2="580" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N17 → N18 -->
+<line x1="212" y1="618" x2="212" y2="636" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N18 ✓ fits → skip over-budget path → N21 -->
+<path d="M292,654 Q380,654 380,826 Q380,827 332,827" fill="none" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="384" y="740" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">✓ Yes — fits</text>
+<!-- N18 ✗ over → N19 -->
+<path d="M132,654 Q60,654 60,710 Q60,711 90,711" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ad)"/>
+<text x="62" y="684" font-size="9" fill="#C58A1C" font-family="IBM Plex Sans,sans-serif">✗ No</text>
+<!-- N19 → N20 -->
+<line x1="212" y1="728" x2="212" y2="746" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N20 ✓ apply → N21 -->
+<line x1="212" y1="780" x2="212" y2="806" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="232" y="796" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">✓ Apply cuts</text>
+<!-- N20 ✗ manual → loop back to N5 add stops -->
+<path d="M132,764 Q40,764 40,300 Q40,282 90,300" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ad)"/>
+<text x="34" y="535" text-anchor="middle" font-size="9" fill="#C58A1C" font-family="IBM Plex Sans,sans-serif" transform="rotate(-90 34 535)">✗ No — adjust</text>
+<!-- N21 → N22 -->
+<line x1="212" y1="844" x2="212" y2="860" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N22 → N23 -->
+<line x1="212" y1="904" x2="212" y2="920" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N23 ✓ all in → N24 -->
+<line x1="212" y1="954" x2="212" y2="976" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="232" y="968" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">✓ All approved</text>
+<!-- N23 ✗ waiting → back to N21 -->
+<path d="M132,938 Q84,938 84,826 Q84,808 90,826" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ad)"/>
+<text x="78" y="882" text-anchor="middle" font-size="9" fill="#C58A1C" font-family="IBM Plex Sans,sans-serif" transform="rotate(-90 78 882)">✗ Waiting</text>
+<!-- N24 → N25 -->
+<line x1="212" y1="1014" x2="212" y2="1030" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N25 → N26 -->
+<line x1="212" y1="1074" x2="212" y2="1090" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N26 → N27 -->
+<line x1="212" y1="1128" x2="212" y2="1146" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N27 → N28 -->
+<line x1="212" y1="1184" x2="212" y2="1202" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N28 ✓ on time → N30 -->
+<path d="M292,1220 Q366,1220 366,1296 Q366,1297 332,1297" fill="none" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="372" y="1258" font-size="9" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">✓ On time</text>
+<!-- N28 ✗ late → N29 -->
+<path d="M292,1222 Q314,1222 334,1230" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ad)"/>
+<text x="310" y="1214" font-size="9" fill="#C58A1C" font-family="IBM Plex Sans,sans-serif">✗ Late</text>
+<!-- N29 → back to N27 (reorder loop) -->
+<path d="M397,1210 Q397,1180 332,1163" fill="none" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ad)"/>
+<!-- N30 → N31 -->
+<line x1="212" y1="1314" x2="212" y2="1330" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- N31 → N32 -->
+<line x1="212" y1="1374" x2="212" y2="1398" stroke="#56645C" stroke-width="1.5" marker-end="url(#a)"/>
+<!-- Always-available connector from LOCKED onward -->
+<path d="M332,1052 Q671,1052 671,1188" fill="none" stroke="#2A6078" stroke-width="1" stroke-dasharray="4 3" opacity=".45" marker-end="url(#ab)"/>
+<text x="590" y="1048" font-size="9" fill="#2A6078" font-family="IBM Plex Sans,sans-serif" opacity=".7">unlocked once trip exists</text>
+
+</svg>
+</div>
+
+<div class="legend">
+  <div class="li"><svg width="36" height="18"><ellipse cx="18" cy="9" rx="16" ry="8" fill="none" stroke="#2E5C48" stroke-width="1.5"/></svg><span>Start / End</span></div>
+  <div class="li"><svg width="36" height="18"><rect x="2" y="3" width="32" height="12" rx="4" fill="none" stroke="#56645C" stroke-width="1.5"/></svg><span>Action / Screen</span></div>
+  <div class="li"><svg width="36" height="18"><polygon points="18,2 34,9 18,16 2,9" fill="none" stroke="#56645C" stroke-width="1.5"/></svg><span>Decision (user)</span></div>
+  <div class="li"><svg width="36" height="18"><polygon points="18,2 34,9 18,16 2,9" fill="#C58A1C" fill-opacity=".10" stroke="#C58A1C" stroke-width="1.5"/></svg><span>System check (auto)</span></div>
+  <div class="li"><svg width="36" height="18"><polygon points="6,2 30,2 36,9 30,16 6,16 0,9" fill="none" stroke="#2E5C48" stroke-width="1.5"/></svg><span>System input / output</span></div>
+  <div class="li"><svg width="36" height="18"><line x1="2" y1="9" x2="30" y2="9" stroke="#56645C" stroke-width="1.5"/><polygon points="30,6 36,9 30,12" fill="#56645C"/></svg><span>Primary path</span></div>
+  <div class="li"><svg width="36" height="18"><line x1="2" y1="9" x2="30" y2="9" stroke="#C58A1C" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="30,6 36,9 30,12" fill="#C58A1C"/></svg><span>Alternate / loop-back</span></div>
+  <div class="li"><svg width="14" height="12"><rect width="14" height="12" rx="2" fill="#2E5C48" fill-opacity=".15" stroke="#2E5C48" stroke-width="1"/></svg><span style="color:#2E5C48;font-weight:600">★ Organizer lane</span></div>
+  <div class="li"><svg width="14" height="12"><rect width="14" height="12" rx="2" fill="#2A6078" fill-opacity=".15" stroke="#2A6078" stroke-width="1"/></svg><span style="color:#2A6078;font-weight:600">Member lane</span></div>
+</div>
+</body>
+</html>

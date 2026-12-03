@@ -188,7 +188,7 @@ export default function IntroCurtain({ onComplete }: { onComplete: () => void })
   return (
     <div ref={rootRef} style={{
       position: 'fixed', inset: 0, background: '#faf8f4', overflow: 'hidden',
-      fontFamily: "'Satoshi', sans-serif", zIndex: 9500, willChange: 'transform',
+      fontFamily: "'Inter', sans-serif", zIndex: 9500, willChange: 'transform',
     }}>
       <style>{`
         .sk-shimmer { background: linear-gradient(100deg, #EFEBE1 25%, #FBFAF6 50%, #EFEBE1 75%); background-size: 220% 100%; animation: skShimmer 1.4s linear infinite; }
@@ -269,7 +269,7 @@ export default function IntroCurtain({ onComplete }: { onComplete: () => void })
           <div className="wf-box wf-sub" style={wfStyle(120, 16, 'rgba(13,13,13,0.18)')} />
           <span className="wf-label" style={lbl('rgba(13,13,13,0.35)')}>p.role</span>
           <div className="real-sub" style={{
-            position: 'absolute', top: 0, left: 0, fontFamily: "'Satoshi', sans-serif",
+            position: 'absolute', top: 0, left: 0, fontFamily: "'Inter', sans-serif",
             fontSize: 'clamp(13px, 1.3vw, 17px)', fontWeight: 400, fontStyle: 'italic', color: 'rgba(13,13,13,0.5)',
           }}>Product Designer</div>
         </div>
@@ -293,7 +293,7 @@ export default function IntroCurtain({ onComplete }: { onComplete: () => void })
       {/* Skip, quiet, bottom center */}
       <button onClick={skip} style={{
         position: 'absolute', bottom: 'clamp(20px, 3vh, 34px)', left: '50%', transform: 'translateX(-50%)', zIndex: 30,
-        fontFamily: "'Satoshi', sans-serif", fontSize: 11, fontWeight: 500, letterSpacing: '0.14em',
+        fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 500, letterSpacing: '0.14em',
         textTransform: 'uppercase', color: 'rgba(13,13,13,0.32)', background: 'none', border: 'none', cursor: 'pointer',
       }}>Skip</button>
 

@@ -11,6 +11,7 @@ import {
   CaseSpecStrip,
   CaseQuote,
 } from '@/components/case/CaseKit'
+import NextProject from '@/components/NextProject'
 import './fireside.css'
 import '@/app/projects/_case/case-kit.css'
 import '@/app/projects/_case/buildnative.css'
@@ -306,7 +307,7 @@ export default function FiresidePage() {
             <Reveal>
               <Link href="/#work" className="fx-back-link" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</Link>
               <p className="fx-eyebrow">Academic Project · CU Boulder · UX Design</p>
-              <h1 className="fx-hero-title fx-title-1line">Designing a Wildfire Exhibit Anyone Could Use</h1>
+              <h1 className="fx-hero-title fx-title-1line">A Wildfire Exhibit Anyone Could Use</h1>
               <p className="fx-hero-sub">
                 This was the first project where the interface wasn&apos;t a screen. It was a 3D topographic table with a projected display on top of physical terrain. I designed the interaction language for a wildfire exhibit that taught fire behavior to anyone who walked up, without instructions, in under 10 seconds.
               </p>
@@ -551,11 +552,32 @@ export default function FiresidePage() {
           </div>
         </section>
 
-        {/* ── 04 USER EXPERIENCE ──────────────────────────── */}
-        <section className="fx-sec fx-sec-alt" id="experience">
+        {/* ── 04 DESIGN DECISIONS ─────────────────────────── */}
+        <section className="fx-sec fx-sec-alt" id="decisions">
           <div className="fx-container">
             <Reveal>
-              <p className="fx-sec-label">04 · User Experience</p>
+              <p className="fx-sec-label">04 · Design Decisions</p>
+              <h2 className="fx-sec-title">The decisions that shaped the experience.</h2>
+
+              <div style={{ borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '40px 0' }}>
+                <p style={{ fontFamily: 'var(--fx-sans)', fontSize: 'var(--type-xs)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted)', marginBottom: '12px' }}>01</p>
+                <h3 style={{ fontFamily: 'var(--fx-display)', fontSize: 'var(--type-lg)', fontWeight: 400, color: 'var(--text)', margin: '0 0 20px', lineHeight: 'var(--lh-snug)' }}>Three modes, not one unified surface</h3>
+                <div className="fx-prose" style={{ marginBottom: 0 }}>
+                  <p><strong>What we decided:</strong> Separate the experience into three distinct modes (Information, Simulation, and Intervention) rather than one unified surface where every interaction was always accessible.</p>
+                  <p><strong>Why:</strong> Audiences had fundamentally different goals. A curious kid wanted to explore and play. A student needed to follow a causal chain from input to outcome. A museum facilitator needed to guide a group through specific concepts. When we tested a unified surface, those goals conflicted: exploratory visitors activated things that professionals found too passive, and the layered professional scenarios felt inaccessible to children who had no prior context.</p>
+                  <p><strong>What we ruled out:</strong> A single mode with progressive disclosure (hiding complexity behind a toggle) would have compromised Information Mode, which works specifically because it asks nothing of the visitor. Any &apos;reveal more&apos; mechanic breaks the ambient quality that makes the entry point frictionless.</p>
+                  <p><strong>Research input:</strong> We consulted firefighters on the common fire behavior patterns they encounter in the field. Their knowledge shaped what the simulation had to get right. It was also the reason Intervention Mode needed to remain meaningfully layered, not simplified, so that someone with professional fire knowledge still found the scenarios worth engaging with.</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── 05 USER EXPERIENCE ──────────────────────────── */}
+        <section className="fx-sec" id="experience">
+          <div className="fx-container">
+            <Reveal>
+              <p className="fx-sec-label">05 · User Experience</p>
               <h2 className="fx-sec-title">Designed for everyone who walks through the door.</h2>
 
               <div className="fx-prose" style={{ marginBottom: 32 }}>
@@ -609,7 +631,7 @@ export default function FiresidePage() {
         <section className="fx-sec" id="simulation">
           <div className="fx-container">
             <Reveal>
-              <p className="fx-sec-label">05 · Try the table</p>
+              <p className="fx-sec-label">06 · Try the table</p>
               <h2 className="fx-sec-title">The interaction the whole exhibit was built around.</h2>
               <div className="fx-prose" style={{ marginBottom: 28 }}>
                 <p>The physical table projected fire spreading across 3D terrain. You couldn&apos;t ship that in a portfolio, so here is the model it ran on, playable. Drop an ignition point, turn the wind, and watch the same cause-and-effect a nine-year-old read in fifteen seconds at the exhibit: fire runs with the wind, races through dry grass, and stalls at the firebreak.</p>
@@ -623,7 +645,7 @@ export default function FiresidePage() {
         <section className="fx-sec fx-sec-alt" id="prototype">
           <div className="fx-container">
             <Reveal>
-              <p className="fx-sec-label">06 · iPad Prototype</p>
+              <p className="fx-sec-label">07 · iPad Prototype</p>
               <h2 className="fx-sec-title">The companion interface, for facilitators and deeper learners.</h2>
 
               <div className="fx-prose" style={{ marginBottom: 32 }}>
@@ -682,7 +704,7 @@ export default function FiresidePage() {
         <section className="fx-sec" id="spatial">
           <div className="fx-container">
             <Reveal>
-              <p className="fx-sec-label">07 · Spatial Design</p>
+              <p className="fx-sec-label">08 · Spatial Design</p>
               <h2 className="fx-sec-title">The table is the interface.</h2>
 
               <div className="fx-prose" style={{ marginBottom: 32 }}>
@@ -729,7 +751,7 @@ export default function FiresidePage() {
         <section className="fx-sec" id="reflection">
           <div className="fx-container">
             <Reveal>
-              <p className="fx-sec-label">08 · Reflection</p>
+              <p className="fx-sec-label">09 · Reflection</p>
               <h2 className="fx-sec-title">The hardest design problem was the one I didn&apos;t expect.</h2>
 
               <div className="fx-prose">
@@ -749,7 +771,7 @@ export default function FiresidePage() {
         <section className="fx-sec" id="whats-next">
           <div className="fx-container">
             <Reveal>
-              <p className="fx-sec-label">09 · What&apos;s Next</p>
+              <p className="fx-sec-label">10 · What&apos;s Next</p>
               <h2 className="fx-sec-title">Keep it public and watch what happens.</h2>
 
               <div className="fx-prose">
@@ -760,6 +782,15 @@ export default function FiresidePage() {
             </Reveal>
           </div>
         </section>
+
+        {/* ── NEXT PROJECT ──────────────────────────────────── */}
+        <NextProject
+          href="/projects/flairx"
+          title="Redesigning the Recruiter Workflow"
+          label="Product Design · FlairX"
+          outcome="2 hrs → 30 min résumé batch. 130 hires sourced through the new flow in 6 months."
+          image="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg"
+        />
 
         {/* seam: white body fades back into the sky footer */}
         <div className="fx-sky-seam-up" aria-hidden="true" />

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 /* Uniform with the rest of the site */
 const HEAD = "'Cabinet Grotesk', sans-serif"
-const BODY = "'Satoshi', sans-serif"
+const BODY = "'Inter', sans-serif"
 const MAX_W = 1320
 const GUTTER = 'clamp(24px, 5vw, 80px)'
 

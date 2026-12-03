@@ -23,9 +23,8 @@ export default function Intro() {
     }
     const t = setTimeout(() => {
       setShow(false)
-      // fire after exit animation completes (~1s slide-up)
-      setTimeout(() => window.dispatchEvent(new CustomEvent('curtain-done')), 1050)
-    }, 2200)
+      setTimeout(() => window.dispatchEvent(new CustomEvent('curtain-done')), 400)
+    }, 400)
     return () => clearTimeout(t)
   }, [])
 

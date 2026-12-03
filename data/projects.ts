@@ -43,6 +43,14 @@ export interface Project {
 
   // Optional per-project nav sections for the full-story sidebar
   navSections?: { id: string; label: string }[]
+
+  // Direction C card artwork (used by ProjectCard.tsx)
+  artworkBg?: string
+  artworkStyle?: 'browser' | 'fullbleed' | 'float'
+  artworkImage?: string
+  bullets?: string[]
+  tag?: string
+  accentColor?: string
 }
 
 export const projects: Project[] = [
@@ -126,6 +134,15 @@ export const projects: Project[] = [
       quote: 'We were paying our recruiter by the hour. This paid for itself.',
       author: 'Founder, FlairX',
     },
+    artworkBg: '#5956D6',
+    artworkStyle: 'browser',
+    artworkImage: '/flairx/Screenshot 2025-12-08 at 11.07.15 AM 1.jpg',
+    bullets: [
+      'Résumé batch: 2 hrs → 30 min per cycle',
+      '130 hires sourced through the new flow in 6 months',
+    ],
+    tag: 'B2B SaaS',
+    accentColor: '#3D4B6B',
   },
 
   {
@@ -187,6 +204,14 @@ export const projects: Project[] = [
       { id: 'spatial',    label: 'Spatial Design' },
       { id: 'reflection', label: 'Reflection' },
     ],
+    artworkStyle: 'fullbleed',
+    artworkImage: '/projects/fireside/exhibit-in-use.png',
+    bullets: [
+      '3 modes: Learn → Simulate → Act',
+      'Audiences 8–80, no prior knowledge needed',
+    ],
+    tag: 'Interactive Exhibit',
+    accentColor: '#7A4A28',
   },
 
   {
@@ -247,6 +272,13 @@ export const projects: Project[] = [
       { id: 'design',     label: 'Final Design' },
       { id: 'reflection', label: 'Reflection' },
     ],
+    artworkStyle: 'float',
+    bullets: [
+      '3 rounds of usability testing, redesigned each time',
+      'Preview enlarged after round 1 — completion jumped',
+    ],
+    tag: 'Mobile · E-commerce',
+    accentColor: '#6B3FA0',
   },
 
   {
@@ -311,6 +343,13 @@ export const projects: Project[] = [
       quote: 'The campaign was a success. We hit our traffic numbers.',
       author: 'Founder, GetUp Nutrition',
     },
+    artworkStyle: 'float',
+    bullets: [
+      '3 weeks — brief to Figma handoff',
+      'Copy, visual direction, and dev handoff: solo',
+    ],
+    tag: 'Marketing Design',
+    accentColor: '#2D6A35',
   },
 
   {
@@ -372,6 +411,13 @@ export const projects: Project[] = [
       { id: 'decisions',   label: 'Design Decisions' },
       { id: 'reflection',  label: 'Reflection' },
     ],
+    artworkStyle: 'float',
+    bullets: [
+      '48hr hackathon — full product designed and shipped',
+      '4-step referral flow: search, request, chat, refer',
+    ],
+    tag: 'Hackathon · 48hr',
+    accentColor: '#4B2D8A',
   },
   {
     cardContext: 'Self-Initiated · Live Product',
@@ -441,6 +487,13 @@ export const projects: Project[] = [
       { id: 'playground',   label: 'Live Playground' },
       { id: 'reflection',   label: 'Reflection' },
     ],
+    artworkStyle: 'float',
+    bullets: [
+      '3 confidence states: Grounded, Inferred, Uncertain',
+      'Designed, built, and deployed solo — Next.js on Vercel',
+    ],
+    tag: 'Self-Initiated · Live',
+    accentColor: '#2A3D8F',
   },
 ]
 

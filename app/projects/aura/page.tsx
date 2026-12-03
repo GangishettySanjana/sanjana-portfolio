@@ -11,6 +11,7 @@ import {
   CaseSpecStrip,
   CaseQuote,
 } from '@/components/case/CaseKit'
+import NextProject from '@/components/NextProject'
 import './aura.css'
 import '@/app/projects/_case/case-kit.css'
 import '@/app/projects/_case/buildnative.css'
@@ -699,6 +700,15 @@ export default function AuraPage() {
             </Reveal>
           </div>
         </section>
+
+        {/* ── NEXT PROJECT ──────────────────────────────────── */}
+        <NextProject
+          href="/projects/getup"
+          title="From Brief to Shipped in Three Weeks"
+          label="Freelance · GetUp"
+          outcome="Brand, copy, and design from scratch. Live and dev-ready in 3 weeks, solo."
+          image="/projects/getup/thumbnail.png"
+        />
 
         {/* seam: white body fades back into the sky footer */}
         <div className="fx-sky-seam-up" aria-hidden="true" />

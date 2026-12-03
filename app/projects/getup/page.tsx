@@ -11,6 +11,7 @@ import {
   CaseSpecStrip,
   CaseQuote,
 } from '@/components/case/CaseKit'
+import NextProject from '@/components/NextProject'
 import './getup.css'
 import '@/app/projects/_case/case-kit.css'
 import '@/app/projects/_case/buildnative.css'
@@ -496,6 +497,15 @@ export default function GetUpPage() {
             </Reveal>
           </div>
         </section>
+
+        {/* ── NEXT PROJECT ──────────────────────────────────── */}
+        <NextProject
+          href="/projects/flairx"
+          title="Redesigning the Recruiter Workflow"
+          label="Product Design · FlairX"
+          outcome="2 hrs → 30 min résumé batch. 130 hires sourced through the new flow in 6 months."
+          image="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg"
+        />
 
         {/* seam: white body fades back into the sky footer */}
         <div className="fx-sky-seam-up" aria-hidden="true" />

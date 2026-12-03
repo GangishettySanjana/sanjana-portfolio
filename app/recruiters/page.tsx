@@ -1,138 +1,240 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
 import '../home-v2.css'
-import './recruiters.css'
-
-/**
- * SKETCH — "For recruiters" JD matcher.
- * Paste a job description; it maps the role against Sanjana's real experience
- * and shows where she lines up, where she's close, and where she'd ramp.
- * Fit-forward framing on purpose: gaps read as "how I'd grow into it", never
- * a flat "I can't". Matching is a client-side keyword heuristic for now — a
- * real version would run this through the AI. Kept local, not deployed.
- */
-
-type Cap = { label: string; keywords: string[]; evidence: string }
-
-// Core strengths — things that line up as a real fit, each with proof.
-const PROFILE: Cap[] = [
-  { label: 'Product design, end to end', keywords: ['product design', 'product designer', 'end-to-end', 'end to end', '0 to 1', '0-1', 'mvp', 'ship features', 'own the'], evidence: 'Seven years in design, three in product. I take features from research to a live product, not just mockups.' },
-  { label: 'AI / ML products', keywords: ['ai', 'artificial intelligence', 'machine learning', ' ml ', 'llm', 'generative', 'genai', 'model', 'chatbot', 'agent'], evidence: 'FlairX (AI recruiting) and my live AI Trust Meter. AI is where I do most of my work.' },
-  { label: 'Fintech', keywords: ['fintech', 'finance', 'financial', 'payments', 'banking', 'trading', 'crypto', 'wallet'], evidence: 'Shipped fintech product work across flows and dashboards.' },
-  { label: 'E-commerce', keywords: ['e-commerce', 'ecommerce', 'commerce', 'retail', 'checkout', 'shopping', 'marketplace', 'gifting'], evidence: 'Aura — a gifting app rebuilt around how people actually browse, decide, and check out.' },
-  { label: 'UX research & discovery', keywords: ['research', 'discovery', 'interview', 'usability', 'user testing', 'insight', 'validate'], evidence: 'I do my best work in the fuzzy early stage, running discovery before anyone is sure what the real problem is.' },
-  { label: 'Prototyping & interaction', keywords: ['prototype', 'prototyping', 'interaction', 'motion', 'micro-interaction', 'animation', 'framer'], evidence: 'I prototype in code and in Figma/Framer. This whole portfolio is a working prototype I built.' },
-  { label: 'A designer who builds', keywords: ['code', 'front-end', 'frontend', 'react', 'html', 'css', 'engineer', 'technical', 'ship it', 'build'], evidence: "I don't stop at mockups. I build working, coded product (this site, live demos, small games) with AI tools." },
-  { label: 'Visual & UI craft', keywords: ['ui', 'visual design', 'interface', 'ui design', 'typography', 'brand', 'visual'], evidence: 'Strong UI craft across the case studies, plus a full brand project (GetUp).' },
-  { label: 'Making complex things simple', keywords: ['complex', 'simplify', 'usable', 'clarity', 'intuitive', 'streamline', 'reduce friction'], evidence: 'My whole thing: taking confusing, technical products and making them feel obvious. FlairX went from a 2-hour job to 30 minutes.' },
-]
-
-// Stretch areas — matched honestly, but framed as ramp, not "no".
-const RAMP: Cap[] = [
-  { label: 'Leading or managing a team', keywords: ['manage', 'managing', 'lead a team', 'people management', 'mentor', 'direct report', 'head of', 'principal designer', 'staff designer', 'team lead'], evidence: "I've driven projects end to end and set direction, but not managed a design team yet. It's a natural next step I'd ramp into." },
-  { label: 'Enterprise B2B SaaS at scale', keywords: ['enterprise', 'b2b saas', 'saas platform', 'large-scale', 'at scale', 'fortune 500', 'thousands of'], evidence: 'My SaaS work is real but not huge-enterprise scale. Closest match: the AI and fintech products I have shipped.' },
-  { label: 'Deep native mobile (iOS/Android)', keywords: ['ios', 'android', 'swift', 'kotlin', 'native app', 'swiftui'], evidence: "I design mobile (Aura) but I'm web-first in what I build. I'd pick up native-specific patterns fast." },
-  { label: 'Heavy data visualization', keywords: ['data visualization', 'data viz', 'dataviz', 'charts', 'graphs', 'analytics dashboard'], evidence: "I've built dashboards; heavy data-viz would be a stretch I'd enjoy growing into." },
-]
-
-const SAMPLE = `Product Designer, AI Products
-
-We're looking for a product designer to help shape our AI-powered assistant. You'll work end to end: discovery and user research, prototyping, and shipping polished UI with our engineers. You should be comfortable making complex, technical workflows feel simple and intuitive. Bonus if you can prototype in code (React) and have worked on fintech or SaaS products. Some data visualization experience is a plus.`
-
-type Result = { empty: boolean; verdict: string; strong: Cap[]; ramp: Cap[] }
-
-function matchJD(text: string): Result {
-  const t = ` ${(text || '').toLowerCase()} `
-  const hit = (kws: string[]) => kws.some((k) => t.includes(k))
-  const strong = PROFILE.filter((c) => hit(c.keywords))
-  const ramp = RAMP.filter((c) => hit(c.keywords))
-  const empty = !text.trim()
-
-  let verdict = ''
-  if (empty) verdict = ''
-  else if (strong.length >= 4 && ramp.length <= 1) verdict = "Strong match. This is squarely my lane."
-  else if (strong.length >= 2) verdict = "Solid match, with a couple of things I'd grow into."
-  else verdict = "Partial match. Straight read: some of my strengths line up, but this leans into areas I'd be ramping on."
-
-  return { empty, verdict, strong, ramp }
-}
 
 export default function RecruitersPage() {
   const [jd, setJd] = useState('')
-  const [result, setResult] = useState<Result | null>(null)
+  const [result, setResult] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const resultRef = useRef<HTMLDivElement>(null)
 
-  const run = () => setResult(matchJD(jd))
-  const trySample = () => { setJd(SAMPLE); setResult(matchJD(SAMPLE)) }
+  async function handleCheck() {
+    if (!jd.trim() || loading) return
+    setLoading(true)
+    setResult('')
+    setError('')
+
+    try {
+      const res = await fetch('/api/fit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jd }),
+      })
+
+      if (!res.ok) throw new Error('Request failed')
+
+      const reader = res.body?.getReader()
+      const decoder = new TextDecoder()
+      if (!reader) throw new Error('No stream')
+
+      let text = ''
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        text += decoder.decode(value, { stream: true })
+        setResult(text)
+        if (resultRef.current) {
+          resultRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        }
+      }
+    } catch {
+      setError('Something went wrong. Try again?')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  function renderResult(text: string) {
+    return text.split('\n').map((line, i) => {
+      const parts = line.split(/(\*\*[^*]+\*\*)/)
+      return (
+        <p key={i} className={line === '' ? 'fit-spacer' : 'fit-line'}>
+          {parts.map((part, j) =>
+            part.startsWith('**') && part.endsWith('**')
+              ? <strong key={j}>{part.slice(2, -2)}</strong>
+              : part
+          )}
+        </p>
+      )
+    })
+  }
 
   return (
     <div className="home-v2">
-      <img id="sky" src="/sky.png" alt="" />
+      <img id="sky" src="/sky.png" alt="" aria-hidden="true" />
       <div className="sky-tint" />
 
-      <section className="rec">
-        <div className="wrap">
-          <div className="rec-head">
-            <p className="eyebrow">For recruiters</p>
-            <h2 className="rec-title">Wondering if I&rsquo;m a fit?</h2>
-            <p className="lede">Drop in a job description and I&rsquo;ll map it against my real experience: where I line up, and where I&rsquo;d ramp. Honest, no fluff.</p>
-          </div>
-
-          <div className="rec-panel">
-            <textarea
-              className="rec-input"
-              placeholder="Paste the job description here…"
-              value={jd}
-              onChange={(e) => setJd(e.target.value)}
-            />
-            <div className="rec-actions">
-              <button className="rec-go" onClick={run} disabled={!jd.trim()}>See the match</button>
-              <button className="rec-sample" onClick={trySample}>Try a sample</button>
-            </div>
-          </div>
-
-          {result && (
-            <div className="rec-result">
-              {result.empty ? (
-                <p className="rec-empty">Paste a description above and I&rsquo;ll break it down.</p>
-              ) : (
-                <>
-                  <p className="rec-verdict">{result.verdict}</p>
-
-                  {result.strong.length > 0 && (
-                    <div className="rec-block">
-                      <h3 className="rec-h rec-h-fit">Right in my lane</h3>
-                      <ul>
-                        {result.strong.map((c) => (
-                          <li key={c.label}><span className="rec-cap">{c.label}</span>{c.evidence}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {result.ramp.length > 0 && (
-                    <div className="rec-block">
-                      <h3 className="rec-h rec-h-ramp">Where I&rsquo;d ramp</h3>
-                      <ul>
-                        {result.ramp.map((c) => (
-                          <li key={c.label}><span className="rec-cap">{c.label}</span>{c.evidence}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {result.strong.length === 0 && result.ramp.length === 0 && (
-                    <p className="rec-empty">Nothing jumped out from that text. Try pasting the full description, or the responsibilities section.</p>
-                  )}
-
-                  <p className="rec-foot">Want the detail? <Link href="/#work">See the work</Link> or <a href="mailto:gangishettysanjana084@gmail.com">just email me</a>.</p>
-                </>
-              )}
-            </div>
-          )}
+      <nav>
+        <div className="nav-left">
+          <Link href="/" className="brand">Sanjana G.</Link>
         </div>
-      </section>
+        <div className="nav-right">
+          <div className="navlinks">
+            <Link href="/#work">Work</Link>
+            <Link href="/#about">About</Link>
+          </div>
+        </div>
+      </nav>
+
+      <main className="fit-main">
+        <div className="fit-hero">
+          <span className="fit-eyebrow">Fit checker</span>
+          <h1 className="fit-h1">Wondering if I&apos;m a fit?</h1>
+          <p className="fit-sub">
+            Paste a job description and I&apos;ll tell you honestly — score, matches, gaps, and one straight answer.
+          </p>
+        </div>
+
+        <div className="fit-card">
+          <label htmlFor="jd-input" className="fit-label">Job description</label>
+          <textarea
+            id="jd-input"
+            className="fit-textarea"
+            placeholder="Paste the full JD here…"
+            value={jd}
+            onChange={e => setJd(e.target.value)}
+            rows={9}
+          />
+          <button
+            className="fit-btn"
+            onClick={handleCheck}
+            disabled={!jd.trim() || loading}
+          >
+            {loading ? 'Checking…' : 'Check fit →'}
+          </button>
+        </div>
+
+        {(result || error) && (
+          <div ref={resultRef} className="fit-result">
+            {error
+              ? <p className="fit-error">{error}</p>
+              : <div className="fit-result-body">{renderResult(result)}</div>
+            }
+          </div>
+        )}
+
+        <p className="fit-disclaimer">AI-generated. Based on my actual background — not every role gets a 10.</p>
+      </main>
+
+      <style>{`
+        .fit-main {
+          min-height: calc(100vh - 90px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: clamp(48px, 8vw, 96px) clamp(16px, 5vw, 40px) 80px;
+          gap: 32px;
+        }
+        .fit-hero { text-align: center; max-width: 540px; }
+        .fit-eyebrow {
+          display: inline-block;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--blue);
+          opacity: 0.8;
+          margin-bottom: 12px;
+        }
+        .fit-h1 {
+          font-family: var(--serif);
+          font-size: clamp(32px, 5vw, 52px);
+          font-weight: 600;
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+          color: var(--ink);
+          margin: 0 0 16px;
+        }
+        .fit-sub {
+          font-size: 15px;
+          color: var(--muted);
+          line-height: 1.6;
+          margin: 0;
+        }
+        .fit-card {
+          width: 100%;
+          max-width: 580px;
+          background: rgba(255,255,255,0.78);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border: 1px solid rgba(255,255,255,0.75);
+          border-radius: 20px;
+          box-shadow: 0 8px 32px -8px rgba(20,28,40,0.14), 0 2px 8px -4px rgba(20,28,40,0.08);
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .fit-label {
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        .fit-textarea {
+          width: 100%;
+          border: 1.5px solid rgba(20,28,40,0.12);
+          border-radius: 12px;
+          padding: 14px 16px;
+          font-size: 14px;
+          line-height: 1.6;
+          color: var(--ink);
+          background: rgba(255,255,255,0.6);
+          resize: vertical;
+          font-family: inherit;
+          transition: border-color 0.15s;
+          outline: none;
+        }
+        .fit-textarea:focus { border-color: var(--blue); }
+        .fit-textarea::placeholder { color: rgba(28,42,58,0.38); }
+        .fit-btn {
+          align-self: flex-end;
+          background: var(--ink);
+          color: #fff;
+          border: none;
+          border-radius: 100px;
+          padding: 12px 24px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: opacity 0.15s, transform 0.12s;
+          letter-spacing: -0.01em;
+        }
+        .fit-btn:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+        .fit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .fit-result {
+          width: 100%;
+          max-width: 580px;
+          background: rgba(255,255,255,0.84);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border: 1px solid rgba(255,255,255,0.8);
+          border-radius: 20px;
+          box-shadow: 0 8px 32px -8px rgba(20,28,40,0.12);
+          padding: 24px 28px;
+        }
+        .fit-result-body {
+          font-size: 12.5px;
+          line-height: 1.6;
+          color: var(--ink);
+        }
+        .fit-line { margin: 0; }
+        .fit-spacer { margin: 4px 0 0; }
+        .fit-result-body strong { font-weight: 700; color: var(--ink); font-size: 12px; }
+        .fit-error { color: #c0392b; font-size: 14px; margin: 0; }
+        .fit-disclaimer {
+          font-size: 12px;
+          color: rgba(28,42,58,0.42);
+          text-align: center;
+          max-width: 400px;
+          line-height: 1.5;
+          margin: 0;
+        }
+      `}</style>
     </div>
   )
 }

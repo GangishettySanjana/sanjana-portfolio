@@ -12,6 +12,7 @@ import {
   CaseSpecStrip,
   CaseQuote,
 } from '@/components/case/CaseKit'
+import NextProject from '@/components/NextProject'
 import './flairx.css'
 import '@/app/projects/_case/case-kit.css'
 import '@/app/projects/_case/buildnative.css'
@@ -63,7 +64,7 @@ function FlairXFlowChart() {
         </defs>
         <rect width="100%" height="100%" fill="url(#fxdots)"/>
       </svg>
-      <svg viewBox="0 0 720 360" width="100%" style={{ position: 'relative', display: 'block', overflow: 'visible' }}>
+      <svg viewBox="0 0 720 382" width="100%" style={{ position: 'relative', display: 'block', overflow: 'visible' }}>
         <defs>
           <marker id="fxarrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
             <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill={lineColor}/>
@@ -81,42 +82,43 @@ function FlairXFlowChart() {
         {[100, 360, 620].map(x => (
           <line key={x} x1={x} y1={110} x2={x} y2={134} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
         ))}
-        <rect x={10} y={140} width={180} height={70} rx={13} fill={stageFill} stroke={stageBorder} strokeWidth={lw}/>
-        <text x={100} y={165} textAnchor="middle" fill="rgba(43,181,194,0.95)" fontSize={9.5} fontFamily={font} fontWeight={700} letterSpacing="0.14em">STAGE 1</text>
-        <text x={100} y={187} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>CSV Upload</text>
-        <rect x={270} y={140} width={180} height={70} rx={13} fill={stageFill} stroke={stageBorder} strokeWidth={lw}/>
-        <text x={360} y={165} textAnchor="middle" fill="rgba(43,181,194,0.95)" fontSize={9.5} fontFamily={font} fontWeight={700} letterSpacing="0.14em">STAGE 2</text>
-        <text x={360} y={183} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>AI Résumé</text>
-        <text x={360} y={199} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>Parsing</text>
-        <rect x={530} y={140} width={180} height={70} rx={13} fill={stageFill} stroke={stageBorder} strokeWidth={lw}/>
-        <text x={620} y={165} textAnchor="middle" fill="rgba(43,181,194,0.95)" fontSize={9.5} fontFamily={font} fontWeight={700} letterSpacing="0.14em">STAGE 3</text>
-        <text x={620} y={183} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>ATS</text>
-        <text x={620} y={199} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>Integration</text>
-        <line x1={100} y1={210} x2={100} y2={248} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
-        {/* Stage 2 forks into Single / Bulk. Branch x-positions match the
-            two box centres below (276 and 444). */}
-        <line x1={360} y1={210} x2={360} y2={230} stroke={lineColor} strokeWidth={lw}/>
-        <line x1={276} y1={230} x2={444} y2={230} stroke={lineColor} strokeWidth={lw}/>
-        <line x1={276} y1={230} x2={276} y2={248} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
-        <line x1={444} y1={230} x2={444} y2={248} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
-        <line x1={620} y1={210} x2={620} y2={248} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
-        <rect x={10} y={252} width={180} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
-        <text x={100} y={279} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>No manual time required</text>
-        <text x={100} y={297} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>Clean, structured data</text>
-        {/* Were x=208 w=155 and x=357 w=155, i.e. spans 208–363 and
-            357–512 — a 6px overlap. Now 140 wide with a 28px gap,
-            centred on 360 and sharing the side boxes' y/height so all
-            four bottom cards sit on one baseline. */}
-        <rect x={206} y={252} width={140} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
-        <text x={276} y={285} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Single</text>
-        <text x={276} y={303} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Upload</text>
-        <rect x={374} y={252} width={140} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
-        <text x={444} y={285} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Bulk</text>
-        <text x={444} y={303} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Upload</text>
-        <rect x={530} y={252} width={180} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
-        <text x={620} y={276} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>Connect to applicant</text>
-        <text x={620} y={294} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>tracking systems</text>
-        <text x={620} y={312} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>Map fields &amp; retrieve data</text>
+        {/* Stage boxes — height extended to 88 to fit the status label */}
+        <rect x={10} y={140} width={180} height={88} rx={13} fill={stageFill} stroke={stageBorder} strokeWidth={lw}/>
+        <text x={100} y={160} textAnchor="middle" fill="rgba(43,181,194,0.95)" fontSize={9.5} fontFamily={font} fontWeight={700} letterSpacing="0.14em">STAGE 1</text>
+        <text x={100} y={174} textAnchor="middle" fill="#C8601A" fontSize={8} fontFamily={font} fontWeight={700} letterSpacing="0.1em">WHAT CURRENTLY EXISTS</text>
+        <text x={100} y={205} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>CSV Upload</text>
+        <rect x={270} y={140} width={180} height={88} rx={13} fill={stageFill} stroke={stageBorder} strokeWidth={lw}/>
+        <text x={360} y={160} textAnchor="middle" fill="rgba(43,181,194,0.95)" fontSize={9.5} fontFamily={font} fontWeight={700} letterSpacing="0.14em">STAGE 2</text>
+        <text x={360} y={174} textAnchor="middle" fill="#C8601A" fontSize={8} fontFamily={font} fontWeight={700} letterSpacing="0.1em">CURRENTLY</text>
+        <text x={360} y={201} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>AI Résumé</text>
+        <text x={360} y={217} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>Parsing</text>
+        <rect x={530} y={140} width={180} height={88} rx={13} fill={stageFill} stroke={stageBorder} strokeWidth={lw}/>
+        <text x={620} y={160} textAnchor="middle" fill="rgba(43,181,194,0.95)" fontSize={9.5} fontFamily={font} fontWeight={700} letterSpacing="0.14em">STAGE 3</text>
+        <text x={620} y={174} textAnchor="middle" fill="#C8601A" fontSize={8} fontFamily={font} fontWeight={700} letterSpacing="0.1em">NEXT STEPS</text>
+        <text x={620} y={201} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>ATS</text>
+        <text x={620} y={217} textAnchor="middle" fill="#002448" fontSize={13} fontFamily={font} fontWeight={600}>Integration</text>
+        {/* Arrows from stage boxes — shifted down by 18 to match new box height */}
+        <line x1={100} y1={228} x2={100} y2={266} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
+        {/* Stage 2 forks into Single / Bulk */}
+        <line x1={360} y1={228} x2={360} y2={248} stroke={lineColor} strokeWidth={lw}/>
+        <line x1={276} y1={248} x2={444} y2={248} stroke={lineColor} strokeWidth={lw}/>
+        <line x1={276} y1={248} x2={276} y2={266} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
+        <line x1={444} y1={248} x2={444} y2={266} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
+        <line x1={620} y1={228} x2={620} y2={266} stroke={lineColor} strokeWidth={lw} markerEnd="url(#fxarrow)"/>
+        {/* Result boxes — shifted down by 18 */}
+        <rect x={10} y={270} width={180} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
+        <text x={100} y={297} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>No manual time required</text>
+        <text x={100} y={315} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>Clean, structured data</text>
+        <rect x={206} y={270} width={140} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
+        <text x={276} y={303} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Single</text>
+        <text x={276} y={321} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Upload</text>
+        <rect x={374} y={270} width={140} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
+        <text x={444} y={303} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Bulk</text>
+        <text x={444} y={321} textAnchor="middle" fill="#002448" fontSize={12.5} fontFamily={font} fontWeight={600}>Upload</text>
+        <rect x={530} y={270} width={180} height={78} rx={13} fill={resultFill} stroke={resultBorder} strokeWidth={lw}/>
+        <text x={620} y={294} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>Connect to applicant</text>
+        <text x={620} y={312} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>tracking systems</text>
+        <text x={620} y={330} textAnchor="middle" fill="rgba(0,36,72,0.7)" fontSize={11.5} fontFamily={font}>Map fields &amp; retrieve data</text>
       </svg>
     </div>
   )
@@ -396,7 +398,7 @@ function ATSPrototype() {
         {screens[step]}
       </div>
 
-      <p style={{ ...bodyText, fontSize: 12, marginTop: 14, textAlign: 'center' as const }}>
+      <p style={{ ...bodyText, fontSize: 12, marginTop: 14, textAlign: 'left' as const }}>
         Stage 3 · ATS Integration · interactive prototype, click through the full flow
       </p>
     </div>
@@ -616,15 +618,74 @@ export default function FlairXPage() {
             <p className="fx-sec-label">02 · The Problem</p>
             <h2 className="fx-sec-title">Hours of data entry before the first interview. That was the baseline.</h2>
 
-            <ul className="fx-bullets" style={{ marginBottom: 40 }}>
+            <div className="fx-pain-cards" style={{ marginBottom: 40 }}>
               {[
-                'Every candidate field filled in by hand. The AI existed but nothing actually used it.',
-                'No batch uploads. One résumé at a time.',
-                'CSV uploads scrambled data. Or lost it. Recruiters stopped trusting them.',
-                'No duplicate detection, so the same person could end up in the system twice without anyone noticing.',
-                'The product had AI built in. Nobody used it.',
-              ].map(item => <li key={item}>{item}</li>)}
-            </ul>
+                {
+                  title: 'No auto-fill',
+                  desc: 'Every candidate field typed by hand. The AI existed, but no workflow ever called it.',
+                  icon: (
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M6 8h4M6 11h2M6 14h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <path d="M14 10l-2 2M12 10l2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                    </svg>
+                  ),
+                },
+                {
+                  title: 'One résumé at a time',
+                  desc: 'No batch upload existed. Every intake was processed individually, one file, one screen.',
+                  icon: (
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 14V6M10 6L7 9M10 6l3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                    </svg>
+                  ),
+                },
+                {
+                  title: 'CSV uploads broke',
+                  desc: 'Bulk spreadsheets scrambled data or dropped rows. Recruiters stopped trusting them entirely.',
+                  icon: (
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M3 8h14M8 8v8" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M12 11l2.5 2.5M14.5 11L12 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                    </svg>
+                  ),
+                },
+                {
+                  title: 'Silent duplicates',
+                  desc: 'No deduplication logic. The same person could appear twice with no alert, no merge, no notice.',
+                  icon: (
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="7" cy="7" r="2.5" stroke="currentColor" strokeWidth="1.5"/>
+                      <circle cx="13" cy="7" r="2.5" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M3 16c0-2 1.79-3.5 4-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <path d="M9 16c0-2 1.79-3.5 4-3.5s4 1.5 4 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                    </svg>
+                  ),
+                },
+                {
+                  title: 'AI went unused',
+                  desc: 'The platform had intelligence built in. It sat idle. The intake flow was never wired to it.',
+                  icon: (
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 3h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M8 14v3M12 14v3M6 17h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <circle cx="8.5" cy="8" r="1" fill="currentColor"/>
+                      <circle cx="11.5" cy="8" r="1" fill="currentColor"/>
+                      <path d="M8.5 10.5h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <path d="M4 7h1M15 7h1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                    </svg>
+                  ),
+                },
+              ].map(card => (
+                <div key={card.title} className="fx-pain-card">
+                  <div className="fx-pain-icon">{card.icon}</div>
+                  <h3 className="fx-pain-title">{card.title}</h3>
+                  <p className="fx-pain-desc">{card.desc}</p>
+                </div>
+              ))}
+            </div>
 
             <CaseQuote attribution="Recruiter, from 6 structured interviews during a 2-week discovery sprint, before any design work began.">
               &ldquo;Why am I entering the same information again and again?&rdquo;
@@ -706,6 +767,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">04 · Design Decisions</p>
+            <p className="fx-sec-decision">Decision: Correct instead of create. Review AI output instead of filling blank fields. That single shift changed the entire interaction model.</p>
             <h2 className="fx-sec-title">The four calls that actually mattered.</h2>
             <p className="fx-hero-sub" style={{ marginBottom: 40 }}>
               The obvious fix looked like a cleaner form. It wasn&apos;t the problem, and testing it is what proved that.
@@ -795,6 +857,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">05 · Final Designs</p>
+            <p className="fx-sec-decision">Decision: Three separate flows over one universal one. Single, bulk, and CSV users have different mental models and different ways of failing.</p>
             <h2 className="fx-sec-title">What each upload path actually looks like.</h2>
 
             {[
@@ -860,6 +923,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">06 · Edge Cases</p>
+            <p className="fx-sec-decision">Decision: Design the failure states before the happy path. In high-volume hiring, something always breaks.</p>
             <h2 className="fx-sec-title">Real hiring doesn&apos;t go smoothly. The system had to be ready for that.</h2>
 
             <div style={{ marginBottom: 48 }}>
@@ -870,16 +934,9 @@ export default function FlairXPage() {
                 caption="One file failing doesn't stop the others. Cancelling only stops what is still uploading; completed files stay."
                 width="content"
                 fit="height"
-                frame="browser"
+                frame="bare"
+                frameStyle={{ clipPath: 'inset(18px round 12px)' }}
               />
-              <ul className="fx-bullets">
-                {[
-                  'One file failing does not stop the others',
-                  'Files split into three states: uploading, failed, done',
-                  'Parsing stays locked until everything that can be processed is finished',
-                  'Cancelling only stops what is still uploading. Completed files stay.',
-                ].map(item => <li key={item}>{item}</li>)}
-              </ul>
             </div>
 
             <div style={{ marginBottom: 48 }}>
@@ -890,27 +947,13 @@ export default function FlairXPage() {
                 caption="Only the broken fields get flagged. What used to mean starting over now takes a few seconds."
                 width="content"
                 fit="height"
-                frame="browser"
+                frame="bare"
+                frameStyle={{ clipPath: 'inset(18px round 12px)' }}
               />
-              <ul className="fx-bullets">
-                {[
-                  'Required fields the AI could not extract show inline in the review table',
-                  'Only the broken fields get flagged. Everything else stays clean.',
-                  'Fix it in place, without opening anything else',
-                  'What used to mean starting over now takes a few seconds',
-                ].map(item => <li key={item}>{item}</li>)}
-              </ul>
             </div>
 
             <div>
               <span className="fx-sub-label">Preventive alerts</span>
-              <ul className="fx-bullets" style={{ marginBottom: 28 }}>
-                {[
-                  "Stops you losing work if you navigate away mid-upload",
-                  "Won't let a job post until the candidate data is actually ready",
-                  "Nothing bad gets in quietly",
-                ].map(item => <li key={item}>{item}</li>)}
-              </ul>
               <div className="fx-alerts-grid">
                 {[
                   {
@@ -984,7 +1027,7 @@ export default function FlairXPage() {
             <CaseStats
               tone="band"
               items={[
-                { value: '4×', label: 'Faster — 2 hrs to 30 min per résumé batch' },
+                { value: '4×', label: 'Faster: 2 hrs to 30 min per résumé batch' },
                 { value: '130', label: 'Hires sourced through the flow in six months' },
                 { value: '0', label: 'Manual duplicate checks left' },
               ]}
@@ -1067,6 +1110,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">09 · Reflection</p>
+            <p className="fx-sec-decision">Decision: Hide the confidence score. Visible AI certainty added anxiety without adding anything actionable.</p>
             <h2 className="fx-sec-title">The hardest design call was knowing when to stay quiet.</h2>
 
             <div className="fx-prose">
@@ -1106,6 +1150,15 @@ export default function FlairXPage() {
             </Reveal>
           </div>
         </section>
+
+        {/* ── NEXT PROJECT ──────────────────────────────────── */}
+        <NextProject
+          href="/projects/meridian"
+          title="A Risk Console for Wealth Advisors"
+          label="Product Design · Meridian"
+          outcome="40 min → 30 sec to identify over-exposed clients. 200-client interactive prototype."
+          gradient="linear-gradient(135deg, #1e3a5f 0%, #2d5a9e 60%, #3b6ea8 100%)"
+        />
 
         {/* seam: white body fades back into the sky footer */}
         <div className="fx-sky-seam-up" aria-hidden="true" />

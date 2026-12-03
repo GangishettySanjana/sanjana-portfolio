@@ -35,14 +35,12 @@ export default function Navigation() {
       <div className="site-nav-inner">
         <div className="site-nav-left">
           <Link href="/" className="site-brand">Sanjana Gangishetty</Link>
-          <Link href="/recruiters" className="site-status site-status-link"><span className="site-dot" />Currently looking for a role</Link>
+          <span className="site-status"><span className="site-dot" />Currently looking for a role</span>
         </div>
         <div className="site-nav-right">
           <nav className={`site-links${menuOpen ? ' open' : ''}`}>
             <Link href="/#work" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link href="/#about" onClick={() => setMenuOpen(false)}>About</Link>
-            <Link href="/playground" onClick={() => setMenuOpen(false)}>Playground</Link>
-            <Link href="/recruiters" className="only-mobile" onClick={() => setMenuOpen(false)}>See if we&rsquo;re a match ↗</Link>
+            <Link href="/about" onClick={() => setMenuOpen(false)}>About</Link>
           </nav>
           <a href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'flex', alignItems: 'center', color: '#002448', opacity: 0.7, transition: 'opacity 0.15s', flexShrink: 0 }} onMouseEnter={e => (e.currentTarget.style.opacity='1')} onMouseLeave={e => (e.currentTarget.style.opacity='0.7')}>
             <HugeiconsIcon icon={Linkedin01FreeIcons} size={22} color="currentColor" strokeWidth={1.5} />

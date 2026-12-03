@@ -175,6 +175,7 @@ export function CaseFigure({
   variant,
   maxWidth,
   style,
+  frameStyle,
 }: {
   src: string
   alt: string
@@ -193,6 +194,7 @@ export function CaseFigure({
   /** @deprecated Use `width`. Kept for the same reason as `variant`. */
   maxWidth?: number
   style?: CSSProperties
+  frameStyle?: CSSProperties
 }) {
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
@@ -222,7 +224,7 @@ export function CaseFigure({
         }${variant === 'hero' ? ' cs-figure-hero' : ''}`}
         style={maxWidth ? { maxWidth, ...style } : style}
       >
-        <div className={`cs-figure-frame cs-frame-${resolvedFrame}`}>
+        <div className={`cs-figure-frame cs-frame-${resolvedFrame}`} style={frameStyle}>
           {resolvedFrame === 'browser' && (
             <div className="cs-browser-bar" aria-hidden="true">
               <span></span>

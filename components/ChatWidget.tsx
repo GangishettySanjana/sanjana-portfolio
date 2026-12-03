@@ -61,11 +61,15 @@ export default function ChatWidget() {
   const [eggs, setEggs] = useState<Egg[]>([])
   const eggId = useRef(0)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // Scroll to bottom when messages change
+  // Scroll to bottom when messages change — scroll the container directly
+  // so we don't accidentally scroll the page (scrollIntoView walks all ancestors)
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
   }, [messages, loading, suggestions])
 
   // Rotate the playful "thinking" line while loading
@@ -185,8 +189,8 @@ export default function ChatWidget() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed bottom-[92px] z-50 w-[calc(100%-2rem)] max-w-[400px] bg-white rounded-[22px] shadow-stamp border border-black/[0.06] overflow-hidden flex flex-col"
-            style={{ right: '1rem', maxHeight: '74vh' }}
+            className="fixed bottom-[92px] z-50 w-[calc(100%-2rem)] max-w-[400px] bg-white rounded-[22px] shadow-stamp border border-black/[0.06] flex flex-col"
+            style={{ right: '1rem', maxHeight: '74vh', overflow: 'hidden' }}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -212,7 +216,7 @@ export default function ChatWidget() {
             </div>
 
             {/* Header — iMessage-style, avatar over centered name */}
-            <div className="relative flex flex-col items-center gap-1 px-5 pt-4 pb-3 border-b border-black/[0.06]">
+            <div className="relative flex flex-col items-center gap-1 px-5 pt-4 pb-3 border-b border-black/[0.06] shrink-0">
               <div className="w-11 h-11 rounded-full overflow-hidden bg-[#F2F2F7]">
                 <img src="/images/sanju-avatar.png" alt="Sanju" className="w-full h-full object-cover" />
               </div>
@@ -228,8 +232,8 @@ export default function ChatWidget() {
               </button>
             </div>
 
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2 chat-scrollbar min-h-0">
+            {/* Messages — flex-1 min-h-0 is the standard flex scroll pattern */}
+            <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-2 chat-scrollbar">
               {/* Welcome state — Sanju's first text + tappable chips */}
               {messages.length === 0 && (
                 <div className="space-y-3">
@@ -308,7 +312,7 @@ export default function ChatWidget() {
             </div>
 
             {/* Input bar — iMessage rounded field + blue send */}
-            <form onSubmit={handleSubmit} className="imsg-inputbar">
+            <form onSubmit={handleSubmit} className="imsg-inputbar shrink-0">
               <input
                 ref={inputRef}
                 value={input}
@@ -329,7 +333,7 @@ export default function ChatWidget() {
                 </svg>
               </button>
             </form>
-            <p className="imsg-disclaimer">An AI assistant trained on my work, so answers may be imperfect.</p>
+            <p className="imsg-disclaimer shrink-0">An AI assistant trained on my work, so answers may be imperfect.</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -339,13 +343,18 @@ export default function ChatWidget() {
         onClick={() => setOpen(!open)}
         aria-label={open ? 'Close chat with Sanju' : 'Chat with Sanju, an AI assistant'}
         aria-pressed={open}
-        className="fixed z-50 w-14 h-14 flex items-center justify-center bg-white/20 backdrop-blur-2xl rounded-full shadow-stamp border border-white/30 hover:bg-white/30 transition-colors"
+        className="fixed z-50 w-14 h-14 flex items-center justify-center bg-white/20 backdrop-blur-2xl rounded-full shadow-stamp border border-white/30 hover:bg-white/30 transition-colors group"
         style={{ bottom: '25px', right: '25px' }}
         initial={{ y: 90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         whileTap={{ scale: 0.92 }}
         transition={{ delay: 1.4, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
+        {!open && (
+          <span className="pointer-events-none absolute bottom-full mb-2.5 right-0 whitespace-nowrap text-[11px] font-semibold bg-white/90 backdrop-blur text-[#1c1c1e] px-2.5 py-1 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+            Ask about my work
+          </span>
+        )}
         <span className="text-[#8e8e93]" aria-hidden>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
