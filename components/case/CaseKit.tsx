@@ -257,7 +257,16 @@ export function CaseFigure({
 
 /* ── CaseStats ─────────────────────────────────────────────────────
    Big numbers, small labels. Sits high on the page so the outcome
-   lands before anyone decides whether to keep reading. */
+   lands before anyone decides whether to keep reading.
+   Numbers animate up once when the band scrolls into view. */
+function parseStatValue(raw: string): { prefix: string; num: number | null; suffix: string } {
+  const m = raw.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)([^0-9]*)$/)
+  if (!m) return { prefix: '', num: null, suffix: raw }
+  return { prefix: m[1], num: parseFloat(m[2]), suffix: m[3] }
+}
+
+function easeOutCubic(t: number) { return 1 - Math.pow(1 - t, 3) }
+
 export function CaseStats({
   items,
   tone = 'plain',
@@ -266,11 +275,44 @@ export function CaseStats({
   /** 'plain' on page background · 'band' as a bright accent block */
   tone?: 'plain' | 'band'
 }) {
+  const parsed = items.map(it => ({ ...it, ...parseStatValue(it.value) }))
+  const [counts, setCounts] = useState<(number | null)[]>(parsed.map(p => p.num === null ? null : 0))
+  const ref = useRef<HTMLDivElement>(null)
+  const fired = useRef(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCounts(parsed.map(p => p.num))
+      return
+    }
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || fired.current) return
+      fired.current = true
+      io.disconnect()
+      const duration = 1200
+      const start = performance.now()
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1)
+        const ease = easeOutCubic(t)
+        setCounts(parsed.map(p => p.num === null ? null : Math.round(ease * p.num)))
+        if (t < 1) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => io.disconnect()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   return (
-    <div className={`cs-stats cs-stats-${tone}`}>
-      {items.map(({ value, label }) => (
+    <div ref={ref} className={`cs-stats cs-stats-${tone}`}>
+      {parsed.map(({ label, prefix, num, suffix }, i) => (
         <div key={label} className="cs-stat">
-          <span className="cs-stat-value">{value}</span>
+          <span className="cs-stat-value">
+            {num === null ? suffix : `${prefix}${counts[i] ?? 0}${suffix}`}
+          </span>
           <span className="cs-stat-label">{label}</span>
         </div>
       ))}

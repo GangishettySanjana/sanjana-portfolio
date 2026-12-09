@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/trinner/ui-generation.css">
+<link rel="stylesheet" href="/trinner/text-image-generation.css">
 <style>
 :root{
   --bg:#FFFFFF; --alt:#FAFAF8; --text:#3D4B6B; --head:#1c2a3a; --muted:#5F6F82; --faint:#6F7F92;
@@ -248,6 +250,63 @@ main:focus{outline:none}
   .prob-vis .pd-arr{flex-direction:row;padding-top:0;padding:8px 0}
   .prob-vis .pd-arr svg{transform:rotate(90deg)}
 }
+
+/* ── Traveling border glow ── */
+@property --glow-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes border-spin{to{--glow-angle:360deg}}
+.glow-ring{position:relative;isolation:isolate}
+.glow-ring::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  padding:2px;pointer-events:none;z-index:10;
+  background:conic-gradient(
+    from var(--glow-angle),
+    transparent 55%,
+    rgba(204,58,37,0.0) 68%,
+    rgba(204,58,37,0.5) 76%,
+    rgba(255,185,160,0.65) 80%,
+    rgba(204,58,37,0.5) 84%,
+    rgba(204,58,37,0.0) 92%,
+    transparent 100%
+  );
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  opacity:0;transition:opacity 0.4s;
+}
+.glow-ring.glow-ring--active::before{
+  opacity:1;
+  animation:border-spin 3.6s linear 2 forwards;
+}
+/* fade out after 2 spins */
+@keyframes border-spin{to{--glow-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.glow-ring::before{display:none}}
+/* ── Number pop-in ── */
+:root{--digit-dur:600ms;--digit-exit-dur:155ms;--digit-enter-delay:50ms;--digit-stagger:40ms;--digit-distance:0.52em;--digit-exit-distance:0.52em;--digit-blur:max(0.067em,0.171em - 2.1px);--digit-lift:0.125em;--digit-start-scale:0.7;--digit-peak:1.03}
+.t-digit-group{display:inline-flex;align-items:baseline}
+.t-digit-slot{position:relative;display:inline-block}
+.t-digit-old{position:absolute;inset:0;text-align:center;pointer-events:none}
+.t-digit{display:inline-block;will-change:transform,opacity,filter}
+.t-digit-group.is-animating .t-digit{animation:t-digit-in var(--digit-dur) linear both;animation-delay:calc(var(--digit-stagger)*var(--digit-i,0) + var(--digit-enter-delay))}
+.t-digit-group.is-animating .t-digit-old{animation:t-digit-out var(--digit-exit-dur) linear both;animation-delay:calc(var(--digit-stagger)*var(--digit-i,0))}
+.t-digit-group.is-animating [data-stagger="1"]{--digit-i:1}
+.t-digit-group.is-animating [data-stagger="2"]{--digit-i:2}
+.t-digit-group.is-animating .t-digit[data-same]{animation:none}
+@keyframes t-digit-in{0%{transform:translateY(calc(var(--digit-distance)*1 + var(--digit-lift)*0)) scale(var(--digit-start-scale));opacity:0;filter:blur(calc(var(--digit-blur)*1))}30%{transform:translateY(calc(var(--digit-distance)*0 + var(--digit-lift)*0.033)) scale(calc(1 + (var(--digit-start-scale) - 1)*0.033));opacity:1;filter:blur(calc(var(--digit-blur)*0.6))}40%{transform:translateY(calc(var(--digit-distance)*0 + var(--digit-lift)*-0.272)) scale(calc(1 + (var(--digit-peak) - 1)*0.997));opacity:1;filter:blur(0)}100%{transform:translateY(0) scale(1);opacity:1;filter:blur(0)}}
+@keyframes t-digit-out{0%{transform:translateY(0) scale(1);opacity:1;filter:blur(0)}100%{transform:translateY(calc(var(--digit-exit-distance)*-1)) scale(var(--digit-start-scale));opacity:0;filter:blur(calc(var(--digit-blur)*1))}}
+/* ── Success check ── */
+:root{--check-opacity-dur:500ms;--check-rotate-dur:500ms;--check-rotate-from:80deg;--check-bob-dur:500ms;--check-y-amount:30px;--check-blur-dur:500ms;--check-blur-from:8px;--check-path-dur:600ms;--check-path-delay:80ms;--check-ease-out:cubic-bezier(0.22,1,0.36,1);--check-ease-opacity:cubic-bezier(0.22,1,0.36,1);--check-ease-rotate:cubic-bezier(0.22,1,0.36,1);--check-ease-bob:cubic-bezier(0.34,1.35,0.64,1);--check-ease-path:cubic-bezier(0.22,1,0.36,1)}
+.t-success-check{display:inline-block;transform-origin:center;opacity:0;will-change:transform,opacity,filter}
+.t-success-check svg{display:block;overflow:visible}
+.t-success-check svg path{stroke-dasharray:37;stroke-dashoffset:37}
+.t-success-check[data-state="in"]{animation:t-check-fade var(--check-opacity-dur) var(--check-ease-opacity) forwards,t-check-rotate var(--check-rotate-dur) var(--check-ease-rotate) forwards,t-check-blur var(--check-blur-dur) var(--check-ease-out) forwards,t-check-bob var(--check-bob-dur) var(--check-ease-bob) forwards}
+.t-success-check[data-state="in"] svg path{animation:t-check-draw var(--check-path-dur) var(--check-ease-path) var(--check-path-delay,0ms) forwards}
+@keyframes t-check-fade{from{opacity:0}to{opacity:1}}
+@keyframes t-check-rotate{from{transform:rotate(var(--check-rotate-from))}to{transform:rotate(0deg)}}
+@keyframes t-check-blur{from{filter:blur(var(--check-blur-from))}to{filter:blur(0)}}
+@keyframes t-check-bob{from{translate:0 var(--check-y-amount)}to{translate:0 0}}
+@keyframes t-check-draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.t-success-check{animation:none!important;opacity:1}.t-success-check svg path{animation:none!important;stroke-dashoffset:0!important}.t-digit-group.is-animating .t-digit,.t-digit-group.is-animating .t-digit-old{animation:none!important}}
 </style>
 </head>
 <body>
@@ -274,8 +333,8 @@ main:focus{outline:none}
   <a href="#design-system"><span class="sn-num">07</span><span class="sn-label">Design system</span></a>
   <a href="#handoff"><span class="sn-num">08</span><span class="sn-label">Handoff</span></a>
   <a href="#skill"><span class="sn-num">09</span><span class="sn-label">Skills</span></a>
-  <a href="#review"><span class="sn-num">10</span><span class="sn-label">Review</span></a>
-  <a href="#impact"><span class="sn-num">11</span><span class="sn-label">Impact</span></a>
+  <a href="#impact"><span class="sn-num">10</span><span class="sn-label">Impact</span></a>
+  <a href="#future"><span class="sn-num">11</span><span class="sn-label">What's next</span></a>
 </nav>
 <main id="main" tabindex="-1">
 <header class="hero">
@@ -291,7 +350,7 @@ main:focus{outline:none}
     <p class="tcap">Concept video. Try it: <a href="https://trinner.app/welcome">live website</a> · <a href="https://trinner.app/#/">live app</a></p>
 
     <div class="kick" style="margin-top:24px">Founding design · Trinner<span class="badge">Live</span></div>
-    <h1>Planning group road trips without losing the plan</h1>
+    <h1 data-t-generate="text">Planning group road trips without losing the plan</h1>
     <p class="intro">Trinner helps a group plan a US road trip: pick the stops, check the budget, find a stay, and lock the plan. I took it from the first conversations to handing screens to the developer.</p>
 
     <div class="meta">
@@ -302,10 +361,10 @@ main:focus{outline:none}
     </div>
 
     <div class="statstrip" aria-label="Project at a glance">
-      <div><b>18</b><span>Survey responses</span></div>
+      <div><b class="t-digit-group" aria-label="18"><span class="t-digit-slot"><span class="t-digit-old" aria-hidden="true">0</span><span class="t-digit">1</span></span><span class="t-digit-slot" data-stagger="1"><span class="t-digit-old" aria-hidden="true">0</span><span class="t-digit">8</span></span></b><span>Survey responses</span></div>
       <div><b style="font-size:22px;line-height:1.2">Oct 2026 – Now</b><span>Timeline</span></div>
-      <div><b>38</b><span>Screens</span></div>
-      <div><b>17</b><span>DS components</span></div>
+      <div><b class="t-digit-group" aria-label="38"><span class="t-digit-slot"><span class="t-digit-old" aria-hidden="true">0</span><span class="t-digit">3</span></span><span class="t-digit-slot" data-stagger="1"><span class="t-digit-old" aria-hidden="true">0</span><span class="t-digit">8</span></span></b><span>Screens</span></div>
+      <div><b class="t-digit-group" aria-label="17"><span class="t-digit-slot"><span class="t-digit-old" aria-hidden="true">0</span><span class="t-digit">1</span></span><span class="t-digit-slot" data-stagger="1"><span class="t-digit-old" aria-hidden="true">0</span><span class="t-digit">7</span></span></b><span>DS components</span></div>
       <div style="grid-column:span 2;justify-content:flex-start">
         <span>Sanjana owned</span>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
@@ -942,7 +1001,7 @@ main:focus{outline:none}
         <p class="lead">Going through all the screens and existing design, the biggest issue wasn't visual. It was structural. The app had no clear path. So before touching any screen, I mapped the full user flow to give the product a skeleton.</p>
         <p style="color:var(--case);font-size:var(--fs-2);margin-top:16px">This flow defined who does what, when: organizer vs member, and every branch point where the app needs to respond.</p>
       </div>
-      <div class="card">
+      <div class="card glow-ring">
         <h3>User-flow skill</h3>
         <p>Draws one task as a flowchart: standard shapes, every Yes and No branch spelled out, a legend, and who is deciding.</p>
         <a class="btnlink" href="https://github.com/GangishettySanjana/user-flow-diagram" target="_blank" rel="noopener">View on GitHub ↗</a>
@@ -1085,7 +1144,7 @@ main:focus{outline:none}
       <figure class="fig"><div class="frame"><img src="assets/ds-08.jpg" alt="Design system conditions page"></div><figcaption>Design system: conditions</figcaption></figure>
       <figure class="fig"><div class="frame"><img src="assets/ds-11.jpg" alt="Design system: 17 components"></div><figcaption>Design system: 17 components</figcaption></figure>
     </div>
-    <div style="margin-top:var(--s-8);border:1.5px solid var(--case);border-radius:12px;padding:var(--s-4) var(--s-5);background:#fff;display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap">
+    <div class="glow-ring" style="margin-top:var(--s-8);border:1.5px solid var(--case);border-radius:12px;padding:var(--s-4) var(--s-5);background:#fff;display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap">
       <div style="flex:1;min-width:200px">
         <p style="font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--case);text-transform:uppercase;margin-bottom:4px">Skill built alongside this</p>
         <p style="font-size:var(--fs-4);font-weight:600;color:var(--head);margin-bottom:4px">design-system-keeper</p>
@@ -1151,7 +1210,7 @@ main:focus{outline:none}
     <h2>When I couldn't read the build, I built a way to read it.</h2>
     <p class="lead">A skill that draws a user flow from a product's real docs and screens, and one that keeps design decisions from getting lost.</p>
     <div class="cards">
-      <div class="card"><h3>User-flow skill</h3>
+      <div class="card glow-ring"><h3>User-flow skill</h3>
         <p>Draws one task as a flowchart: standard shapes, every Yes and No branch spelled out, a legend, and who is deciding.</p>
         <a class="btnlink" href="https://github.com/GangishettySanjana/user-flow-diagram" target="_blank" rel="noopener">View on GitHub ↗</a>
         <details><summary>The story and the rules</summary><div class="more">
@@ -1159,7 +1218,7 @@ main:focus{outline:none}
           <p>So I wrote down what a trustworthy user flow needs and published it on GitHub. Feel free to download it and use it.</p>
           <ul><li><b>One task, one product.</b> No feelings or other channels. That's a journey map.</li><li><b>Standard shapes.</b> Ovals, rectangles, diamonds, parallelograms, and a legend.</li><li><b>Every branch spelled out.</b> Each exit starts with "Yes" or "No".</li><li><b>Who is deciding.</b> A person choosing, or the app checking.</li></ul>
           <p>The conventions come from Figma's guide, the Nielsen Norman Group, and the Interaction Design Foundation.</p></div></details></div>
-      <div class="card"><h3>design-system-keeper</h3>
+      <div class="card glow-ring"><h3>design-system-keeper</h3>
         <p>Reads a working project, compares it with the saved design system, and decides what to keep so nothing is lost.</p>
         <p><span class="k">Save</span> decided · <span class="k">Park</span> undecided · <span class="k">Skip</span> noise</p>
         <a class="btnlink" href="https://github.com/GangishettySanjana/design-system-keeper" target="_blank" rel="noopener">View on GitHub ↗</a>
@@ -1181,30 +1240,10 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="s" id="review">
-  <div class="wrap">
-    <div class="kick"><b>10</b> · Review and updates</div>
-    <h2>Keeping the build and the design in step.</h2>
-    <p class="lead">I treated review as part of the design, not something after it.</p>
-    <div class="tl">
-      <div class="st"><i>1</i><h3>Test</h3><p>AI test agents tried the prototypes. About 30 issues found and fixed.</p></div>
-      <div class="st"><i>2</i><h3>Review the build</h3><p>I compared the live app with the design.</p></div>
-      <div class="st"><i>3</i><h3>List what changed</h3><p>23 items, only what was new.</p></div>
-      <div class="st"><i>4</i><h3>Check my list</h3><p>I read it against the developer's code.</p></div>
-      <div class="st"><i>5</i><h3>Build safely</h3><p>A prompt for small, undoable changes.</p></div>
-    </div>
-    <details><summary>Read each step</summary><div class="more">
-      <p><b>1. Testing before I handed anything over.</b> I used AI test agents that played new users, "roast" users who try to break the flow, and agents that checked flows, edge cases and accessibility. The biggest round found about 30 issues, like long names running off cards, members seeing Delete trip, and tap targets under 44px. I fixed them all and ran two more passes. This was testing with agents, not with real groups yet.</p>
-      <p><b>2. A review of the live build.</b> I signed in, opened a test trip and compared it with the design, without creating or editing anything. It followed the design closely. I found one bug (Money split costs by 5 on a one-person trip), a few features marked "Coming soon", and some small gaps.</p>
-      <p><b>3. A short list of what changed.</b> I compared the newest release with the design and wrote down only what was new: 23 items, each with where to start in the code, the exact wording, and the reason.</p>
-      <p><b>4. I checked my own list.</b> I read it against the developer's code and corrected it. I'd assumed a Share step the app doesn't have, and I'd missed duplicate buttons in the bar.</p>
-      <p><b>5. A safe way to build it.</b> A prompt for the developer's AI coding assistant: smallest edits, one item at a time, one commit per item, and checks after each. The footer went out as its own package.</p></div></details>
-  </div>
-</section>
 
 <section class="s alt" id="impact">
   <div class="wrap">
-    <div class="kick"><b>11</b> · Outcomes and reflection</div>
+    <div class="kick"><b>10</b> · Outcomes and reflection</div>
     <h2>What shipped, what this validated, what's still open.</h2>
     <p class="lead">From October: first research conversation to a live product with a full design system behind it.</p>
 
@@ -1241,8 +1280,45 @@ main:focus{outline:none}
       </div>
     </div>
 
-    <p class="pull">The hardest part wasn't any one screen. It was keeping the design and the build in step.</p>
-    <details><summary>What I'd do differently</summary><div class="more"><p>I'd build the update list from the developer's code from the start, not from my memory of the prototype, and agree a quick smoke test before each release. I'd get into the build earlier. And I'd test the whole flow with a real group, not just walk through it myself.</p></div></details>
+  </div>
+</section>
+
+<section class="s" id="future">
+  <div class="wrap">
+    <p class="kick"><b>11</b> · What comes next</p>
+    <h2>What Trinner is still figuring out.</h2>
+    <p class="lead">Trinner works as a planning layer. What it still doesn't do is get you to the gas station, the hotel, or offline in a dead zone. That's where every group trip actually goes sideways. These four integrations are the roadmap.</p>
+    <div class="cards future-grid" style="margin-top:var(--s-8)">
+
+      <div class="card" data-t-generate="generation" data-t-generate-delay="0">
+        <span class="n">01</span>
+        <h3>Fuel stops</h3>
+        <p>Live prices along the route. The cheapest stop shouldn't require a separate app mid-drive. It should surface in the itinerary. Integration example: GasBuddy.</p>
+        <p class="k" style="margin-top:var(--s-3)">Route-aware · Live pricing · In-line stop</p>
+      </div>
+
+      <div class="card" data-t-generate="generation" data-t-generate-delay="260">
+        <span class="n">02</span>
+        <h3>Hotels &amp; stays</h3>
+        <p>Expedia and Trivago have room availability. Trinner knows when you're arriving and how many people are in the car. That's enough to show three options without opening another app.</p>
+        <p class="k" style="margin-top:var(--s-3)">Expedia · Trivago · Group size aware</p>
+      </div>
+
+      <div class="card" data-t-generate="generation" data-t-generate-delay="520">
+        <span class="n">03</span>
+        <h3>Google Maps turn-by-turn</h3>
+        <p>The itinerary is already a sequence of stops. Handing that to Maps navigation closes the gap between planning and driving. Not just a single destination.</p>
+        <p class="k" style="margin-top:var(--s-3)">Maps API · Multi-stop export · One tap</p>
+      </div>
+
+      <div class="card" data-t-generate="generation" data-t-generate-delay="780">
+        <span class="n">04</span>
+        <h3>Offline maps</h3>
+        <p>Canyon roads drop signal. The itinerary should be fully readable offline: stops, notes, and turn directions cached before the trip starts, not after the bars disappear.</p>
+        <p class="k" style="margin-top:var(--s-3)">Pre-cached · No signal required · Full itinerary</p>
+      </div>
+
+    </div>
   </div>
 </section>
 </main>
@@ -1266,7 +1342,7 @@ main:focus{outline:none}
   lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 (function(){
-  var secs=['problem','synthesis','as-received','user-flow','front-door','product','design-system','handoff','skill','review','impact'];
+  var secs=['problem','synthesis','as-received','user-flow','front-door','product','design-system','handoff','skill','impact','future'];
   var links=document.querySelectorAll('.sidenav a');
   if(!links.length)return;
   var active=null;
@@ -1286,6 +1362,65 @@ main:focus{outline:none}
     if(el)io.observe(el);
   });
 })();
+(function(){
+  /* Traveling border glow: staggered trigger when elements scroll into view */
+  var rings=document.querySelectorAll('.glow-ring');
+  if(!rings.length)return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&!e.target.dataset.glowed){
+        e.target.dataset.glowed='1';
+        /* small delay so the generation animation finishes first */
+        var delay=parseInt(e.target.dataset.tGenerateDelay||0,10)+400;
+        setTimeout(function(){
+          e.target.classList.add('glow-ring--active');
+          /* remove class after 2 spins (3.6s × 2 + buffer) so it can replay if re-entered */
+          setTimeout(function(){e.target.classList.remove('glow-ring--active');},7600);
+        },delay);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.25});
+  rings.forEach(function(r){io.observe(r);});
+})();
+(function(){
+  /* Number pop-in: trigger .is-animating when statstrip scrolls into view */
+  var groups=document.querySelectorAll('.t-digit-group');
+  if(!groups.length)return;
+  var triggered=false;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&!triggered){
+        triggered=true;
+        groups.forEach(function(g){
+          g.classList.remove('is-animating');
+          void g.offsetWidth;
+          g.classList.add('is-animating');
+        });
+        io.disconnect();
+      }
+    });
+  },{threshold:0.3});
+  groups[0]&&io.observe(groups[0].closest('div')||groups[0]);
+})();
+(function(){
+  /* Success check: trigger data-state="in" when impact section scrolls into view */
+  var check=document.getElementById('impact-check');
+  if(!check)return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        check.setAttribute('data-state','in');
+        io.disconnect();
+      }
+    });
+  },{threshold:0.5});
+  io.observe(check);
+})();
+</script>
+<script type="module">
+import { auto } from '/trinner/ui-generation.js';
+document.fonts.ready.then(function(){ auto(); });
 </script>
 </body>
 </html>

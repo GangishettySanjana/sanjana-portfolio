@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -450,6 +450,23 @@ export default function FlairXPage() {
     return () => { ScrollTrigger.getAll().forEach(t => t.kill()) }
   }, [])
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lists = Array.from(document.querySelectorAll<HTMLElement>('.fx-decisions-list'))
+    const ios: IntersectionObserver[] = []
+    lists.forEach(list => {
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          list.classList.add('fx-decisions-list--in')
+          io.disconnect()
+        }
+      }, { threshold: 0.2 })
+      io.observe(list)
+      ios.push(io)
+    })
+    return () => ios.forEach(io => io.disconnect())
+  }, [])
+
   return (
     <>
       <div className="fx-page cs-bleed-root" style={{ paddingTop: 64 }}>
@@ -829,8 +846,8 @@ export default function FlairXPage() {
                   why: "A separate error screen means stopping, reading a list, then going back. Inline means you fix the phone number while you're looking at that row. Much less switching around.",
                   diff: "I'd add undo for dismissed warnings. Recruiters close things by accident, and right now the only way to get that back is to reprocess the whole file.",
                 },
-              ].map(({ num, title, what, why, diff }) => (
-                <div key={num} className="fx-decision">
+              ].map(({ num, title, what, why, diff }, i) => (
+                <div key={num} className="fx-decision" style={{ '--i': i } as React.CSSProperties}>
                   <div className="fx-decision-num">{num}</div>
                   <div className="fx-decision-body">
                     <h3>{title}</h3>
@@ -1089,8 +1106,8 @@ export default function FlairXPage() {
                   title: 'Edge case matrix',
                   text: 'A documented matrix of every failure mode we designed for: mixed upload states, AI misses, unsaved files warning, empty pipeline. Expected behavior for each.',
                 },
-              ].map(({ num, title, text }) => (
-                <div key={num} className="fx-decision">
+              ].map(({ num, title, text }, i) => (
+                <div key={num} className="fx-decision" style={{ '--i': i } as React.CSSProperties}>
                   <div className="fx-decision-num">{num}</div>
                   <div className="fx-decision-body">
                     <h3>{title}</h3>
