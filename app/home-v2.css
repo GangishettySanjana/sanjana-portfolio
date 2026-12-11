@@ -224,8 +224,11 @@
 .home-v2 .pc-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(20,40,70,0.28);background:var(--ink);color:#fff;border-color:var(--ink);}
 .home-v2 .pc-cta:active{transform:scale(0.97);transition:transform 100ms ease;}
 .home-v2 .pc-img-fx~.pc-body .pc-cta{border-color:rgba(0,37,75,0.28);}
+.home-v2 .pc-img-fx~.pc-body .pc-cta:hover{background:rgb(0,37,75);border-color:rgb(0,37,75);}
 .home-v2 .pc-img-md~.pc-body .pc-cta{border-color:rgba(59,130,246,0.38);}
+.home-v2 .pc-img-md~.pc-body .pc-cta:hover{background:rgb(59,130,246);border-color:rgb(59,130,246);}
 .home-v2 .pc-img-fs~.pc-body .pc-cta{border-color:rgba(255,134,65,0.45);}
+.home-v2 .pc-img-fs~.pc-body .pc-cta:hover{background:rgb(255,134,65);border-color:rgb(255,134,65);}
 /* FlairX */
 .home-v2 .pc-img-fx{background:radial-gradient(ellipse 60% 50% at 95% 8%,rgba(0,37,75,0.08) 0%,transparent 55%),radial-gradient(ellipse 40% 35% at 5% 92%,rgba(0,37,75,0.05) 0%,transparent 55%),#FAFAF8;}
 .home-v2 .pc-arrow-fx{background:rgba(0,37,75,0.08);color:#00254B;border:1px solid rgba(0,37,75,0.2);}
@@ -286,6 +289,7 @@
 .home-v2 .fs-tag{background:rgba(255,134,65,0.1);border:1px solid rgba(255,134,65,0.22);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;color:#FF8641;}
 /* Trinner */
 .home-v2 .pc-img-tr~.pc-body .pc-cta{border-color:rgba(204,58,37,0.32);}
+.home-v2 .pc-img-tr~.pc-body .pc-cta:hover{background:rgb(204,58,37);border-color:rgb(204,58,37);}
 .home-v2 .pc-img-tr{background:radial-gradient(ellipse 60% 50% at 95% 8%,rgba(204,58,37,0.1) 0%,transparent 55%),radial-gradient(ellipse 40% 35% at 5% 92%,rgba(204,58,37,0.06) 0%,transparent 55%),#FBF8F7;overflow:hidden;}
 .home-v2 .pc-check-tr{background:#CC3A25;}.home-v2 .pc-eye-tr{color:#CC3A25;}
 /* Aura */
