@@ -16,9 +16,10 @@ export default function HomePage() {
   const [hlIdx, setHlIdx] = useState(0)
   const [hlVisible, setHlVisible] = useState(true)
   const highlights = [
-    { tag: 'FlairX · Shipped', text: 'Résumé batch 2 hrs → 30 min · 130 hires' },
-    { tag: 'Meridian · Concept', text: 'Surfaced portfolio risk in 30 sec, down from 40 min' },
-    { tag: 'Lovable Hackathon', text: 'Finalist, shipped a full AI product in 48h' },
+    { tag: 'FlairX · Shipped', text: '4× faster résumé batching · 130 hires placed', href: '/projects/flairx' },
+    { tag: 'Trinner · Launched', text: 'Built a product zero to one — shipped with a co-founder', href: '/projects/trinner' },
+    { tag: 'Meridian · Fintech', text: 'Portfolio risk surfaced in 30 sec · was 40 min', href: '/projects/meridian' },
+    { tag: 'Lovable Hackathon', text: 'Finalist — shipped a full AI product in 48h' },
   ]
   const previewRef = useRef<HTMLDivElement>(null)
 
@@ -49,7 +50,7 @@ export default function HomePage() {
       const id = setInterval(() => {
         setHlVisible(false)
         setTimeout(() => {
-          setHlIdx(i => (i + 1) % 3)
+          setHlIdx(i => (i + 1) % 4)
           setHlVisible(true)
         }, 300)
       }, 3200)
@@ -219,13 +220,20 @@ export default function HomePage() {
               I&apos;m Sanjana</p>
             <span className="pill">Product Designer · designs &amp; ships</span>
             <TyperHero />
-            <p className="sub">3 years in product, 7 in design. Mostly AI and fintech. The messier the problem, the more I like it.</p>
+            <p className="sub">The messier the problem, the more I like it.</p>
             <div className="hero-highlights">
               <span className="hero-hl-label">Highlights</span>
-              <div className={`hero-hl-track${hlVisible ? ' hl-in' : ' hl-out'}`}>
-                <span className="hero-hl-tag">{highlights[hlIdx].tag}</span>
-                <span className="hero-hl-text">{highlights[hlIdx].text}</span>
-              </div>
+              {highlights[hlIdx].href ? (
+                <Link href={highlights[hlIdx].href!} className={`hero-hl-track hero-hl-link${hlVisible ? ' hl-in' : ' hl-out'}`}>
+                  <span className="hero-hl-tag">{highlights[hlIdx].tag}</span>
+                  <span className="hero-hl-text">{highlights[hlIdx].text}</span>
+                </Link>
+              ) : (
+                <div className={`hero-hl-track${hlVisible ? ' hl-in' : ' hl-out'}`}>
+                  <span className="hero-hl-tag">{highlights[hlIdx].tag}</span>
+                  <span className="hero-hl-text">{highlights[hlIdx].text}</span>
+                </div>
+              )}
             </div>
             <div className="divider" />
             <div className="prev">
@@ -251,7 +259,7 @@ export default function HomePage() {
             <Link className="pc" href="/projects/flairx">
               <div className="pc-img pc-img-fx">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg" alt="FlairX upload flow — Upload your Talent Pool screen" loading="lazy" style={{width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',borderRadius:'inherit'}} />
+                <img src="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg" alt="FlairX upload flow: Upload your Talent Pool screen" loading="lazy" style={{width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',borderRadius:'inherit'}} />
               </div>
               <div className="pc-body">
                 <div className="pc-details-inner">
@@ -281,7 +289,7 @@ export default function HomePage() {
                   <div className="pc-desc">A group road-trip planner for the US, designed from the first survey to the live product.</div>
                   <div className="pc-bullets">
                     <div className="pc-bullet"><span className="pc-bullet-icon pc-check-tr">✓</span>Designed end to end, now live as a website and an app</div>
-                    <div className="pc-bullet"><span className="pc-bullet-icon pc-check-tr">✓</span>Survey-driven to 38 screens — 94% of participants planned trips in group chats</div>
+                    <div className="pc-bullet"><span className="pc-bullet-icon pc-check-tr">✓</span>Survey-driven to 38 screens; 94% of participants planned trips in group chats</div>
                   </div>
                   <div className="pc-tags"><span className="pc-tag">Consumer</span><span className="pc-tag">Travel</span><span className="pc-tag">Zero to one</span></div>
                 </div>
