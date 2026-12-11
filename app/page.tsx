@@ -17,9 +17,9 @@ export default function HomePage() {
   const [hlVisible, setHlVisible] = useState(true)
   const highlights = [
     { tag: 'FlairX · Shipped', text: '4× faster résumé batching · 130 hires placed', href: '/projects/flairx' },
-    { tag: 'Trinner · Launched', text: 'Built a product zero to one — shipped with a co-founder', href: '/projects/trinner' },
+    { tag: 'Trinner · Launched', text: 'Built zero to one, shipped with a co-founder', href: '/projects/trinner' },
     { tag: 'Meridian · Fintech', text: 'Portfolio risk surfaced in 30 sec · was 40 min', href: '/projects/meridian' },
-    { tag: 'Lovable Hackathon', text: 'Finalist — shipped a full AI product in 48h' },
+    { tag: 'Lovable Hackathon', text: 'Finalist, shipped a full AI product in 48h' },
   ]
   const previewRef = useRef<HTMLDivElement>(null)
 
