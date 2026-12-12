@@ -197,7 +197,7 @@ export default function HomePage() {
           <div className="nav-right">
             <div className={`navlinks${menuOpen ? ' open' : ''}`}>
               <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
-              <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+              <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
             </div>
             <a href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'flex', alignItems: 'center', color: '#002448', opacity: 0.7, transition: 'opacity 0.15s', flexShrink: 0 }} onMouseEnter={e => (e.currentTarget.style.opacity='1')} onMouseLeave={e => (e.currentTarget.style.opacity='0.7')}>
               <HugeiconsIcon icon={Linkedin01FreeIcons} size={22} color="currentColor" strokeWidth={1.5} />
@@ -220,7 +220,7 @@ export default function HomePage() {
               I&apos;m Sanjana</p>
             <span className="pill">Product Designer · designs &amp; ships</span>
             <TyperHero />
-            <p className="sub">The messier the problem, the more I like it.</p>
+            <p className="hero-bio">I help product teams turn open-ended problems into clear direction, by understanding what users actually need and connecting that to real business outcomes. I bring business, design, and code to every decision.</p>
             <div className="hero-highlights">
               <span className="hero-hl-label">Highlights</span>
               {highlights[hlIdx].href ? (
@@ -362,79 +362,7 @@ export default function HomePage() {
 
       {/* ══ DAILY UI ══ */}
 
-      {/* ══ ABOUT ══ */}
-      <section className="about" id="about">
-        <div className="wrap">
-          <div className="a-bento">
-            <div className="a-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/sanjana-hero.png" alt="Sanjana Gangishetty" loading="lazy"
-                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/sanjana.jpg' }} />
-            </div>
-            <div className="a-story-card">
-              <p className="eyebrow2">Nice to meet you</p>
-              <h2>I&apos;m Sanjana, Product Designer</h2>
-              <p className="a-story">Shipped AI tools, fintech products, e-commerce. I do my best work before the wireframe exists, in the messy middle where nobody&apos;s sure what they&apos;re solving yet. That&apos;s the part I care about most.</p>
-              <div className="a-actions">
-                <Link className="solid" href="/about">Full story →</Link>
-                <button className="ghost" onClick={() => setResumeOpen(true)}>Résumé ↗</button>
-              </div>
-            </div>
-            <div className="a-stats-card">
-              <div className="a-stat-card">
-                <div className="a-stat-num-row"><Clock01Icon size={18} className="a-stat-icon" /><span className="a-stat-num">3+</span></div>
-                <span className="a-stat-lbl">Years of Experience</span>
-              </div>
-              <div className="a-stat-card">
-                <div className="a-stat-num-row"><RocketIcon size={18} className="a-stat-icon" /><span className="a-stat-num">10+</span></div>
-                <span className="a-stat-lbl">Projects Shipped</span>
-              </div>
-              <div className="a-stat-card">
-                <div className="a-stat-num-row"><Award01Icon size={18} className="a-stat-icon" /><span className="a-stat-num">Finalist</span></div>
-                <span className="a-stat-lbl">Lovable Hackathon · 2024</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ══ reverse seam ══ */}
-      <div className="seam-up" />
-
-      {/* ══ CONTACT / FOOTER ══ */}
-      <footer className="foot" id="contact">
-        <div className="wrap">
-          <div className="foot-left">
-            <p className="eyebrow2">Let&apos;s connect</p>
-            <div className="cta-row">
-              <a className="btn btn-solid" href="mailto:gangishettysanjana084@gmail.com">Email me →</a>
-              <a className="btn btn-ghost" href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <button className="btn btn-ghost" onClick={() => setResumeOpen(true)}>Résumé ↗</button>
-            </div>
-            <p className="meta">Sanjana Gangishetty · Product Designer · open to work · 2026</p>
-          </div>
-
-          <div className="fortune">
-            <div className="slip" id="slip" hidden>
-              <div className="crack">
-                <p className="strip"><span id="slipMsg" /></p>
-              </div>
-              <button className="again" id="refill" hidden>refill the plate ↻</button>
-            </div>
-            <div className="bowl">
-              <div className="plate" />
-              <div className="cookies">
-                <button className="ck c-bl" data-i="0" aria-label="Fortune cookie 1 of 5">🥠</button>
-                <button className="ck c-br" data-i="1" aria-label="Fortune cookie 2 of 5">🥠</button>
-                <button className="ck c-fl" data-i="2" aria-label="Fortune cookie 3 of 5">🥠</button>
-                <button className="ck c-fr" data-i="3" aria-label="Fortune cookie 4 of 5">🥠</button>
-                <button className="ck c-top" data-i="4" aria-label="Fortune cookie 5 of 5">🥠</button>
-              </div>
-            </div>
-            <p className="fhint">pick a cookie ✦</p>
-          </div>
-        </div>
-      </footer>
       {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
     </div>
   )

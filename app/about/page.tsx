@@ -1,439 +1,369 @@
 'use client'
 
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import IdBadge from '@/components/IdBadge'
+import ResumeModal from '@/components/ResumeModal'
 
-/* ─────────────────────────────────────────────────────────────────
-   About page — four sections, each with one visual anchor:
-     1. Opener + portrait   (side by side)
-     2. The journey         (three beats on a line, alternating)
-     3. The human bit       (principles + off-the-clock + right now)
-     4. What I'm looking for (full-bleed dark close, CTAs rolled in)
+const SANS = "'Cabinet Grotesk', 'Inter', sans-serif"
+const EMAIL = 'sanjanagangishetty49@gmail.com'
+const LINKEDIN = 'https://www.linkedin.com/in/sanjana-gangishetty'
+const RESUME = '/resume.pdf?v=0722'
+const PAD_X = 'clamp(24px, 5vw, 40px)'
 
-   All copy is carried over verbatim. The only writing that does not
-   survive is the four collapsed timeline beats, which the brief
-   explicitly asked to compress into a single "along the way" line.
-   ───────────────────────────────────────────────────────────────── */
-
-const timeline = [
-  {
-    year: '2018',
-    title: 'Interior design.',
-    whisper: 'Woxsen School of Arts and Design. Four years.',
-    detail: 'I started in interior design, working out what a room should feel like before anyone had the words for it. Turns out that is most of what design is, in any medium.',
-    tag: 'Education',
-    color: '#3D4B6B',
-    photo: '/journey/2018-school.jpg',
-    pivot: false,
-  },
-  {
-    year: '2020',
-    title: 'COVID hit. Online school turned out to be fine.',
-    whisper: 'Most people hated it. I did not.',
-    detail: 'Sketchbooks, Zoom critiques, late nights going down design rabbit holes. Honestly a good year for me. I graduated with more clarity than I had going in.',
-    tag: 'Education',
-    color: '#3D4B6B',
-    photo: '/journey/2020-covid.jpg',
-    pivot: false,
-  },
-  {
-    year: '2022',
-    title: 'Graduated. First class with distinction.',
-    whisper: 'Interior designer on paper. Curious about everything else.',
-    detail: 'Walked out with first class distinction and no real plan. Three months later I started an internship that answered a question I didn\'t know I was asking.',
-    tag: 'Education',
-    color: '#3D4B6B',
-    photo: '/journey/2022-grad-ceremony.jpg',
-    pivot: false,
-  },
-  {
-    year: '2022',
-    title: 'The first screen.',
-    whisper: 'Three months. One UX project. Pretty obvious from there.',
-    detail: 'My first UX project, and it just clicked. I had been looking for a creative community, curious what being part of tech would actually feel like. This was it. Same instinct, new medium.',
-    tag: 'Work',
-    color: '#3D4B6B',
-    photo: '/journey/2022-telltales.jpg',
-    pivot: true,
-  },
-  {
-    year: '2022',
-    title: 'Google UX Certificate.',
-    whisper: 'Aug 2, 2022. Foundations of User Experience Design. Coursera verified.',
-    detail: 'Got the Google UX cert right after. Screener surveys, usability testing, journey maps. It put names to things I\'d already been doing by feel.',
-    tag: 'Education',
-    color: '#3D4B6B',
-    photo: '/journey/2022-google-cert.jpg',
-    pivot: false,
-  },
-  {
-    year: '2022',
-    title: 'Aura. MySassy Interiors. Six projects, mostly solo.',
-    whisper: 'Bouquet app, six interiors, one acceptance email.',
-    detail: 'Built Aura, a bouquet customization app for a Hyderabad florist. Then a full-time role at MySassy Interiors where I ran six projects on my own. The interior design background kept showing up in ways I didn\'t expect. I was applying to master\'s programs the whole time. Eventually I got in.',
-    tag: 'Work',
-    color: '#3D4B6B',
-    pivot: false,
-  },
-  {
-    year: '2023',
-    title: 'CU Boulder. Moved to Colorado.',
-    whisper: 'One overstuffed suitcase. The Rockies.',
-    detail: 'Packed everything and moved to Boulder for the master\'s program. Two years on AI tools, interactive exhibits, product launches. Being the only person in the room who\'d designed physical spaces mattered more than I thought it would.',
-    tag: 'Education',
-    color: '#3D4B6B',
-    photo: '/journey/2023-boulder.jpg',
-    pivot: false,
-  },
-  {
-    year: '2025',
-    title: 'Still in the cycle.',
-    whisper: 'Seven years. Two countries. One direction.',
-    detail: 'A master\'s, then a run of real work across AI, fintech, exhibits, e-commerce. What I keep chasing is the thing that pulled me in: staying in the learning cycle, close to people who make things.',
-    tag: 'Education',
-    color: '#3D4B6B',
-    photo: '/journey/2025-grad.jpg',
-    pivot: false,
-  },
-  {
-    year: 'Now',
-    title: 'Looking for the right team.',
-    whisper: 'Open to work. Standards intact. Coffee: non-negotiable.',
-    detail: 'Still curious, still building, looking for the team that cares about the difference between technically works and actually good.',
-    tag: 'Open',
-    color: '#3D4B6B',
-    pivot: false,
-  },
-]
+// Shared text colors — dark enough to actually read
+const INK = '#0D0D0D'
+const BODY = '#1A1A1A'
+const MUTED = '#555'
 
 const principles = [
   {
-    title: 'Research first',
-    body: "I don't start in Figma. I start with the people who'll use the thing. User interviews, journey maps, screener surveys. The answers usually tell you what to build.",
+    title: 'The problem is rarely what it looks like on the brief',
+    body: "Before anything gets designed, I spend time with the people who will actually use it. That research usually changes the question, and sometimes reveals the product that was hiding behind the original ask.",
   },
   {
-    title: 'AI-augmented workflows',
-    body: "I use Claude, Lovable, Replit, v0, and Bolt as real parts of my process. To prototype faster, synthesize research, and pressure-test copy before a line of UI gets drawn. A tool is a tool.",
+    title: 'Design has to earn its place on both sides',
+    body: "A solution that delights users but misses the business goal is just aesthetics. I look for the overlap, and that's where the real design work happens.",
   },
   {
-    title: 'Systems thinking',
-    body: "I design components, not screens. If something works once and breaks in another context, it wasn't designed. It was decorated.",
+    title: 'The best decisions happen in the room together',
+    body: "I work closely with engineers, PMs, compliance, and stakeholders from the start. Getting people aligned early is usually the difference between a decision that ships and one that gets undone in review.",
   },
   {
-    title: 'Honest feedback loops',
-    body: "Usability testing with real people, iterated until the confusion goes away. I'm not precious about my first ideas. The third version is usually the right one.",
-  },
-  {
-    title: 'Cross-functional comfort',
-    body: "I've worked with developers, educators, subject matter experts, and PMs. I'm comfortable in the middle, between what users need, what engineers can build, and what the business wants.",
-  },
-  {
-    title: 'Clarity over cleverness',
-    body: "A good interface shouldn't need a walkthrough. If I'm explaining how something works, it's a sign the design needs another pass.",
+    title: 'Real feedback changes what you thought you knew',
+    body: "Prototypes reveal things that mockups never do. I test with real users before the team commits, so we learn when it is still easy to change something.",
   },
 ]
 
+const experience = [
+  { dates: 'Jan 2026 — Jun 2026', title: 'Product Designer', company: 'Northern Trust' },
+  { dates: 'Apr 2025 — Dec 2025', title: 'Founding Designer', company: 'FlairxAI' },
+  { dates: 'Feb 2025 — Apr 2025', title: 'Product Designer', company: 'GetUp Nutrition' },
+  { dates: 'Sep 2024 — Feb 2025', title: 'Product Designer', company: 'Keel Foundation' },
+  { dates: 'Jan 2024 — May 2024', title: 'UX Researcher', company: 'Distro' },
+]
 
-const CARD_COLORS = Array(6).fill('#3D4B6B')
+const photos = [
+  { src: '/About/IMG_0298.jpg', width: 220 },
+  { src: '/About/IMG_0476.jpg', width: 320 },
+  { src: '/About/IMG_7265.jpg', width: 220 },
+  { src: '/About/IMG_8183.jpg', width: 260 },
+  { src: '/About/IMG_0675.jpg', width: 220 },
+  { src: '/About/IMG_5333.jpg', width: 320 },
+  { src: '/About/IMG_7161.jpg', width: 260 },
+]
 
-/* The three beats that carry the story. The rest collapse to one line. */
-const BIG_BEATS = [timeline[0], timeline[3], timeline[7]]
-const NOW_BEAT = timeline[8]
-
-const SERIF = 'var(--font-serif), Georgia, serif'
-const SERIF_TRUE = 'var(--font-instrument-serif), Georgia, serif'
-const SANS = "'Inter', sans-serif"
-const PAD_X = 'clamp(32px, 7vw, 96px)'
-
-/* Spotify episode. It is published as a video episode, but embedded as
-   audio on purpose: the /video path is dropped so this renders as the
-   compact player rather than a 16:9 frame that dominates the section.
-
-   Two params from Spotify's copy-paste snippet are deliberately dropped:
-   t=45 would start every visitor 45 seconds in, and si=... is a share
-   identifier tied to the session the link was copied from.
-
-   Empty ID renders nothing, so the page never shows an empty player. */
-const SPOTIFY_EPISODE_ID = '7I5EGVw51a9Y68yW5Aqv7z'
-const SPOTIFY_IS_VIDEO = false
-
-const EMAIL = 'gangishettysanjana084@gmail.com'
-const LINKEDIN = 'https://www.linkedin.com/in/sanjana-gangishetty'
-const RESUME = '/resume.pdf?v=0722'
-
-function Kicker({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+function Kicker({ children }: { children: React.ReactNode }) {
   return (
     <p style={{
-      fontFamily: SANS, fontSize: 12, fontWeight: 700,
-      letterSpacing: '0.14em', textTransform: 'uppercase',
-      color: dark ? 'rgba(255,255,255,0.5)' : 'rgba(13,13,13,0.62)',
-      margin: '0 0 16px',
+      fontFamily: SANS, fontSize: 11, fontWeight: 700,
+      letterSpacing: '0.08em', textTransform: 'uppercase',
+      color: '#888', margin: '0 0 14px',
     }}>{children}</p>
   )
 }
 
 export default function AboutPage() {
   const reduce = useReducedMotion()
-  /* One reveal used everywhere, disabled wholesale under reduced motion
-     so nothing is ever gated behind an animation that will not run. */
-  const rise = reduce
-    ? {}
-    : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-60px' },
-        transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-      }
+  const [resumeOpen, setResumeOpen] = useState(false)
+
+  const fade = reduce ? {} : {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-60px' },
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+  }
+
+  const stagger = (i: number) => reduce ? {} : {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-40px' },
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const, delay: i * 0.09 },
+  }
+
+  const twoCol = {
+    display: 'flex',
+    gap: 'clamp(40px, 6vw, 80px)',
+    alignItems: 'flex-start',
+    flexWrap: 'wrap' as const,
+  }
+
+  const leftCol = {
+    flex: '0 0 clamp(200px, 28%, 280px)',
+    minWidth: 0,
+  }
+
+  const rightCol = {
+    flex: '1 1 360px',
+    minWidth: 0,
+  }
 
   return (
-    <main className="about-texture">
+    <main style={{ fontFamily: SANS, background: '#fff' }}>
 
-      {/* ── 1 · OPENER + PORTRAIT ─────────────────────────────── */}
-      <section style={{
-        background: 'var(--page-bg, #FAFAF8)', position: 'relative', overflow: 'hidden',
-        padding: `var(--section-pad-lg) 0 clamp(40px, 4vw, 64px)`,
-      }}>
-        <div className="about-opener" style={{ position: 'relative', zIndex: 1, maxWidth: 1200, margin: '0 auto', paddingInline: 'clamp(20px, 5vw, 40px)' }}>
-          {/* text column */}
-          <motion.div {...rise}>
-            {/* white frosted glass — reads cleanly over the sage wall; the
-                green dot stays as the live "available" signal */}
-            <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: 7,
-              background: 'rgba(255,255,255,0.55)',
-              backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
-              border: '1px solid rgba(255,255,255,0.7)',
-              boxShadow: '0 2px 10px -4px rgba(0,36,72,0.18), inset 0 1px 0 rgba(255,255,255,0.6)',
-              borderRadius: 999, padding: '6px 14px', marginBottom: 28,
-              fontFamily: SANS, fontSize: 12, fontWeight: 700,
-              color: 'rgba(20,24,26,0.78)', letterSpacing: '0.06em', textTransform: 'uppercase',
-            }}>
-              <span style={{ position: 'relative', display: 'inline-flex' }}>
-                <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16a34a', display: 'block' }} />
-                {!reduce && <span style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: '#16a34a', animation: 'ping 1.5s cubic-bezier(0,0,0.2,1) infinite', opacity: 0.5 }} />}
-              </span>
-              Open to work
-            </span>
+      {/* ── 1 · HERO ─────────────────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(96px, 10vw, 140px) 0 clamp(72px, 8vw, 112px)` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}`, display: 'flex', gap: 'clamp(40px, 6vw, 80px)', alignItems: 'center', flexWrap: 'wrap' }}>
 
-            <h1 style={{
-              fontFamily: SERIF_TRUE, fontWeight: 400, fontStyle: 'italic',
-              fontSize: 'clamp(34px, 4vw, 50px)', lineHeight: 1.15,
-              letterSpacing: '0em', color: '#111827', margin: '0 0 26px',
-            }}>
-              hi, it means a lot<br />that you&apos;re here
+          <motion.div {...fade} style={{ flex: '1 1 480px', minWidth: 0 }}>
+            <h1 style={{ fontFamily: SANS, fontWeight: 800, fontSize: 'clamp(32px, 4vw, 48px)', lineHeight: 1.05, color: INK, margin: '0 0 8px' }}>
+              Hi, I&apos;m Sanjana
             </h1>
+            <p style={{ fontFamily: SANS, fontSize: 16, color: MUTED, margin: '0 0 36px', fontWeight: 600 }}>
+              Product Designer · 0 to 1 designer
+            </p>
 
-            <div className="about-para-grid" style={{ marginBottom: 32 }}>
-              <p style={{ fontFamily: SANS, fontSize: 'clamp(16px, 1.3vw, 18px)', color: '#414141', lineHeight: 1.6, margin: 0 }}>
-                I&apos;m Sanjana. ~7 years in design, ~3 in product, studying it, working in it, thinking about it. I started in interior spaces and moved into product design. That background shapes how I work now. It just means I learned early how to figure out what something needs to feel like before anyone has words for it.
-              </p>
-              <p style={{ fontFamily: SANS, fontSize: 'clamp(16px, 1.3vw, 18px)', color: '#414141', lineHeight: 1.6, margin: 0 }}>
-                These days I design digital products. AI workflows, interactive exhibits, things people actually want to use. What I care about most is the gap between <em style={{ fontStyle: 'italic', color: '#111' }}>technically works</em> and <em style={{ fontStyle: 'italic', color: '#111' }}>actually good.</em>
-              </p>
-            </div>
+            <p style={{ fontSize: 'clamp(16px, 1.3vw, 18px)', color: BODY, lineHeight: 1.7, margin: '0 0 20px', fontWeight: 500 }}>
+              I&apos;m based in New York with 3 years across fintech, AI-native products, and B2B SaaS. I turn ambiguous product problems into clear direction by understanding what users actually need and connecting it to what moves the business.
+            </p>
+
+            <p style={{ fontSize: 'clamp(16px, 1.3vw, 18px)', color: BODY, lineHeight: 1.7, margin: '0 0 20px', fontWeight: 500 }}>
+              Most recently at Northern Trust, I ran 8 stakeholder sessions to map how analysts worked across three risk systems, then consolidated the view to cut portfolio review time from 40 minutes to 12. At FlairxAI as founding designer, I shipped an end-to-end AI hiring MVP in 3 weeks, two months ahead of schedule, cutting candidate review from 40 minutes to 5 and scheduling from 2 hours to 30 minutes.
+            </p>
+
+            <p style={{ fontSize: 'clamp(16px, 1.3vw, 18px)', color: BODY, lineHeight: 1.7, margin: '0 0 44px', fontWeight: 500 }}>
+              Before focusing on product design, I studied interior design at Woxsen University. That background taught me to figure out what a space needs to feel like before anyone has the words for it. It turns out that is most of what product design is too, just in a different medium.
+            </p>
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <a href={`mailto:${EMAIL}`} className="about-cta-solid" style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44,
-                padding: '13px 28px', borderRadius: 999, background: '#111', color: '#fff',
-                fontFamily: SANS, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none',
-              }}>Let&apos;s talk →</a>
-              <a href={RESUME} target="_blank" rel="noopener noreferrer" className="about-cta-ghost" style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44,
-                padding: '13px 28px', borderRadius: 999, border: '1.5px solid rgba(0,0,0,0.18)', color: '#111',
-                fontFamily: SANS, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none', background: 'transparent',
-              }}>Resume ↗</a>
+              <a href={`mailto:${EMAIL}`} style={{
+                display: 'inline-flex', alignItems: 'center', minHeight: 44,
+                padding: '12px 26px', borderRadius: 999, background: INK, color: '#fff',
+                fontFamily: SANS, fontSize: 14, fontWeight: 700, letterSpacing: '0.02em', textDecoration: 'none',
+                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+              }}
+                onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.transform = 'translateY(-2px)'; el.style.boxShadow = '0 8px 20px -6px rgba(0,0,0,0.35)' }}
+                onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.transform = ''; el.style.boxShadow = '' }}
+              >Let&apos;s talk</a>
+              <button onClick={() => setResumeOpen(true)} style={{
+                display: 'inline-flex', alignItems: 'center', minHeight: 44,
+                padding: '12px 26px', borderRadius: 999, border: '1.5px solid rgba(0,0,0,0.25)', color: INK,
+                fontFamily: SANS, fontSize: 14, fontWeight: 700, letterSpacing: '0.02em', textDecoration: 'none', background: 'transparent',
+                transition: 'transform 0.15s ease', cursor: 'pointer',
+              }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = '' }}
+              >Resume</button>
             </div>
           </motion.div>
 
-          {/* portrait */}
-          <motion.div {...rise} transition={{ ...(rise as { transition?: object }).transition, delay: 0.12 }} style={{ transform: 'scale(0.85)', transformOrigin: 'top center' }}>
-            <IdBadge
-              photo="/images/sanjana-badge.jpg"
-              alt="Sanjana Gangishetty"
-              name="Sanjana"
-              role="Product Designer"
-            />
-          </motion.div>
-        </div>
-      </section>
+          <motion.div
+            {...fade}
+            transition={{ ...(reduce ? {} : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }), delay: 0.15 }}
+            style={{ flex: '0 0 auto', display: 'flex', justifyContent: 'center' }}
+          >
+            {/* Photo + stars */}
+            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              {/* Gold star accents */}
+              <span style={{ position: 'absolute', top: 12, left: -20, fontSize: 24, color: '#D4A843', lineHeight: 1, zIndex: 2, pointerEvents: 'none' }}>★</span>
+              <span style={{ position: 'absolute', top: 70, right: -18, fontSize: 16, color: '#D4A843', lineHeight: 1, zIndex: 2, pointerEvents: 'none' }}>★</span>
+              <span style={{ position: 'absolute', bottom: 44, left: -14, fontSize: 13, color: '#D4A843', lineHeight: 1, zIndex: 2, pointerEvents: 'none' }}>★</span>
 
-      {/* ── 2 · THE JOURNEY ───────────────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, rgba(0,36,72,0.018), rgba(0,36,72,0.03))', position: 'relative', overflow: 'hidden', padding: `var(--section-pad) ${PAD_X}` }}>
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1100, margin: '0 auto' }}>
-          <motion.div {...rise}>
-            <Kicker>The journey</Kicker>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 'clamp(20px, 2.4vw, 30px)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#111827', margin: '0 0 clamp(40px, 5vw, 64px)' }}>
-              Interior design to product. Seven years, two countries.
-            </h2>
-          </motion.div>
-
-          {/* the line the beats hang off */}
-          <div className="about-journey" style={{ position: 'relative' }}>
-            <div className="about-journey-line" aria-hidden="true" />
-            {BIG_BEATS.map((beat, i) => (
-              <motion.div key={beat.year + beat.title} className={`about-beat ${i % 2 ? 'about-beat-right' : 'about-beat-left'}`} {...rise}>
-                <span className="about-beat-watermark" aria-hidden="true" style={{ fontFamily: SERIF }}>{beat.year}</span>
-                <div className="about-beat-card" style={{ borderTop: `3px solid ${beat.color}`, background: beat.pivot ? 'rgba(190,58,43,0.06)' : '#fff' }}>
-                  <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a9ab0' }}>
-                    {beat.year} · {beat.tag}{beat.pivot ? ' · the pivot' : ''}
-                  </span>
-                  <h3 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 'clamp(21px, 2.1vw, 28px)', lineHeight: 1.15, color: '#111827', margin: '12px 0 12px' }}>{beat.title}</h3>
-                  <p style={{ fontFamily: SANS, fontSize: 13, color: 'rgba(13,13,13,0.62)', margin: '0 0 12px', fontStyle: 'italic' }}>{beat.whisper}</p>
-                  <p style={{ fontFamily: SANS, fontSize: 15, color: 'rgba(13,13,13,0.62)', lineHeight: 1.6, margin: 0 }}>{beat.detail}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* everything else, compressed to one line */}
-          <motion.p className="about-alongtheway" {...rise}>
-            <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(13,13,13,0.62)' }}>Along the way</span>
-            <span style={{ fontFamily: SANS, fontSize: 15, color: 'rgba(13,13,13,0.62)' }}>
-              Google UX cert · moved to Boulder · shipped Aura · six interiors, mostly solo
-            </span>
-          </motion.p>
-
-          <motion.p className="about-alongtheway" {...rise} style={{ borderTop: 'none', marginTop: 0 }}>
-            <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#3D4B6B' }}>Now</span>
-            <span style={{ fontFamily: SANS, fontSize: 15, color: 'rgba(13,13,13,0.62)' }}>{NOW_BEAT.detail}</span>
-          </motion.p>
-
-          {SPOTIFY_EPISODE_ID && (
-            <motion.div id="podcast" className="about-podcast" {...rise}>
-              <div className="about-podcast-intro">
-                <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(13,13,13,0.62)' }}>
-                  The long version
-                </span>
-                <p style={{ fontFamily: SERIF, fontSize: 'clamp(18px, 1.9vw, 25px)', lineHeight: 1.25, color: '#111827', margin: '10px 0 0' }}>
-                  I talked through all of this on a podcast, with the professor who started it.
-                </p>
-              </div>
-              <div className="about-podcast-frame">
-                <iframe
-                  title="Podcast episode: Sanjana Gangishetty on her path into design"
-                  src={`https://open.spotify.com/embed/episode/${SPOTIFY_EPISODE_ID}${SPOTIFY_IS_VIDEO ? '/video' : ''}?utm_source=generator`}
-                  loading="lazy"
-                  allowFullScreen
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              {/* Photo */}
+              <div style={{
+                width: 220, height: 290,
+                borderRadius: 20,
+                overflow: 'hidden',
+                background: '#E8F3F9',
+                boxShadow: '0 20px 60px -16px rgba(0,0,0,0.14)',
+              }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/sanjana-starburst.webp"
+                  alt="Sanjana Gangishetty"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
                 />
               </div>
-            </motion.div>
-          )}
+
+              {/* "THAT'S ME" pill */}
+              <div style={{
+                marginTop: 10,
+                background: '#fff', borderRadius: 999, padding: '5px 14px',
+                fontFamily: SANS, fontSize: 11, fontWeight: 700, color: MUTED,
+                boxShadow: '0 2px 10px -2px rgba(0,0,0,0.14)',
+                letterSpacing: '0.06em', textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+              }}>that&apos;s me ✦</div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* ── 3 · THE HUMAN BIT ─────────────────────────────────── */}
-      <section style={{ background: '#fff', position: 'relative', overflow: 'hidden', padding: `var(--section-pad) 0` }}>
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1100, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+      {/* ── 2 · HOW I WORK ───────────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(64px, 8vw, 96px) 0` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+          <div style={twoCol}>
 
-          <motion.div {...rise}>
-            <Kicker>How I work</Kicker>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 'clamp(20px, 2.4vw, 30px)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#111827', margin: '0 0 36px' }}>
-              Six things that don&apos;t change.
-            </h2>
-          </motion.div>
+            <motion.div {...fade} style={leftCol}>
+              <Kicker>How I work</Kicker>
+              <h2 style={{ fontFamily: SANS, fontWeight: 700, fontSize: 'clamp(20px, 2vw, 26px)', color: INK, margin: 0, lineHeight: 1.2 }}>
+                A few things I keep coming back to.
+              </h2>
+            </motion.div>
 
-          {/* compact two-column, not the old 36px-padded full-width rows */}
-          <div className="about-principles">
-            {principles.map((card, i) => (
-              <motion.div key={card.title} className="about-principle" {...rise}>
-                <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 12, color: '#8a9ab0', letterSpacing: '0.06em' }}>0{i + 1}</span>
-                <h3 style={{ fontFamily: SANS, fontSize: 16, fontWeight: 700, color: '#111827', margin: '6px 0 6px', lineHeight: 1.25 }}>{card.title}</h3>
-                <p style={{ fontFamily: SANS, fontSize: 16, color: 'rgba(13,13,13,0.62)', lineHeight: 1.6, margin: 0 }}>{card.body}</p>
-              </motion.div>
-            ))}
+            <div style={{ ...rightCol, display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {principles.map((p, i) => (
+                <motion.div key={p.title} {...stagger(i)} style={{
+                  background: '#F6F6F4',
+                  borderRadius: 14,
+                  padding: 'clamp(18px, 2.2vw, 26px)',
+                  display: 'flex', gap: 16, alignItems: 'flex-start',
+                }}>
+                  <div style={{
+                    flexShrink: 0, width: 34, height: 34,
+                    borderRadius: 9, background: '#fff',
+                    boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontFamily: SANS, fontWeight: 700, fontSize: 11,
+                    color: '#aaa', letterSpacing: '0.04em',
+                  }}>0{i + 1}</div>
+                  <div>
+                    <h3 style={{ fontFamily: SANS, fontSize: 16, fontWeight: 700, color: INK, margin: '0 0 6px', lineHeight: 1.3 }}>{p.title}</h3>
+                    <p style={{ fontSize: 15, fontWeight: 500, color: INK, lineHeight: 1.65, margin: 0 }}>{p.body}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
           </div>
+        </div>
+      </section>
 
-          <motion.div {...rise} style={{ marginTop: 'clamp(48px, 6vw, 72px)', paddingTop: 'clamp(40px, 5vw, 56px)', borderTop: '1px solid rgba(13,13,13,0.1)' }}>
-            <Kicker>Outside of design</Kicker>
-            <h3 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 'clamp(20px, 2.4vw, 30px)', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#111827', margin: '0 0 18px' }}>
-              I exist outside of Figma, I promise.
-            </h3>
-            <p style={{ fontFamily: SANS, fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'rgba(13,13,13,0.62)', lineHeight: 1.6, margin: 0, maxWidth: '68ch' }}>
-              Outside of work I am usually in the kitchen. Baking something I found at 11pm, or cooking for people I love. I travel whenever I get the chance. I watch shows with a level of commitment that is honestly a little embarrassing. Some of my best ideas show up on long flights or over a really good meal.
-            </p>
-            {/* interests, one inline line rather than a second marquee */}
-            <p style={{ fontFamily: SANS, fontSize: 13, color: 'rgba(13,13,13,0.6)', margin: '18px 0 0', letterSpacing: '0.02em' }}>
-              Baking ✦ Travelling ✦ Cooking ✦ Hanging with friends ✦ Binge-watching shows
-            </p>
+      {/* ── 3 · WORK EXPERIENCE ──────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(64px, 8vw, 96px) 0` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+          <div style={twoCol}>
+
+            <motion.div {...fade} style={leftCol}>
+              <Kicker>Work experience</Kicker>
+              <h2 style={{ fontFamily: SANS, fontWeight: 700, fontSize: 'clamp(20px, 2vw, 26px)', color: INK, margin: '0 0 16px', lineHeight: 1.2 }}>
+                The full picture.
+              </h2>
+              <p style={{ fontSize: 14, fontWeight: 500, color: MUTED, lineHeight: 1.65, margin: 0 }}>
+                See more on{' '}
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>LinkedIn</a>
+                , or grab the{' '}
+                <a href={RESUME} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>resume</a>.
+              </p>
+            </motion.div>
+
+            <div style={rightCol}>
+              {experience.map((job, i) => (
+                <motion.div key={job.company} {...stagger(i)} style={{
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
+                  padding: '18px 0',
+                  borderTop: i === 0 ? `1px solid rgba(0,0,0,0.12)` : 'none',
+                  borderBottom: '1px solid rgba(0,0,0,0.08)',
+                  gap: 16,
+                }}>
+                  <div>
+                    <p style={{ fontFamily: SANS, fontWeight: 700, fontSize: 16, color: INK, margin: '0 0 3px' }}>{job.title}</p>
+                    <p style={{ fontFamily: SANS, fontSize: 15, fontWeight: 600, color: INK, margin: 0 }}>{job.company}</p>
+                  </div>
+                  <p style={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: INK, margin: 0, flexShrink: 0, textAlign: 'right' }}>{job.dates}</p>
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4 · OUTSIDE OF WORK ──────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(64px, 8vw, 96px) 0 clamp(40px, 5vw, 56px)` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+          <motion.div {...fade} style={twoCol}>
+            <div style={leftCol}>
+              <Kicker>Outside of work</Kicker>
+            </div>
+            <div style={rightCol}>
+              <p style={{ fontSize: 'clamp(17px, 1.4vw, 19px)', color: INK, lineHeight: 1.7, margin: 0, fontWeight: 500 }}>
+                I love cooking — especially things that take longer than they should and are entirely worth it. I travel whenever I get the chance, watch shows with unreasonable commitment, and think some of my best ideas have come on long flights or over a really good meal.
+              </p>
+            </div>
           </motion.div>
         </div>
 
-        {/* the section's visual anchor: one full-bleed photo marquee */}
-        <motion.div {...rise} style={{ position: 'relative', zIndex: 1, width: '100vw', left: '50%', transform: 'translateX(-50%)', overflow: 'hidden', margin: 'clamp(36px, 4vw, 52px) 0 0' }}>
+        {/* photo strip */}
+        <motion.div {...fade} style={{ position: 'relative', zIndex: 1, width: '100vw', left: '50%', transform: 'translateX(-50%)', overflow: 'hidden', margin: 'clamp(36px, 4vw, 52px) 0 0' }}>
           <div className="about-photostrip" style={{ display: 'flex', gap: 12, width: 'max-content' }}>
             {[...Array(2)].map((_, rep) => (
               <div key={rep} style={{ display: 'flex', gap: 12, flexShrink: 0 }} aria-hidden={rep === 1}>
-                {[
-                  { src: '/About/IMG_0298.jpg', width: 220 },
-                  { src: '/About/IMG_0476.jpg', width: 320 },
-                  { src: '/About/IMG_7265.jpg', width: 220 },
-                  { src: '/About/IMG_8183.jpg', width: 260 },
-                  { src: '/About/IMG_0675.jpg', width: 220 },
-                  { src: '/About/IMG_5333.jpg', width: 320 },
-                  { src: '/About/IMG_7161.jpg', width: 260 },
-                ].map((photo, i) => (
-                  <div key={i} style={{ flexShrink: 0, width: photo.width, height: 280, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(13,13,13,0.06)' }}>
+                {photos.map((photo, i) => (
+                  <div key={i} style={{ flexShrink: 0, width: photo.width, height: 280, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo.src} alt={rep === 0 ? 'A moment from life outside design' : ''} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <img src={photo.src} alt={rep === 0 ? 'A moment from life outside work' : ''} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </div>
                 ))}
               </div>
             ))}
           </div>
         </motion.div>
+      </section>
 
-        {/* right now — kept with its colour-coded left borders */}
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1100, margin: '0 auto', padding: `clamp(44px, 5vw, 64px) ${PAD_X} 0` }}>
-          <motion.div {...rise}><Kicker>Right now</Kicker></motion.div>
-          <div className="about-now-grid">
-            {[
-              { label: 'Reading', value: "Clock In by Emily the Recruiter. Genuinely a little funny that I'm reading a career book mid-job-search, but here we are. It's making me think harder about what I actually want, not just what I think I'm supposed to want.", color: '#3D4B6B' },
-              { label: 'Building', value: "Learning to build real things with Claude Code. I'm a designer who can now ship her own ideas without waiting on anyone. Still wrapping my head around that one.", color: '#3D4B6B' },
-              { label: 'Thinking about', value: "Why seamlessness is so rare. Most products get close and then sort of... stop. I think about this more than is probably healthy.", color: '#3D4B6B' },
-            ].map(item => (
-              <motion.div key={item.label} {...rise} style={{ borderLeft: `3px solid ${item.color}`, paddingLeft: 18 }}>
-                <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: item.color }}>{item.label}</span>
-                <p style={{ fontFamily: SANS, fontSize: 16, color: 'rgba(13,13,13,0.62)', lineHeight: 1.6, margin: '8px 0 0' }}>{item.value}</p>
-              </motion.div>
-            ))}
+      {/* ── 5 · EDUCATION ────────────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(64px, 8vw, 96px) 0 0` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+          <div style={twoCol}>
+
+            <motion.div {...fade} style={leftCol}>
+              <Kicker>Education</Kicker>
+            </motion.div>
+
+            <div style={rightCol}>
+              {[
+                { degree: 'Master of Science in Creative Technology and Design', school: 'University of Colorado Boulder', note: 'Merit Scholarship Recipient, 2023 to 2025', year: '2025' },
+                { degree: 'Bachelor of Design', school: 'Woxsen University', note: '', year: '2022' },
+              ].map((ed, i) => (
+                <motion.div key={ed.school} {...stagger(i)} style={{
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
+                  padding: '18px 0',
+                  borderTop: i === 0 ? '1px solid rgba(0,0,0,0.12)' : 'none',
+                  borderBottom: '1px solid rgba(0,0,0,0.08)',
+                  gap: 16,
+                }}>
+                  <div>
+                    <p style={{ fontFamily: SANS, fontWeight: 700, fontSize: 16, color: INK, margin: '0 0 3px' }}>{ed.degree}</p>
+                    <p style={{ fontFamily: SANS, fontSize: 15, fontWeight: 600, color: INK, margin: ed.note ? '0 0 3px' : 0 }}>{ed.school}</p>
+                    {ed.note && <p style={{ fontFamily: SANS, fontSize: 14, fontWeight: 500, color: INK, margin: 0 }}>{ed.note}</p>}
+                  </div>
+                  <p style={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: INK, margin: 0, flexShrink: 0, textAlign: 'right' }}>{ed.year}</p>
+                </motion.div>
+              ))}
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ── 4 · WHAT I'M LOOKING FOR + CONTACT ────────────────── */}
-      <motion.section {...rise} className="about-close" style={{ background: 'var(--page-bg, #FAFAF8)', position: 'relative', overflow: 'hidden', padding: `var(--section-pad) ${PAD_X}` }}>
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1100, margin: '0 auto' }}>
-          <Kicker>What I&apos;m looking for</Kicker>
-          <h2 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 'clamp(24px, 3vw, 40px)', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#3D4B6B', margin: '0 0 18px' }}>
-            I&apos;m looking for a team where design has real ownership, discovery matters, and complex problems are worth digging into.
-          </h2>
-          <p style={{ fontFamily: SANS, fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'rgba(61,75,107,0.80)', lineHeight: 1.6, margin: '0 0 36px', maxWidth: '62ch' }}>
-            The kind of place where someone can say &ldquo;this works but it doesn&apos;t feel right&rdquo; and the room takes it seriously. I&apos;ve been in rooms like that. I want back in.
-          </p>
+      {/* ── 6 · HONORS ───────────────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(40px, 5vw, 60px) 0 clamp(64px, 8vw, 96px)` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+          <div style={twoCol}>
 
-          {/* Contact rolled in, so the page ends on one moment */}
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <a href={`mailto:${EMAIL}`} className="about-cta-solid" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 999,
-              background: '#3D4B6B', color: '#fff', fontFamily: SANS, fontSize: 12, fontWeight: 700,
-              letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none',
-            }}>Let&apos;s talk →</a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="about-cta-ghost" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 999,
-              border: '1.5px solid rgba(61,75,107,0.3)', color: '#3D4B6B', fontFamily: SANS, fontSize: 12, fontWeight: 700,
-              letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none',
-            }}>LinkedIn ↗</a>
-            <a href={RESUME} target="_blank" rel="noopener noreferrer" className="about-cta-ghost" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 999,
-              border: '1.5px solid rgba(61,75,107,0.3)', color: '#3D4B6B', fontFamily: SANS, fontSize: 12, fontWeight: 700,
-              letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none',
-            }}>Résumé ↗</a>
+            <motion.div {...fade} style={leftCol}>
+              <Kicker>Honors</Kicker>
+            </motion.div>
+
+            <div style={rightCol}>
+              {[
+                'Finalist, Lovable AI Hackathon',
+                'GetUp Nutrition Brand Campaign',
+                'Merit Scholarship, University of Colorado Boulder',
+              ].map((h, i) => (
+                <motion.p key={h} {...stagger(i)} style={{
+                  fontFamily: SANS, fontSize: 16, fontWeight: 600,
+                  color: INK, margin: '0 0 12px', lineHeight: 1.5,
+                  borderBottom: i < 2 ? '1px solid rgba(0,0,0,0.07)' : 'none',
+                  paddingBottom: i < 2 ? 12 : 0,
+                }}>{h}</motion.p>
+              ))}
+            </div>
+
           </div>
-          <p style={{ fontFamily: SANS, fontSize: 13, color: 'rgba(61,75,107,0.80)', margin: '22px 0 0' }}>{EMAIL}</p>
         </div>
-      </motion.section>
+      </section>
+
+      {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
     </main>
   )
 }
