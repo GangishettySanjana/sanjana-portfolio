@@ -36,7 +36,7 @@ export default function Footer() {
             color: 'rgba(13,13,13,0.6)', lineHeight: 1.7,
             margin: 0, maxWidth: 420,
           }}>
-            Looking for a team where design is part of figuring things out, not just finishing them. Where discovery is real, ownership is genuine, and hard problems are worth sitting with.
+            Looking for a team where design is part of figuring things out. Where discovery is real, ownership is genuine, and hard problems are worth sitting with.
           </p>
         </div>
 

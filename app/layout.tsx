@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import Navigation from '@/components/Navigation'
 import SmoothScroll from '@/components/SmoothScroll'
 import ChatWidget from '@/components/ChatWidget'
+import Footer from '@/components/Footer'
 import Intro from '@/components/Intro'
 import { PHProvider } from './providers'
 import './globals.css'
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div id="main-content">
           {children}
           </div>
+          <Footer />
           <ChatWidget />
         </PHProvider>
         <Analytics />

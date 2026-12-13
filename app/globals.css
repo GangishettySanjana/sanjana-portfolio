@@ -1327,7 +1327,7 @@ aside::-webkit-scrollbar { display: none; }
 /* ── Unified site nav (matches the homepage sky nav) ──────────────── */
 .site-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-  background: transparent;
+  background: #ffffff;
   border-bottom: 1px solid transparent;
   transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
 }

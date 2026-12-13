@@ -168,21 +168,11 @@ export default function AboutPage() {
               }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/sanjana-starburst.webp"
+                  src="/images/sanjana-badge.jpg"
                   alt="Sanjana Gangishetty"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
                 />
               </div>
-
-              {/* "THAT'S ME" pill */}
-              <div style={{
-                marginTop: 10,
-                background: '#fff', borderRadius: 999, padding: '5px 14px',
-                fontFamily: SANS, fontSize: 11, fontWeight: 700, color: MUTED,
-                boxShadow: '0 2px 10px -2px rgba(0,0,0,0.14)',
-                letterSpacing: '0.06em', textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-              }}>that&apos;s me ✦</div>
             </div>
           </motion.div>
         </div>

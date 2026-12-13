@@ -993,6 +993,9 @@
   font-weight: 600;
   color: rgba(0, 36, 72, 1) !important;
 }
+.fx-page .cs-stats-band .cs-stat-label {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
 
 /* ── ctx-lead prose override ─────────────────────────────────────── */
 .fx-ctx-lead p {

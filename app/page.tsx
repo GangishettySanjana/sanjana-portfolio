@@ -218,7 +218,7 @@ export default function HomePage() {
                   onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/sanjana.jpg' }} />
               </span>
               I&apos;m Sanjana</p>
-            <span className="pill">Product Designer · designs &amp; ships</span>
+            <span className="pill">Product Designer · 0 to 1 Designer</span>
             <TyperHero />
             <p className="hero-bio">I help product teams turn open-ended problems into clear direction, by understanding what users actually need and connecting that to real business outcomes. I bring business, design, and code to every decision.</p>
             <div className="hero-highlights">

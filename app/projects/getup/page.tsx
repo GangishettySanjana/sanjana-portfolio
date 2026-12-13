@@ -499,29 +499,13 @@ export default function GetUpPage() {
         </section>
 
         {/* ── NEXT PROJECT ──────────────────────────────────── */}
-        <NextProject
-          href="/projects/flairx"
-          title="Redesigning the Recruiter Workflow"
-          label="Product Design · FlairX"
-          outcome="2 hrs → 30 min résumé batch. 130 hires sourced through the new flow in 6 months."
-          image="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg"
-        />
-
-        {/* seam: white body fades back into the sky footer */}
-        <div className="fx-sky-seam-up" aria-hidden="true" />
-
-        {/* ── FOOTER ──────────────────────────────────────── */}
-        <footer className="fx-footer">
-          <div className="fx-container">
-            <blockquote className="fx-footer-quote">
-              &ldquo;Three weeks with a sparse brief. That&apos;s the job.&rdquo;
-              <cite>Personal note, GetUp project</cite>
-            </blockquote>
-            <Link href="/#work" className="fx-footer-back" onClick={() => sessionStorage.setItem('skipIntro', '1')}>
-              ← Back to work
-            </Link>
+        <div className="cs-nav-wrap">
+          <div className="cs-next-bar">
+            <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
+            <a href="/projects/flairx" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → Redesigning the Recruiter Workflow</a>
           </div>
-        </footer>
+        </div>
+
 
       </div>
     </>

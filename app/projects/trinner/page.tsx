@@ -5,15 +5,11 @@ export default function TrinnerPage() {
     <iframe
       src="/trinner/index.html"
       style={{
-        position: 'fixed',
-        top: '80px',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        width: '100%',
-        height: 'calc(100% - 80px)',
-        border: 'none',
         display: 'block',
+        width: '100%',
+        height: 'calc(100vh - 80px)',
+        border: 'none',
+        marginTop: '80px',
       }}
       title="Trinner — Group Road Trip Planner case study"
     />

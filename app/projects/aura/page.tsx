@@ -702,29 +702,13 @@ export default function AuraPage() {
         </section>
 
         {/* ── NEXT PROJECT ──────────────────────────────────── */}
-        <NextProject
-          href="/projects/getup"
-          title="From Brief to Shipped in Three Weeks"
-          label="Freelance · GetUp"
-          outcome="Brand, copy, and design from scratch. Live and dev-ready in 3 weeks, solo."
-          image="/projects/getup/thumbnail.png"
-        />
-
-        {/* seam: white body fades back into the sky footer */}
-        <div className="fx-sky-seam-up" aria-hidden="true" />
-
-        {/* ── FOOTER ──────────────────────────────────────── */}
-        <footer className="fx-footer">
-          <div className="fx-container">
-            <blockquote className="fx-footer-quote">
-              &ldquo;The preview is too small. We can&apos;t tell what the bouquet will look like.&rdquo;
-              <cite>Usability test, round one</cite>
-            </blockquote>
-            <Link href="/#work" className="fx-footer-back" onClick={() => sessionStorage.setItem('skipIntro', '1')}>
-              ← Back to work
-            </Link>
+        <div className="cs-nav-wrap">
+          <div className="cs-next-bar">
+            <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
+            <a href="/projects/getup" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → From Brief to Shipped in Three Weeks</a>
           </div>
-        </footer>
+        </div>
+
 
       </div>
     </>

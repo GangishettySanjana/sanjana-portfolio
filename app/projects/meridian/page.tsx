@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RiskExplorer from './RiskExplorer'
 import NextProject from '@/components/NextProject'
 import './meridian.css'
+import '@/app/projects/_case/case-kit.css'
 
 /* ── Page ─────────────────────────────────────────────────────── */
 export default function MeridianPage() {
@@ -90,7 +91,7 @@ export default function MeridianPage() {
           {/* key stats */}
           <div className="mx-stats">
             {[
-              { value: '80×', label: 'Faster — 40 min to 30 sec to surface at-risk clients' },
+              { value: '80×', label: 'Faster portfolio risk review' },
               { value: '200 clients',     label: 'Generated data powering the prototype' },
               { value: '3 dimensions',    label: 'Rate · Credit · Concentration risk' },
             ].map(({ value, label }) => (
@@ -174,7 +175,6 @@ export default function MeridianPage() {
 
           <div className="mx-spec-strip">
             {[
-              { label: 'Company',       value: 'Fictional (concept)' },
               { label: 'Domain',        value: 'Private wealth management' },
               { label: 'Users',         value: 'Wealth advisors, portfolio analysts' },
               { label: 'Data',          value: '200 generated clients, 3 risk factors each' },
@@ -207,12 +207,14 @@ export default function MeridianPage() {
 
           <ul className="mx-bullets" style={{ marginBottom: 40 }}>
             {[
-              'No ranked view. Every client looked the same regardless of exposure level.',
-              'Three risk dimensions (rate, credit, concentration) tracked in separate reports',
-              'Drill-down required opening a new report for each client, one at a time',
-              'Nothing was persistent. The next review cycle started from scratch.',
-              'Over-exposure discovered reactively, after the client had already taken on too much risk',
-            ].map(item => <li key={item}>{item}</li>)}
+              { bold: 'No ranked view.', detail: ' Every client looked the same regardless of exposure level.' },
+              { bold: 'Three disconnected reports.', detail: ' Rate, credit, and concentration tracked in separate systems.' },
+              { bold: 'No single-client drill-down.', detail: ' Opening a new report for each client, one at a time.' },
+              { bold: 'No persistence.', detail: ' The next review cycle started from scratch.' },
+              { bold: 'Reactive by design.', detail: ' Over-exposure discovered after the client had already taken on too much risk.' },
+            ].map(({ bold, detail }) => (
+              <li key={bold}><strong>{bold}</strong>{detail}</li>
+            ))}
           </ul>
 
           {/* before-state illustration */}
@@ -475,12 +477,12 @@ export default function MeridianPage() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginTop: 28 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16, marginTop: 28 }}>
             {[
               {
               tag: 'At-threshold client',
               tagColor: '#f59e0b',
-              scenario: 'A client sits at exactly 15% concentration — right on the limit, not over it.',
+              scenario: 'A client sits at exactly 15% concentration, right on the limit, not over it.',
               problem: 'The default sort puts this client mid-table. But an advisor who just raised the limit last quarter needs to know this client is one trade away from a flag.',
               decision: 'Show a "near limit" indicator distinct from "over limit." The row color stays neutral; a thin amber border signals proximity without triggering alarm.',
               screen: (
@@ -507,7 +509,7 @@ export default function MeridianPage() {
             {
               tag: 'Missing data',
               tagColor: '#6366f1',
-              scenario: 'A client has no credit rating data — bond positions exist but ratings are unresolved.',
+              scenario: 'A client has no credit rating data. Bond positions exist but ratings are unresolved.',
               problem: 'The composite score can\'t be computed. Treating a null as zero makes this client look safe. Hiding them from the table makes them invisible.',
               decision: 'Surface the client with a "Data incomplete" badge and a dash in the credit column. They stay in the sort, ranked conservatively, until the data resolves.',
               screen: (
@@ -516,7 +518,7 @@ export default function MeridianPage() {
                   <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {[
                       { name: 'T. Lindqvist', credit: 'BB–', status: null },
-                      { name: 'S. Osei', credit: '—', status: 'DATA INCOMPLETE' },
+                      { name: 'S. Osei', credit: '--', status: 'DATA INCOMPLETE' },
                       { name: 'P. Nakamura', credit: 'A+', status: null },
                     ].map(({ name, credit, status }) => (
                       <div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', borderRadius: 6, background: status ? '#f5f3ff' : 'transparent', border: `1px solid ${status ? '#c4b5fd' : 'var(--border)'}` }}>
@@ -534,7 +536,7 @@ export default function MeridianPage() {
             {
               tag: 'Zero risk in one dimension',
               tagColor: '#10b981',
-              scenario: 'A client holds only short-duration treasuries — rate exposure is effectively zero.',
+              scenario: 'A client holds only short-duration treasuries. Rate exposure is effectively zero.',
               problem: 'If rate exposure is 0.00, a bar chart or score card looks broken. "0" reads as missing. "Very low" is ambiguous.',
               decision: 'Show a filled bar at minimum width with a "None" label. Zero is a valid, meaningful state and the UI needs to say so explicitly.',
               screen: (
@@ -565,7 +567,7 @@ export default function MeridianPage() {
               tagColor: '#2f6bd6',
               scenario: 'An advisor sets the risk threshold filter high enough that no clients meet it.',
               problem: 'A blank table with no explanation is alarming. Did something break? Is the data still loading?',
-              decision: 'Show an explicit empty state: "No clients above this threshold" with the current filter value visible. The message is the outcome — a clean book is good news, not an error.',
+              decision: 'Show an explicit empty state: "No clients above this threshold" with the current filter value visible. The message is the outcome. A clean book is good news, not an error.',
               screen: (
                 <div style={{ background: 'var(--base)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden', marginTop: 14 }}>
                   <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--dim)', padding: '8px 12px', borderBottom: '1px solid var(--border)' }}>UI · Empty state</div>
@@ -583,7 +585,7 @@ export default function MeridianPage() {
                 border: '1px solid var(--border)',
                 borderRadius: 14,
                 padding: '22px 24px',
-                borderLeft: `3px solid ${tagColor}`,
+                borderTop: `3px solid ${tagColor}`,
               }}>
                 <div style={{
                   display: 'inline-block',
@@ -652,30 +654,16 @@ export default function MeridianPage() {
             ))}
           </div>
 
-          <div className="mx-reflection-callout" style={{ marginTop: 32 }}>
-            <span className="mx-reflection-label">On self-initiated work</span>
-            <p>The advantage of a concept project is that there&apos;s no product manager to negotiate with about scope. The disadvantage is the same thing. Without a real user and a real deadline, the edges stay soft. I kept the scope narrow on purpose. One problem, one view, one decision per risk factor. The goal was to have <strong>something clear to say rather than something comprehensive to show.</strong></p>
-          </div>
         </div>
       </section>
 
-      {/* ── NEXT PROJECT ──────────────────────────────── */}
-      <NextProject
-        href="/projects/fireside"
-        title="A Wildfire Exhibit Anyone Could Use"
-        label="Physical UX · Fireside"
-        outcome="Deployed at 4 public science events. 0 instructions needed — usable in under 10 seconds."
-        image="/projects/fireside/thumbnail.png"
-      />
-
-      {/* ── FOOTER ──────────────────────────────────── */}
-      <footer className="mx-footer">
-        <div className="mx-container">
-          <Link href="/#work" className="mx-footer-back" onClick={() => sessionStorage.setItem('skipIntro', '1')}>
-            ← Back to work
-          </Link>
+      <div className="cs-nav-wrap">
+        <div className="cs-next-bar">
+          <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
+          <a href="/projects/fireside" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → A Wildfire Exhibit Anyone Could Use</a>
         </div>
-      </footer>
+      </div>
+
 
     </div>
   )

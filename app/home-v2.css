@@ -82,9 +82,9 @@
 @media(max-width:760px){ .home-v2 .navlinks .only-mobile{display:block;} .home-v2 .navlinks .hide-on-mobile{display:none;} }
 
 /* ── HERO screen ── */
-.home-v2 .hero-screen{position:relative;min-height:0;padding-bottom:24px;overflow:hidden;}
-.home-v2 .hero{position:relative;z-index:6;max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,64px) 20px;}
-.home-v2 .mid{padding-top:60px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;}
+.home-v2 .hero-screen{position:relative;min-height:0;padding-bottom:0;overflow:hidden;}
+.home-v2 .hero{position:relative;z-index:6;max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,64px) 8px;}
+.home-v2 .mid{padding-top:95px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;}
 .home-v2 .hello{display:inline-flex;align-items:center;gap:14px;font-size:14px;font-weight:400;color:var(--muted);}
 .home-v2 .avatar-wrap{position:relative;display:inline-flex;width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;}
 .home-v2 .avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 28%;
@@ -95,6 +95,7 @@
 .home-v2 h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,7vw,56px);
   line-height:1.2;letter-spacing:-0.015em;margin-top:30px;max-width:30ch;text-wrap:balance;color:#002448;}
 .home-v2 .sub{font-size:17px;line-height:1.62;color:var(--muted);max-width:52ch;margin-top:30px;text-wrap:pretty;}
+.home-v2 .hero-bio{font-size:15px;line-height:1.65;color:#1c2a3a;max-width:84ch;margin-top:14px;font-weight:500;text-wrap:pretty;}
 .home-v2 .hero-highlights{display:flex;align-items:center;gap:10px;margin-top:24px;max-width:54ch;width:100%;}
 .home-v2 .hero-hl-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
   color:rgba(20,40,70,0.72);white-space:nowrap;flex-shrink:0;}
@@ -153,7 +154,7 @@
 
 
 /* ── SEAM: sky fades into white ── */
-.home-v2 .seam{position:relative;z-index:3;height:160px;margin-top:-1px;
+.home-v2 .seam{position:relative;z-index:3;height:90px;margin-top:-1px;
   background:linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.3) 35%, rgba(255,255,255,0.72) 60%, var(--cream) 100%);}
 
 /* ── WORK section ── */

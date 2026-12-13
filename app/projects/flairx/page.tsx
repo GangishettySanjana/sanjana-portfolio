@@ -516,7 +516,7 @@ export default function FlairXPage() {
             <CaseStats
               items={[
                 { value: '4×', label: 'Faster résumé batch processing' },
-                { value: '130', label: 'Hires sourced through the new flow in 6 months' },
+                { value: '130', label: 'Candidates hired through the redesigned intake in 6 months' },
                 { value: '3', label: 'Upload paths redesigned at once' },
               ]}
             />
@@ -1044,8 +1044,8 @@ export default function FlairXPage() {
             <CaseStats
               tone="band"
               items={[
-                { value: '4×', label: 'Faster: 2 hrs to 30 min per résumé batch' },
-                { value: '130', label: 'Hires sourced through the flow in six months' },
+                { value: '4×', label: 'Faster résumé batch processing' },
+                { value: '130', label: 'Candidates hired through the redesigned intake in 6 months' },
                 { value: '0', label: 'Manual duplicate checks left' },
               ]}
             />
@@ -1083,7 +1083,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">08 · Handoff</p>
-            <h2 className="fx-sec-title">What the engineers actually received.</h2>
+            <h2 className="fx-sec-title">What the engineers received.</h2>
 
             <div className="fx-prose">
               <p>The design handoff covered all three upload paths, every edge case, and the full alert system. Engineers received a Figma file with component-level annotations, interaction states documented in Notion, and a Jira ticket per feature with acceptance criteria written against observed user behavior, not against design spec.</p>
@@ -1169,29 +1169,13 @@ export default function FlairXPage() {
         </section>
 
         {/* ── NEXT PROJECT ──────────────────────────────────── */}
-        <NextProject
-          href="/projects/meridian"
-          title="A Risk Console for Wealth Advisors"
-          label="Product Design · Meridian"
-          outcome="40 min → 30 sec to identify over-exposed clients. 200-client interactive prototype."
-          gradient="linear-gradient(135deg, #1e3a5f 0%, #2d5a9e 60%, #3b6ea8 100%)"
-        />
-
-        {/* seam: white body fades back into the sky footer */}
-        <div className="fx-sky-seam-up" aria-hidden="true" />
-
-        {/* ── FOOTER ──────────────────────────────────────── */}
-        <footer className="fx-footer">
-          <div className="fx-container">
-            <blockquote className="fx-footer-quote">
-              &ldquo;We were paying our recruiter by the hour. This paid for itself.&rdquo;
-              <cite>Founder, FlairX</cite>
-            </blockquote>
-            <Link href="/#work" className="fx-footer-back" onClick={() => sessionStorage.setItem('skipIntro', '1')}>
-              ← Back to work
-            </Link>
+        <div className="cs-nav-wrap">
+          <div className="cs-next-bar">
+            <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
+            <a href="/projects/meridian" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → A Risk Console for Wealth Advisors</a>
           </div>
-        </footer>
+        </div>
+
 
       </div>
     </>
