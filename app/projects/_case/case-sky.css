@@ -40,29 +40,21 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Fixed sky backdrop + soft scrim, exactly like the homepage / about. */
+/* White backdrop. */
 .fx-page::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url(/sky.png) center / cover no-repeat;
+  background: #ffffff;
 }
 .fx-page::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.60) 100%);
+  display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .fx-page::before { animation: fxSkyLive 46s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; }
-}
-@keyframes fxSkyLive { 0% { transform: scale(1.04); } 100% { transform: scale(1.10) translate(-1.6%, -1%); } }
 
-/* ── Hero + footer float on the sky; the reading body is a white slab ── */
-.fx-page .fx-hero { background: transparent; }
-.fx-page .fx-footer { background: transparent; }
+/* ── Hero + footer are solid white ── */
+.fx-page .fx-hero { background: #ffffff; }
+.fx-page .fx-footer { background: #ffffff; }
 
 /* Every content section paints white so long-form copy stays on paper.
    Stacked full-width, they read as one continuous white region. */
@@ -76,14 +68,14 @@
 .fx-page .fx-sec.cs-band-accent { background: #2f6bd6; }
 .fx-page .fx-sec.cs-band-ink { background: #12233a; }
 
-/* Seams: sky → white and white → sky (mirrors home-v2 .seam / .seam-up). */
+/* Seams collapsed — no sky to transition from. */
 .fx-page .fx-sky-seam {
-  height: 150px; margin-bottom: -1px;
-  background: linear-gradient(180deg, transparent 0%, #ffffff 92%);
+  height: 0; margin-bottom: 0;
+  background: transparent;
 }
 .fx-page .fx-sky-seam-up {
-  height: 170px; margin-top: -1px;
-  background: linear-gradient(180deg, #ffffff 8%, transparent 100%);
+  height: 0; margin-top: 0;
+  background: transparent;
 }
 
 /* ── Typography ─────────────────────────────────────────────────── */
