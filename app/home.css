@@ -325,10 +325,6 @@ body { font-family: var(--body); background: var(--page-bg); overflow-x: hidden;
 .card-fireside .card-btn { background: var(--blue); color: var(--peach); }
 .card-fireside .card-right { background: #c4a98a; }
 
-.card-getup { background: #2d4a2d; color: #d4e8c2; }
-.card-getup .card-category { border-color: #d4e8c2; color: #d4e8c2; }
-.card-getup .card-btn { background: #d4e8c2; color: #2d4a2d; }
-.card-getup .card-right { background: #3a5c3a; }
 
 .card-aura { background: #c9c2d4; color: #2a1f3d; }
 .card-aura .card-category { border-color: #2a1f3d; color: #2a1f3d; }

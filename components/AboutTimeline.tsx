@@ -29,8 +29,8 @@ const timeline = [
   },
   {
     year: '2025',
-    title: 'FlairX, Fireside Interactive, GetUp',
-    detail: 'Three very different projects. AI recruiter workflows, wildfire simulation exhibits, and a celebrity product launch campaign. Learned to move fast and make defensible decisions.',
+    title: 'FlairX, Fireside Interactive',
+    detail: 'Two very different projects. AI recruiter workflows and wildfire simulation exhibits. Learned to move fast and make defensible decisions.',
     tag: 'Work',
   },
   {

@@ -9,8 +9,7 @@ const FOLDER_COLORS: Record<string, { bg: string; text: string; tabLeft: string 
   flairx:         { bg: '#E8B4A8', text: '#3d2a24', tabLeft: '0px'   },
   fireside:       { bg: '#B5634A', text: '#f5e8e4', tabLeft: '160px' },
   aura:           { bg: '#9BB8C2', text: '#1e3540', tabLeft: '320px' },
-  getup:          { bg: '#5B7FA6', text: '#e8f0f8', tabLeft: '470px' },
-  'northern-trust':{ bg: '#F2EDE4', text: '#3a3530', tabLeft: '600px' },
+  'northern-trust':{ bg: '#F2EDE4', text: '#3a3530', tabLeft: '470px' },
 }
 
 const TAB_H   = 36

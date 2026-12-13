@@ -99,7 +99,6 @@ const PROJECT_ACCENT: Record<string, string> = {
   flairx:         '#2BB5C2',
   fireside:       '#66a9a9',
   aura:           '#A880D4',
-  getup:          '#4DAA60',
   sparkconnect:   '#9B7FD4',
   'ai-trust-meter': '#5B6FE0',
 }
@@ -203,8 +202,8 @@ export default function CaseStudy({ project }: { project: Project }) {
     .case-sidebar-nav { display: none !important; }
     .case-sidebar-glance { flex: 1; min-width: 200px; }
     .case-sidebar-tools { flex: 1; min-width: 150px; }
-    .case-3col, .getup-3col { grid-template-columns: 1fr !important; }
-    .case-2col, .getup-2col { grid-template-columns: 1fr !important; }
+    .case-3col { grid-template-columns: 1fr !important; }
+    .case-2col { grid-template-columns: 1fr !important; }
     .case-stat-bar { grid-template-columns: 1fr 1fr !important; }
     .case-section-heading { font-size: clamp(20px, 5vw, 28px) !important; }
     .case-2col-discovery { flex-direction: column !important; }
@@ -497,7 +496,6 @@ function FullStoryContent({ project, sectionRefs }: { project: Project; sectionR
   if (project.slug === 'flairx') return <FlairXContent project={project} sectionRefs={sectionRefs} />
   if (project.slug === 'fireside') return <FiresideContent project={project} sectionRefs={sectionRefs} />
   if (project.slug === 'aura') return <AuraContent project={project} sectionRefs={sectionRefs} />
-  if (project.slug === 'getup') return <GetUpContent project={project} sectionRefs={sectionRefs} />
   if (project.slug === 'ai-trust-meter') return <AITrustMeterContent project={project} sectionRefs={sectionRefs} />
   if (project.slug === 'sparkconnect') return <SparkConnectContent project={project} sectionRefs={sectionRefs} />
   return (
@@ -775,202 +773,6 @@ function AITrustMeterContent({ project, sectionRefs }: { project: Project; secti
             View the code <span style={{ fontSize: 15 }}>↗</span>
           </a>
         </div>
-      </section>
-    </div>
-  )
-}
-
-// ── GetUp case study ──
-function GetUpContent({ project, sectionRefs }: { project: Project; sectionRefs: React.MutableRefObject<Record<string, HTMLElement | null>> }) {
-  const green = '#4DAA60'
-  const greenLight = 'rgba(77,170,96,0.10)'
-  const greenMid = '#3A8A4A'
-  const navy = '#002448'
-
-  const label = (text: string) => (
-    <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase' as const, color: green, marginBottom: 16, fontWeight: 700 }}>{text}</p>
-  )
-  const body = (text: string) => (
-    <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 17, color: 'rgba(0,36,72,0.8)', lineHeight: 1.75, marginBottom: 0 }}>{text}</p>
-  )
-  const heading = (text: string) => (
-    <h2 className="case-section-heading" style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 'clamp(22px, 2.5vw, 30px)', fontWeight: 400, fontStyle: 'italic', color: navy, lineHeight: 1.15, marginBottom: 20 }}>{text}</h2>
-  )
-  const img = (lbl: string, aspect = '16/9', src?: string) => (
-    <div style={{ marginTop: 28, marginBottom: 4 }}>
-      <ImgPlaceholder label={lbl} aspect={aspect} src={src} />
-    </div>
-  )
-
-  return (
-    <div>
-
-      {/* ── Context ── */}
-      <section id="context" ref={el => { sectionRefs.current['context'] = el }} style={{ marginBottom: 72 }}>
-        {label('Context')}
-        {heading('A celebrity-backed energy brand. Three weeks. A sparse brief.')}
-        {body('GetUp is a health brand backed by Jason Derulo, outdoor-meets-wellness, not hardcore fitness. They were launching caffeinated Energy Bites and needed a pre-order pop-up campaign fast. The brief was vibes, not guidelines. I was the only designer.')}
-        <div style={{ height: 20 }} />
-        {body('Pop-ups live and die in the first second of attention. No time for clever, just clear. One product, one value prop, one CTA. Everything else is noise.')}
-
-        {/* Brand signal cards */}
-        <div className="getup-3col" style={{ marginTop: 28, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
-          {[
-            { stat: '3 weeks', desc: 'From brief to Figma handoff' },
-            { stat: 'Jason Derulo', desc: 'Celebrity co-founder, high visibility launch' },
-            { stat: 'Pre-order', desc: 'Conversion-first objective, not awareness' },
-          ].map(item => (
-            <div key={item.stat} style={{ padding: '20px 22px', borderRadius: 12, border: `1.5px solid rgba(77,170,96,0.2)`, background: greenLight }}>
-              <p style={{ fontFamily: 'var(--font-heading), Georgia, serif', fontSize: 18, fontWeight: 700, color: navy, marginBottom: 6 }}>{item.stat}</p>
-              <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 14, color: 'rgba(0,36,72,0.65)', lineHeight: 1.55, margin: 0 }}>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 28 }}>
-          <img src="/projects/getup/popup.png" alt="GetUp Energy Bites pop-up" style={{ width: '100%', borderRadius: 16 }} />
-        </div>
-      </section>
-
-      {/* ── My Role ── */}
-      <section id="role" ref={el => { sectionRefs.current['role'] = el }} style={{ marginBottom: 72 }}>
-        {label('My Role')}
-        {heading('Sole designer, copy, visual direction, and Figma handoff.')}
-        {body('No design lead, no brand guidelines, no copywriter. I derived the visual direction from GetUp\'s existing social presence, wrote and tested the copy myself, and delivered a complete Figma package ready for dev in three weeks.')}
-        <div className="getup-2col" style={{ marginTop: 24, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          {[
-            { title: 'Brand Research', desc: 'Reverse-engineered the brand voice from existing social and web content. Built a mood board to align on tone before touching Figma.' },
-            { title: 'Copy Direction', desc: 'Wrote and pressure-tested headline options. Used Claude to run multiple drafts fast. Final copy: punchy, not clever, because pop-ups get one second.' },
-            { title: 'Visual Design', desc: 'Designed the full pop-up with hero product image, clear value statement, and single CTA. Mobile-first, responsive to desktop.' },
-            { title: 'Dev Handoff', desc: 'Full Figma component with desktop and mobile variants, interaction states, and annotated notes on hover behavior and close action.' },
-          ].map(item => (
-            <div key={item.title} style={{ padding: '20px 22px', borderRadius: 12, border: `1.5px solid rgba(77,170,96,0.18)`, background: 'rgba(77,170,96,0.03)' }}>
-              <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: green, marginBottom: 8, fontWeight: 700 }}>{item.title}</p>
-              <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 15, color: 'rgba(0,36,72,0.75)', lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── The Brief ── */}
-      <section id="brief" ref={el => { sectionRefs.current['brief'] = el }} style={{ marginBottom: 72 }}>
-        {label('The Brief')}
-        {heading('What they gave me. What I had to figure out.')}
-
-        {/* Two-col: given vs derived */}
-        <div className="getup-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 8 }}>
-          <div style={{ borderRadius: 12, overflow: 'hidden', border: `1px solid rgba(77,170,96,0.18)` }}>
-            <div style={{ background: green, padding: '12px 18px' }}>
-              <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.85)', margin: 0, fontWeight: 700 }}>Given</p>
-            </div>
-            <div style={{ padding: '16px 18px', background: 'white', display: 'flex', flexDirection: 'column' as const, gap: 10 }}>
-              {[
-                'Product: caffeinated Energy Bites, new SKU',
-                'Goal: drive pre-orders before launch',
-                'Format: pop-up modal, web',
-                'Timeline: 3 weeks to handoff',
-                'Brand: GetUp by Jason Derulo',
-              ].map((g, i) => (
-                <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <span style={{ color: green, flexShrink: 0, marginTop: 3, fontSize: 12 }}>✓</span>
-                  <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 14, color: 'rgba(0,36,72,0.78)', lineHeight: 1.6, margin: 0 }}>{g}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div style={{ borderRadius: 12, overflow: 'hidden', border: `1px solid rgba(77,170,96,0.18)` }}>
-            <div style={{ background: greenMid, padding: '12px 18px' }}>
-              <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.85)', margin: 0, fontWeight: 700 }}>Derived by me</p>
-            </div>
-            <div style={{ padding: '16px 18px', background: 'white', display: 'flex', flexDirection: 'column' as const, gap: 10 }}>
-              {[
-                'Brand voice: outdoorsy-wellness, casual confidence (not gym-bro)',
-                'Visual tone: fresh, bright, green-forward but not aggressive',
-                'Copy direction: punchy headline, one clear subline, no body copy',
-                'CTA language: action-oriented, urgency without desperation',
-                'Hero layout: product image dominant, text secondary',
-              ].map((g, i) => (
-                <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <span style={{ color: greenMid, flexShrink: 0, marginTop: 3, fontSize: 12 }}>→</span>
-                  <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 14, color: 'rgba(0,36,72,0.78)', lineHeight: 1.6, margin: 0 }}>{g}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      {/* ── Design ── */}
-      <section id="design" ref={el => { sectionRefs.current['design'] = el }} style={{ marginBottom: 72 }}>
-        {label('The Design')}
-        {heading('One product. One moment. One shot.')}
-        {body('The whole pop-up is built around a single constraint: you get one second. The product image is the hero. The headline does one job, make someone want to know more. The CTA is the only interactive element in the viewport.')}
-
-        {/* Design decisions */}
-        <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column' as const, gap: 14 }}>
-          {[
-            { num: '01', title: 'Product image as hero', desc: 'Full bleed product photography anchors the layout. No background patterns, no competing visuals. The Energy Bites packaging is the brand statement.' },
-            { num: '02', title: 'Headline over subline', desc: 'Punchy headline does the lifting. One short subline for context. No paragraph copy, people don\'t read pop-ups, they decide in milliseconds.' },
-            { num: '03', title: 'Single CTA, maximum contrast', desc: 'One button. High contrast against the background. Copy tested through multiple drafts, action-forward, low anxiety. "Pre-order now" beat every other variant.' },
-            { num: '04', title: 'Mobile-first scaling', desc: 'Designed at 390px first, then scaled to 1280px desktop. Most pop-up traffic on a celebrity launch comes from social, which means mobile.' },
-          ].map(item => (
-            <div key={item.num} style={{ display: 'flex', gap: 20, padding: '20px 22px', borderRadius: 12, border: '1px solid rgba(0,36,72,0.07)', background: 'white', alignItems: 'flex-start' }}>
-              <span style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 13, fontWeight: 700, color: green, flexShrink: 0, minWidth: 28 }}>{item.num}</span>
-              <div>
-                <p style={{ fontFamily: 'var(--font-heading), Georgia, serif', fontSize: 16, fontWeight: 700, color: navy, marginBottom: 6 }}>{item.title}</p>
-                <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 15, color: 'rgba(0,36,72,0.72)', lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* ── Copy Process ── */}
-      <section id="copy" ref={el => { sectionRefs.current['copy'] = el }} style={{ marginBottom: 72 }}>
-        {label('Copy Process')}
-        {heading('How I wrote the campaign copy without a copywriter.')}
-
-        <div style={{ padding: '28px 32px', borderRadius: 16, background: greenLight, border: `1px solid rgba(77,170,96,0.2)`, marginBottom: 28 }}>
-          <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: green, marginBottom: 12, fontWeight: 700 }}>The process</p>
-          <p style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 'clamp(16px, 1.6vw, 20px)', fontStyle: 'italic', color: navy, lineHeight: 1.55, margin: 0 }}>Brand immersion first. Copy second. Never the other way around.</p>
-        </div>
-
-        {body('Started by building a picture of the brand voice from every piece of existing GetUp content, website, Instagram, product photography. The voice read as: outdoors-meets-wellness, casual confidence, natural energy. Not performance. Not aggression.')}
-        <div style={{ height: 16 }} />
-        {body('Used Claude to generate 20+ headline options across different tones, then cut aggressively using the brand voice as the filter. The winning headline was short, active, and product-honest, no hype language that would feel off-brand for a health product.')}
-
-        {/* Copy iteration table */}
-        <div style={{ marginTop: 28, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(0,36,72,0.08)' }}>
-          <div style={{ background: 'rgba(0,36,72,0.03)', padding: '12px 18px', borderBottom: '1px solid rgba(0,36,72,0.07)', display: 'grid', gridTemplateColumns: '1fr 2fr 80px' }}>
-            {['Draft', 'Headline', 'Status'].map(h => (
-              <p key={h} style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'rgba(0,36,72,0.4)', margin: 0, fontWeight: 700 }}>{h}</p>
-            ))}
-          </div>
-          {[
-            { draft: 'v1', line: 'Feel the energy. Pre-order now.', status: '✕ Generic' },
-            { draft: 'v2', line: 'New drop. Caffeinated bites, real ingredients.', status: '✕ Flat' },
-            { draft: 'v3', line: 'Energy Bites are here. Grab yours early.', status: '~ Getting there' },
-            { draft: 'v4', line: 'Fuel your day. GetUp Energy Bites, pre-order now.', status: '✓ Selected' },
-          ].map((row, i) => (
-            <div key={i} style={{ padding: '14px 18px', borderBottom: i < 3 ? '1px solid rgba(0,36,72,0.05)' : 'none', display: 'grid', gridTemplateColumns: '1fr 2fr 80px', background: i === 3 ? 'rgba(77,170,96,0.04)' : 'white', alignItems: 'center' }}>
-              <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 11, color: 'rgba(0,36,72,0.4)', margin: 0 }}>{row.draft}</p>
-              <p style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: 14, color: i === 3 ? navy : 'rgba(0,36,72,0.55)', margin: 0, fontStyle: i === 3 ? 'normal' : 'italic', fontWeight: i === 3 ? 600 : 400 }}>{row.line}</p>
-              <p style={{ fontFamily: 'var(--font-label), sans-serif', fontSize: 10, color: i === 3 ? green : i === 2 ? '#B8860B' : 'rgba(0,36,72,0.35)', margin: 0 }}>{row.status}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Reflection ── */}
-      <section id="reflection" ref={el => { sectionRefs.current['reflection'] = el }} style={{ marginBottom: 16 }}>
-        {label('Reflection')}
-        <p style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 'clamp(18px, 1.8vw, 24px)', fontWeight: 400, fontStyle: 'italic', color: 'rgba(0,36,72,0.7)', lineHeight: 1.6, borderLeft: `2px solid rgba(77,170,96,0.5)`, paddingLeft: 24, margin: '0 0 24px' }}>
-          Three weeks with a sparse brief is a real-world condition, not an edge case.
-        </p>
-        {body('Most projects don\'t come with complete brand guidelines and a fully staffed team. GetUp was a version of reality I\'ll work in often: high expectations, limited time, incomplete information. The lesson wasn\'t how to work fast, it was how to make defensible decisions fast, without waiting for clarity that isn\'t coming.')}
-        <div style={{ height: 16 }} />
-        {body('The copy process was the most useful discovery. Having a brand voice clearly articulated before touching the product made every creative decision faster. I knew what "wrong" sounded like, which meant I could get to "right" without looping.')}
       </section>
     </div>
   )

@@ -9,7 +9,7 @@ interface Props {
 }
 
 // Exclude slugs that have their own standalone page.tsx, those take priority.
-const STANDALONE_SLUGS = ['flairx', 'fireside', 'aura', 'getup']
+const STANDALONE_SLUGS = ['flairx', 'fireside', 'aura']
 
 // Projects surfaced as a live demo only (no written case study). Visiting the
 // old case-study URL redirects straight to the live product.

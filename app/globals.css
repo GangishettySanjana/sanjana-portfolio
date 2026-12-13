@@ -1285,17 +1285,6 @@ aside::-webkit-scrollbar { display: none; }
   }
 }
 
-/* ─────────────────────────────────────────────────
-   GETUP CASE STUDY, inline grid responsive
-───────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .getup-3col {
-    grid-template-columns: 1fr !important;
-  }
-  .getup-2col {
-    grid-template-columns: 1fr !important;
-  }
-}
 
 /* ─────────────────────────────────────────────────
    GLOBAL, section card margins on phone
