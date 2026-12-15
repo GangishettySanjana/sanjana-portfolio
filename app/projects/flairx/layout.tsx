@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'FlairX · Recruiter Workflow Redesign · Sanjana Gangishetty',
-  description: 'Recruiters distrust AI when they can\'t see inside it. I redesigned FlairX\'s workflow to make every decision explainable, cutting review time from 2 hours to 30 minutes.',
+  description: 'Recruiters distrust AI they can\'t see inside. I redesigned FlairX so every decision is explainable, cutting review time from 2 hours to 30 minutes.',
   alternates: { canonical: 'https://gangishettysanjana.com/projects/flairx' },
   openGraph: {
     title: 'FlairX · Redesigning the Recruiter Workflow · Sanjana Gangishetty',
-    description: 'Recruiters distrust AI when they can\'t see inside it. I redesigned FlairX\'s workflow to make every decision explainable, cutting review time from 2 hours to 30 minutes.',
+    description: 'Recruiters distrust AI they can\'t see inside. I redesigned FlairX so every decision is explainable, cutting review time from 2 hours to 30 minutes.',
     url: 'https://gangishettysanjana.com/projects/flairx',
     images: [{ url: 'https://gangishettysanjana.com/flairx/overview.png', width: 1200, height: 630, alt: 'FlairX recruiter workflow redesign by Sanjana Gangishetty' }],
   },
