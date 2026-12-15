@@ -683,3 +683,17 @@
     aspect-ratio: 16/7;
   }
 }
+
+/* Phones: let forced one-line headings and captions wrap, and drop justified
+   alignment (it opens uneven gaps in narrow columns). Desktop is unchanged. */
+@media (max-width: 680px) {
+  #context .fx-sec-title,
+  #context .cs-figcaption,
+  .fx-page .fx-hero-title.fx-title-1line { white-space: normal !important; }
+  .fx-page .fx-prose p,
+  .fx-page .fx-ctx-lead p,
+  .fx-page p.fx-hero-sub,
+  .fx-page .fx-hero-sub,
+  .mx-prose p,
+  .mx-hero-sub { text-align: left !important; }
+}

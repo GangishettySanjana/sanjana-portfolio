@@ -207,6 +207,15 @@ main:focus{outline:none}
 .statstrip>div:nth-last-child(-n+2){border-bottom:none}
 .statstrip>div>b{font-family:var(--font-head);font-weight:700;font-size:clamp(26px,3vw,38px);color:var(--case);line-height:1;margin-bottom:5px}
 .statstrip>div>span{font-size:var(--fs-1);font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}
+/* Phones: the base 4-column rule above out-ranks the earlier 760px rule, so restate it here */
+@media (max-width:760px){
+  .statstrip{grid-template-columns:repeat(2,1fr)}
+  .statstrip>div{border-right:none;border-bottom:1px solid var(--line);min-width:0}
+  .statstrip>div:nth-child(odd):not([style*="span 2"]){border-right:1px solid var(--line)}
+  .statstrip>div:last-child{border-bottom:none}
+  /* "Edge cases / What we dropped" is an inline two-column grid with an 80px gap; stack it */
+  main div[style*="grid-template-columns:1fr 1fr;gap:80px"]{grid-template-columns:1fr !important;gap:40px !important}
+}
 .pprofile{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-top:var(--s-6)}
 .pprofile .card h3{font-size:var(--fs-4)}
 .pprofile .card p{font-size:var(--fs-2)}
