@@ -133,7 +133,7 @@ export default function AboutPage() {
 
       {/* ── 1 · HERO ─────────────────────────────────────────── */}
       <section style={{ background: '#fff', padding: `clamp(96px, 10vw, 140px) 0 clamp(16px, 2vw, 32px)` }}>
-        <motion.div {...fade} style={{ maxWidth: 1040, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+        <motion.div {...fade} style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
           <h1 style={{ fontFamily: SANS, fontWeight: 800, fontSize: 'clamp(32px, 4vw, 48px)', lineHeight: 1.05, color: INK, margin: '0 0 8px' }}>
             Hi, I&apos;m Sanjana
           </h1>
