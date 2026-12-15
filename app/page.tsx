@@ -192,7 +192,7 @@ export default function HomePage() {
         <nav>
           <div className="nav-left">
             <span className="brand">Sanjana Gangishetty</span>
-            <Link href="/recruiters" className="status status-link"><span className="dot" /> Currently looking for a role</Link>
+            <span className="status"><span className="dot" /> Currently looking for a role</span>
           </div>
           <div className="nav-right">
             <div className={`navlinks${menuOpen ? ' open' : ''}`}>
