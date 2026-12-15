@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'FlairX · Redesigning the Recruiter Workflow · Sanjana Gangishetty',
+  title: 'FlairX · Recruiter Workflow Redesign · Sanjana Gangishetty',
   description: 'Recruiters distrust AI when they can\'t see inside it. I redesigned FlairX\'s workflow to make every decision explainable, cutting review time from 2 hours to 30 minutes.',
   alternates: { canonical: 'https://gangishettysanjana.com/projects/flairx' },
   openGraph: {

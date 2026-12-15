@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Trinner · Planning group road trips without losing the plan · Sanjana Gangishetty',
+  title: 'Trinner · Group Road Trip Planner · Sanjana Gangishetty',
   description: 'A group road-trip planner for the US, designed from the first survey to the live product. Founding designer and UI/UX lead.',
 }
 
