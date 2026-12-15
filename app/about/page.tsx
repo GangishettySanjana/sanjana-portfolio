@@ -58,13 +58,13 @@ const certs = [
 ]
 
 const photos = [
-  { src: '/About/IMG_0298.jpg', width: 220 },
-  { src: '/About/IMG_0476.jpg', width: 320 },
-  { src: '/About/IMG_7265.jpg', width: 220 },
-  { src: '/About/IMG_8183.jpg', width: 260 },
-  { src: '/About/IMG_0675.jpg', width: 220 },
-  { src: '/About/IMG_5333.jpg', width: 320 },
-  { src: '/About/IMG_7161.jpg', width: 260 },
+  { src: '/About/IMG_0298.jpg', width: 220, alt: 'Evergreen trees framing a calm lake under a cloudy sky' },
+  { src: '/About/IMG_0476.jpg', width: 320, alt: 'A hand holding a colorful ice cream cone in front of a city skyline' },
+  { src: '/About/IMG_7265.jpg', width: 220, alt: 'A tall red rock formation above outdoor food stalls under string lights and a blue sky' },
+  { src: '/About/IMG_8183.jpg', width: 260, alt: 'A rocky coastline with ocean waves and seabirds on the shore' },
+  { src: '/About/IMG_0675.jpg', width: 220, alt: 'Chocolate and tahini swirl batter in a loaf pan, topped with sesame seeds' },
+  { src: '/About/IMG_5333.jpg', width: 320, alt: 'A white bowl of salad with grilled chicken, tomatoes, greens and pesto' },
+  { src: '/About/IMG_7161.jpg', width: 260, alt: 'Two slices of avocado toast topped with fried eggs and chili crisp' },
 ]
 
 const HERO_PARAGRAPHS = [
@@ -332,7 +332,7 @@ export default function AboutPage() {
                 {photos.map((photo, i) => (
                   <div key={i} style={{ flexShrink: 0, width: photo.width, height: 280, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo.src} alt={rep === 0 ? 'A moment from life outside work' : ''} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <img src={photo.src} alt={photo.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </div>
                 ))}
               </div>
