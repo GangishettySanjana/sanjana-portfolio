@@ -41,7 +41,7 @@ export default function RecruitersPage() {
         }
       }
     } catch {
-      setError('Something went wrong. Try again?')
+      setError('Couldn\'t reach the AI — check your connection and try again.')
     } finally {
       setLoading(false)
     }

@@ -1115,3 +1115,10 @@
   .fx-summary-top    { padding: 14px 16px; }
   .fx-sum-col        { padding: 14px 16px; }
 }
+
+/* ── Spacing / polish overrides ─────────────────────────────────── */
+.fx-page .cs-browser-bar { display: none !important; }
+.fx-page .cs-figure-frame { box-shadow: none !important; }
+.fx-page .cs-figure       { box-shadow: none !important; }
+.fx-page .fx-sec .fx-container { padding-top: 20px !important; padding-bottom: 20px !important; }
+.fx-page .cs-next-bar { padding-top: 25px !important; padding-bottom: 25px !important; }

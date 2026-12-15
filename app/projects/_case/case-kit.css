@@ -228,8 +228,7 @@
   color: #fff;
   font-family: 'Inter', sans-serif;
   font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -393,8 +392,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   padding: 5px 11px;
   border-radius: 999px;
 }
@@ -452,8 +450,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: color-mix(in srgb, var(--case-accent) 78%, #002448);
 }
 .cs-spec-val {
@@ -653,8 +650,7 @@
   font-family: var(--font-label);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: #4b5563;
 }
 .np-title {

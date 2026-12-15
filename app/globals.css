@@ -323,7 +323,7 @@ aside::-webkit-scrollbar { display: none; }
 }
 .imsg-input {
   flex: 1; min-width: 0; border: 1px solid #d5d5da; border-radius: 999px;
-  padding: 8px 15px; font-size: 14px; line-height: 1.2; outline: none;
+  padding: 8px 15px; font-size: 14px; line-height: 1.2;
   background: #fff; color: #1c1c1e;
 }
 .imsg-input::placeholder { color: #a1a1a6; }
@@ -1358,19 +1358,20 @@ a.site-status:hover .site-status-cta { text-decoration: underline; text-underlin
 .site-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .site-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .site-resume {
-  background: #1c2a3a; color: #fff !important; opacity: 1 !important;
+  background: #1e5dac; color: #fff !important; opacity: 1 !important;
   padding: 12px 18px; min-height: 44px; border-radius: 999px; font-weight: 600;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
   display: inline-flex; align-items: center;
 }
-.site-resume:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -10px rgba(20,40,70,0.5); }
+.site-resume:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -10px rgba(30,93,172,0.6); }
 @media (max-width: 760px) {
   .site-status { display: none; }
   .site-brand { font-size: 18px; }
   .site-nav-inner { padding: 16px 20px; position: relative; }
   .site-nav-right { gap: 8px; }
-  .site-resume { padding: 12px 14px; font-size: 13px; }
-  .site-toggle { display: flex; }
+  .site-resume { padding: 12px 14px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+  .site-brand { white-space: nowrap; }
+  .site-toggle { display: flex; align-items: center; margin-right: -12px; }
   .site-links {
     position: absolute; top: calc(100% + 8px); right: 20px; flex-direction: column; align-items: stretch;
     gap: 2px; padding: 8px; background: #fff; border: 1px solid rgba(20,28,40,0.1); border-radius: 16px;
@@ -1383,7 +1384,39 @@ a.site-status:hover .site-status-cta { text-decoration: underline; text-underlin
   .site-links a:hover { background: rgba(20,40,70,0.05); }
   .site-links .only-mobile { color: #2f6bd6; font-weight: 600; }
 }
+@media (max-width: 400px) { .site-linkedin { display: none !important; } }
 /* recruiters link shows in the mobile dropdown only; desktop uses the status link */
 .site-links .only-mobile { display: none; }
 @media (max-width: 760px) { .site-links .only-mobile { display: block; } }
 @media (hover: none) { .site-resume:hover { transform: none; } }
+
+/* About hero: draggable photo; HeroWrap lays the text out around it */
+.about-orbit {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.about-orbit img { pointer-events: none; -webkit-user-drag: none; }
+.about-orbit-hint {
+  position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%);
+  font: 600 12px 'Cabinet Grotesk', 'Inter', sans-serif; color: #888; white-space: nowrap;
+  transition: opacity .3s ease;
+}
+.about-orbit[data-moved] .about-orbit-hint { opacity: 0; }
+@media (min-width: 820px) {
+  .about-orbit { cursor: grab; }
+  .about-orbit:active { cursor: grabbing; }
+  .about-orbit:focus-visible { outline: 2px solid #1e5dac; outline-offset: 6px; border-radius: 50%; }
+}
+
+/* About: stack job dates above the role on phones so bullets get full width */
+@media (max-width: 600px) {
+  .about-job { flex-direction: column !important; gap: 6px !important; }
+  .about-job-dates { order: -1; text-align: left !important; color: #555 !important; font-size: 13px !important; }
+}
+@media (max-width: 360px) {
+  .site-nav-inner { padding: 14px 12px; }
+  .site-nav-right { gap: 4px; }
+  .site-resume { padding: 12px 11px; }
+}

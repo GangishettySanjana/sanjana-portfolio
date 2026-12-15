@@ -31,9 +31,9 @@
   --fx-sans:    var(--font-body, 'Inter'), sans-serif;
 
   /* Palette */
-  --base:       #FAFAF8;
-  --surface:    rgba(0,36,72,0.028);
-  --card:       rgba(0,36,72,0.042);
+  --base:       #ffffff;
+  --surface:    #ffffff;
+  --card:       #ffffff;
   --border:     rgba(102,169,169,0.16);
   --border-hi:  rgba(102,169,169,0.3);
   --border-hero: rgba(102,169,169,0.15);
@@ -119,10 +119,9 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--dim);
-  margin-bottom: 36px;
+  margin-bottom: 20px;
   transition: color 0.15s;
 }
 .fx-back-link:hover { color: var(--text); }
@@ -140,13 +139,10 @@
 
 /* ── hero ───────────────────────────────────────────────────────── */
 .fx-hero {
-  background:
-    radial-gradient(ellipse 60% 50% at 95% 8%,  rgba(102,169,169,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 35% at 5%  92%, rgba(102,169,169,0.07) 0%, transparent 55%),
-    var(--base);
+  background: var(--base);
   border-bottom: 1px solid var(--border);
 }
-.fx-hero .fx-container { padding-top: 80px; padding-bottom: 72px; }
+.fx-hero .fx-container { padding-top: 25px !important; }
 
 /* Keep the hero headline on a single line (out-specifies the case-sky rule,
    which otherwise wraps it with max-width:18ch). Falls back to wrapping on
@@ -185,8 +181,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 /* ── summary card ───────────────────────────────────────────────── */
@@ -225,8 +220,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
 }
 .fx-smeta-v {
@@ -252,8 +246,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
 }
 .fx-sum-problem  { background: transparent; }
@@ -324,16 +317,14 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--dim);
 }
 .fx-evidence-tag {
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   background: var(--accent-bg);
   color: var(--accent);
   border-radius: 999px;
@@ -363,8 +354,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   padding-top: 3px;
 }
@@ -437,8 +427,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 18px;
 }
@@ -460,8 +449,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--text);
   margin-bottom: 6px;
   text-decoration: line-through;
@@ -515,8 +503,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--accent);
   margin-bottom: 5px;
 }
@@ -566,8 +553,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 14px;
 }
@@ -590,8 +576,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text);
   margin: 12px 0 8px;
 }
@@ -645,8 +630,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 10px;
 }
@@ -675,8 +659,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--accent);
   margin-bottom: 8px;
 }
@@ -705,8 +688,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 8px;
 }
@@ -725,8 +707,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: rgba(255,255,255,0.85);
 }
 
@@ -769,8 +750,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);          /* 0.75rem */
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: rgba(0,36,72,0.22);
   text-decoration: none;
   transition: color 0.2s;
@@ -829,7 +809,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--dim);
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   transition: color 0.2s;
 }
 .fx-float-lbl {
@@ -869,8 +849,7 @@
   font-size: var(--type-xs);
   font-style: normal;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-top: 10px;
 }
@@ -881,8 +860,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -988,6 +966,19 @@
   .fx-design-group        { gap: 16px; }
   .fx-img-caption         { font-size: var(--type-xs); }
 }
+
+/* ── Spacing / polish overrides ─────────────────────────────────── */
+/* Remove browser bar dots */
+.fx-page .cs-browser-bar { display: none !important; }
+/* Remove figure shadows */
+.fx-page .cs-figure-frame { box-shadow: none !important; }
+.fx-page .cs-figure       { box-shadow: none !important; }
+/* Section container: 20px top/bottom padding */
+.fx-page .fx-sec .fx-container { padding-top: 20px !important; padding-bottom: 20px !important; }
+/* Remove bottom border from last outcome */
+.fx-page .fx-outcome-item:last-child { border-bottom: none !important; }
+/* Back to work nav bar: 25px top/bottom */
+.fx-page .cs-next-bar { padding-top: 25px !important; padding-bottom: 25px !important; }
 
 /* ── Small mobile (≤ 400px) ──────────────────────────────────────── */
 @media (max-width: 400px) {

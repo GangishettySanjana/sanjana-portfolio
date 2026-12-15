@@ -278,15 +278,17 @@ function ATSPrototype() {
         <thead>
           <tr style={{ background: 'var(--page-bg)' }}>
             <th style={{ ...thStyle, width: 40 }}>
-              <div
+              <button
+                type="button"
                 onClick={() => setSelected(selected.length === candidates.length ? [] : candidates.map((_, i) => i))}
+                aria-label="Select all candidates"
                 style={{
                   width: 16, height: 16, borderRadius: 4, margin: '0 auto',
                   border: `2px solid ${selected.length === candidates.length ? 'var(--accent)' : 'var(--border)'}`,
                   background: selected.length === candidates.length ? 'var(--accent)' : selected.length > 0 ? 'rgba(43,181,194,0.3)' : 'transparent',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#fff', fontSize: 10, cursor: 'pointer',
-                }}>{selected.length === candidates.length ? '✓' : selected.length > 0 ? '–' : ''}</div>
+                  color: '#fff', fontSize: 10, padding: 0,
+                }}>{selected.length === candidates.length ? '✓' : selected.length > 0 ? '–' : ''}</button>
             </th>
             <th style={thStyle}>Candidate</th>
             <th style={thStyle}>Match</th>
@@ -298,6 +300,8 @@ function ATSPrototype() {
             const on = selected.includes(i)
             return (
               <tr key={name} onClick={() => setSelected(p => on ? p.filter(x => x !== i) : [...p, i])}
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(p => on ? p.filter(x => x !== i) : [...p, i]) } }}
                 style={{ cursor: 'pointer', background: on ? 'rgba(43,181,194,0.04)' : 'var(--card)', transition: 'background 0.12s' }}>
                 <td style={{ ...tdStyle, textAlign: 'center' as const }}>
                   <div style={{
@@ -582,10 +586,7 @@ export default function FlairXPage() {
           </div>
         </section>
 
-        {/* seam: sky fades into the white reading body */}
-        <div className="fx-sky-seam" aria-hidden="true" style={{ height: '80px' }} />
-
-        {/* ── 01 CONTEXT ──────────────────────────────────── */}
+{/* ── 01 CONTEXT ──────────────────────────────────── */}
         <section className="fx-sec" id="context">
           <div className="fx-container">
             <Reveal>

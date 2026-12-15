@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error('Chat API error:', error)
     return NextResponse.json(
-      { error: 'Something went wrong. Please try again.' },
+      { error: 'Couldn\'t reach the AI — check your connection and try again.' },
       { status: 500 }
     )
   }

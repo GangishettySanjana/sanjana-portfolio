@@ -43,6 +43,8 @@ function ClientRow({ client, score, delta, isSelected, onSelect }: ClientRowProp
         isSelected ? 'bg-blue-50' : 'hover:bg-gray-50'
       } ${over ? 'border-l-2 border-l-red-400' : elevated ? 'border-l-2 border-l-amber-300' : 'border-l-2 border-l-transparent'}`}
       onClick={onSelect}
+      tabIndex={0}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect() } }}
     >
       <td className="py-2.5 pl-3 pr-2 w-6">
         <StatusDot score={score} />

@@ -16,7 +16,7 @@ export default function HomePage() {
   const [hlIdx, setHlIdx] = useState(0)
   const [hlVisible, setHlVisible] = useState(true)
   const highlights = [
-    { tag: 'FlairX · Shipped', text: '4× faster résumé batching · 130 hires placed', href: '/projects/flairx' },
+    { tag: 'FlairX · Shipped', text: '4× faster résumé batching', href: '/projects/flairx' },
     { tag: 'Trinner · Launched', text: 'Built zero to one, shipped with a co-founder', href: '/projects/trinner' },
     { tag: 'Meridian · Fintech', text: 'Portfolio risk surfaced in 30 sec · was 40 min', href: '/projects/meridian' },
     { tag: 'Lovable Hackathon', text: 'Finalist, shipped a full AI product in 48h' },
@@ -199,7 +199,7 @@ export default function HomePage() {
               <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
               <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
             </div>
-            <a href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'flex', alignItems: 'center', color: '#002448', opacity: 0.7, transition: 'opacity 0.15s', flexShrink: 0 }} onMouseEnter={e => (e.currentTarget.style.opacity='1')} onMouseLeave={e => (e.currentTarget.style.opacity='0.7')}>
+            <a className="nav-linkedin" href="https://www.linkedin.com/in/sanjana-gangishetty" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'flex', alignItems: 'center', color: '#002448', opacity: 0.7, transition: 'opacity 0.15s', flexShrink: 0 }} onMouseEnter={e => (e.currentTarget.style.opacity='1')} onMouseLeave={e => (e.currentTarget.style.opacity='0.7')}>
               <HugeiconsIcon icon={Linkedin01FreeIcons} size={22} color="currentColor" strokeWidth={1.5} />
             </a>
             <button className="nav-resume" onClick={() => setResumeOpen(true)}>Résumé ↗</button>

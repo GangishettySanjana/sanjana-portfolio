@@ -115,14 +115,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
   font-family: var(--fx-sans);
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   text-transform: none;
   color: #4b5563;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
   transition: color 0.15s;
 }
 .fx-back-link:hover { color: var(--text); }
@@ -145,9 +144,18 @@
     radial-gradient(ellipse 60% 50% at 95% 8%,  rgba(43,181,194,0.12) 0%, transparent 55%),
     radial-gradient(ellipse 40% 35% at 5%  92%, rgba(43,181,194,0.07) 0%, transparent 55%),
     var(--base);
-  border-bottom: 2px solid var(--border);
 }
-.fx-hero .fx-container { padding-top: 80px; padding-bottom: 36px; }
+#context.fx-sec { border-top: none !important; }
+.fx-page .fx-sec .fx-container { padding-top: 20px !important; padding-bottom: 20px !important; }
+#context .cs-spec { margin-top: 16px !important; margin-bottom: 24px !important; padding-top: 20px !important; padding-bottom: 20px !important; }
+#context .fx-sec-title { white-space: nowrap !important; font-size: clamp(22px, 2.4vw, 32px) !important; }
+.fx-page .cs-browser-bar { display: none !important; }
+.fx-page .fx-outcome-item:last-child { border-bottom: none !important; }
+.fx-page .cs-next-bar { padding-top: 25px !important; padding-bottom: 25px !important; }
+.fx-page .cs-figure-frame { box-shadow: none !important; }
+.fx-page .cs-figure { box-shadow: none !important; }
+#context .cs-figcaption { white-space: nowrap !important; max-width: none !important; font-size: clamp(13px, 1.1vw, 16px) !important; }
+.fx-hero .fx-container { padding-top: 25px !important; padding-bottom: 40px !important; padding-left: clamp(24px, 5vw, 40px) !important; padding-right: clamp(24px, 5vw, 40px) !important; max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; }
 
 /* Keep the FlairX hero headline on a single line (out-specifies the
    case-sky .fx-hero-title rule, which forces wrap with max-width:18ch). */
@@ -173,8 +181,13 @@
   font-weight: 500;
   line-height: 1.63;
   color: rgba(0, 36, 72, 0.7);
-  margin-bottom: 48px;
+  margin-top: 22px !important;
+  margin-bottom: 22px !important;
+  text-align: justify;
+  max-width: none !important;
 }
+
+.fx-hero .cs-stats { margin-top: 22px !important; margin-bottom: 0 !important; }
 
 /* ── live badge ─────────────────────────────────────────────────── */
 .fx-status-live {
@@ -186,16 +199,19 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 /* ── summary card ───────────────────────────────────────────────── */
 .fx-summary-card {
-  border: 2px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
-  margin-top: 52px;
+  margin-top: 40px !important;
+  margin-bottom: 0 !important;
+}
+.fx-page .fx-hero .fx-summary-card {
+  border: 2px solid rgb(47, 107, 214) !important;
+  box-shadow: none !important;
 }
 .fx-summary-top {
   padding: 24px 28px;
@@ -230,8 +246,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
 }
 .fx-smeta-v {
@@ -257,8 +272,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
 }
 .fx-sum-problem  { background: transparent; }
@@ -274,7 +288,8 @@
 .fx-sum-col li {
   font-family: var(--fx-sans);
   font-size: var(--type-sm);
-  color: var(--muted);
+  color: rgb(28, 42, 58);
+  font-weight: 600;
   line-height: 1.55;
   padding-left: 14px;
   position: relative;
@@ -329,16 +344,14 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--dim);
 }
 .fx-evidence-tag {
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   background: var(--accent-bg);
   color: var(--accent);
   border-radius: 999px;
@@ -369,8 +382,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   padding-top: 3px;
 }
@@ -463,8 +475,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 18px;
 }
@@ -486,8 +497,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--text);
   margin-bottom: 6px;
   text-decoration: none;
@@ -554,8 +564,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--accent);
   margin-bottom: 8px;
 }
@@ -564,7 +573,7 @@
   color: #4b5563;
   font-style: italic;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
 }
 .fx-dblock p {
   font-family: var(--fx-sans);
@@ -602,8 +611,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 14px;
 }
@@ -626,8 +634,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text);
   margin: 12px 0 8px;
 }
@@ -691,8 +698,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 10px;
 }
@@ -742,8 +748,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: rgba(0,36,72,0.22);
   text-decoration: none;
   transition: color 0.2s;
@@ -812,7 +817,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--dim);
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   transition: color 0.2s;
 }
 .fx-float-lbl {
@@ -852,8 +857,7 @@
   font-size: var(--type-xs);
   font-style: normal;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
   margin-top: 10px;
 }
@@ -864,8 +868,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   color: var(--dim);
   border: 2px solid var(--border);
   border-radius: 999px;
@@ -936,8 +939,7 @@
   font-family: var(--fx-sans);
   font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--dim);
   opacity: 0.65;
 }
@@ -1047,7 +1049,7 @@
   .fx-sum-col            { border-right: none !important; border-bottom: 2px solid var(--border); }
   .fx-sum-col:last-child { border-bottom: none; }
   .fx-summary-meta       { flex-wrap: wrap; gap: 14px; }
-  .fx-smeta-item         { flex: 0 0 calc(50% - 7px); border-right: none !important; margin-right: 0 !important; }
+  .fx-smeta-item         { flex: 0 0 calc(50% - 7px); border-right: none !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
   .fx-decision           { grid-template-columns: 1fr; gap: 12px; }
   .fx-decision-num       { font-size: var(--type-lg); }
   .fx-outcome-item       { grid-template-columns: 40px 1fr; }

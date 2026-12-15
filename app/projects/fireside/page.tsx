@@ -166,8 +166,8 @@ function FiresidePrototype() {
     draw()
   }
 
-  function onDial(e: React.MouseEvent<SVGSVGElement>) {
-    const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect()
+  function onDial(e: React.MouseEvent<HTMLButtonElement>) {
+    const r = (e.currentTarget.querySelector('svg') as SVGSVGElement).getBoundingClientRect()
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2
     let deg = Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI
     if (deg < 0) deg += 360
@@ -194,12 +194,14 @@ function FiresidePrototype() {
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'clamp(16px, 3vw, 32px)', marginTop: 20 }}>
         {/* Wind dial */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <svg width={52} height={52} viewBox="0 0 52 52" onClick={onDial} style={{ cursor: 'pointer', flexShrink: 0 }}>
+          <button type="button" onClick={onDial} aria-label="Adjust wind direction" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', flexShrink: 0 }}>
+          <svg width={52} height={52} viewBox="0 0 52 52">
             <circle cx={26} cy={26} r={24} fill="none" stroke="var(--border)" strokeWidth={2} />
             <circle cx={26} cy={26} r={2.5} fill="var(--muted)" />
             <line x1={tx} y1={ty} x2={ax} y2={ay} stroke="var(--accent)" strokeWidth={2.5} strokeLinecap="round" />
             <circle cx={ax} cy={ay} r={3.5} fill="var(--accent)" />
           </svg>
+          </button>
           <div>
             <p style={{ fontFamily: 'var(--fx-sans)', fontSize: 'var(--type-xs)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.09em', color: 'var(--muted)', margin: '0 0 2px' }}>Wind direction</p>
             <p style={{ fontFamily: 'var(--fx-sans)', fontSize: 'var(--type-sm)', color: 'var(--text)', margin: 0 }}>{wind}° · click the dial</p>

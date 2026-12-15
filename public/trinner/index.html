@@ -46,11 +46,11 @@ nav.top .r a{display:inline-flex;align-items:center;min-height:var(--s-11);paddi
 .snd{position:absolute;right:var(--s-4);top:var(--s-4);border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--head);font:700 var(--fs-2) var(--font-body);border-radius:99px;padding:var(--s-2) var(--s-4);min-height:var(--s-11);cursor:pointer}
 .tcap{font-size:var(--fs-2);color:var(--text);font-weight:600;margin-top:var(--s-2)}
 .tcap a{display:inline-block;padding:var(--s-4) var(--s-1);margin:calc(-1*var(--s-4)) 0}
-.hero{padding:var(--s-5) 0 var(--gap)}
+.hero{padding:25px 0 var(--gap)}
 .badge{display:inline-block;margin-left:var(--s-3);font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--case);color:var(--case);border-radius:99px;padding:var(--s-1) var(--s-3);vertical-align:middle}
 .hero h1{font-size:clamp(26px,3.1vw,34px);margin:var(--s-4) 0;max-width:none}
 @media (min-width:761px){.hero h1{white-space:nowrap}}
-.hero .intro{font-size:clamp(18px,2vw,20px);max-width:58ch}
+.hero .intro{font-size:clamp(18px,2vw,20px)}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s-4) 0;margin:var(--s-8) 0 40px}
 .meta span{display:block;font-size:var(--fs-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .meta p{font-size:var(--fs-3);color:var(--head);font-weight:500}
@@ -339,17 +339,17 @@ main:focus{outline:none}
 <main id="main" tabindex="-1">
 <header class="hero">
   <div class="wrap">
-    <div class="trailer">
+    <a class="back" href="/#work" target="_parent" style="margin-top:0;margin-bottom:9px">← Back to work</a>
+    <div class="kick" style="margin-top:0;margin-bottom:16px">Founding design · Trinner<span class="badge">Live</span></div>
+    <h1 data-t-generate="text">Planning group road trips without losing the plan</h1>
+
+    <div class="trailer" style="margin-top:32px">
       <video id="trailer" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Concept trailer: a group plans a road trip together on a phone and a laptop">
         <source src="assets/trinner-trailer.mp4" type="video/mp4">
       </video>
       <button class="snd" id="snd" type="button" aria-pressed="false">Sound on</button>
     </div>
     <p class="tcap">Concept video. Try it: <a href="https://trinner.app/welcome">live website</a> · <a href="https://trinner.app/#/">live app</a></p>
-
-    <a class="back" href="/#work" target="_parent">← Back to work</a>
-    <div class="kick" style="margin-top:24px">Founding design · Trinner<span class="badge">Live</span></div>
-    <h1 data-t-generate="text">Planning group road trips without losing the plan</h1>
     <p class="intro">Trinner helps a group plan a US road trip: pick the stops, check the budget, find a stay, and lock the plan. I took it from the first conversations to handing screens to the developer.</p>
 
     <div class="meta">
