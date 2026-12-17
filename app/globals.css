@@ -1420,3 +1420,8 @@ a.site-status:hover .site-status-cta { text-decoration: underline; text-underlin
   .site-nav-right { gap: 4px; }
   .site-resume { padding: 12px 11px; }
 }
+
+/* Tools column in case study summaries: two by two, in the top row */
+.tools-col.tools-col { flex: 1.7; }
+.tools-col > span:last-child > span { display: grid !important; grid-template-columns: repeat(2, max-content); gap: 10px 16px !important; margin-top: 4px; }
+@media (max-width: 760px) { .tools-col.tools-col { flex: 0 0 100%; grid-column: 1 / -1; } }

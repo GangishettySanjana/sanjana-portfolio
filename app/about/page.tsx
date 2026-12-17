@@ -301,48 +301,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── 4 · OUTSIDE OF WORK ──────────────────────────────── */}
+      {/* ── 4 · EDUCATION & CREDENTIALS ──────────────────────── */}
       <section style={{ background: '#fff', padding: `clamp(48px, 6vw, 72px) 0 clamp(16px, 2vw, 32px)` }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
-          <motion.div {...fade} style={twoCol}>
-            <div style={leftCol}>
-              <Kicker>Outside of work</Kicker>
-              <h2 style={{ fontFamily: SANS, fontWeight: 700, fontSize: 'clamp(20px, 2vw, 26px)', color: INK, margin: 0, lineHeight: 1.2 }}>
-                What I do for fun.
-              </h2>
-            </div>
-            <div style={rightCol}>
-              <p style={{ fontSize: 'clamp(17px, 1.4vw, 19px)', color: INK, lineHeight: 1.7, margin: 0, fontWeight: 500 }}>
-                I love cooking — especially things that take longer than they should and are entirely worth it. I travel whenever I get the chance, watch shows with unreasonable commitment, and think some of my best ideas have come on long flights or over a really good meal.
-              </p>
-              <a href="https://open.spotify.com/episode/7I5EGVw51a9Y68yW5Aqv7z" target="_blank" rel="noopener noreferrer" style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 20, minHeight: 44,
-                padding: '10px 20px', borderRadius: 999, border: '1.5px solid rgba(0,0,0,0.25)', color: INK,
-                fontFamily: SANS, fontSize: 14, fontWeight: 700, textDecoration: 'none',
-              }}>🎙️ I was recently on a podcast. Listen on Spotify ↗</a>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* photo strip */}
-        <motion.div {...fade} style={{ position: 'relative', zIndex: 1, width: '100vw', overflow: 'hidden', margin: 'clamp(36px, 4vw, 52px) 0 0 calc(50% - 50vw)' }}>
-          <div className="about-photostrip" style={{ display: 'flex', gap: 12, width: 'max-content' }}>
-            {[...Array(2)].map((_, rep) => (
-              <div key={rep} style={{ display: 'flex', gap: 12, flexShrink: 0 }} aria-hidden={rep === 1}>
-                {photos.map((photo, i) => (
-                  <div key={i} style={{ flexShrink: 0, width: photo.width, height: 280, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo.src} alt={photo.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ── 5 · EDUCATION & CREDENTIALS ──────────────────────── */}
-      <section style={{ background: '#fff', padding: `clamp(48px, 6vw, 72px) 0 clamp(64px, 8vw, 96px)` }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
           <div style={twoCol}>
 
@@ -391,6 +351,46 @@ export default function AboutPage() {
 
           </div>
         </div>
+      </section>
+
+      {/* ── 5 · OUTSIDE OF WORK ──────────────────────────────── */}
+      <section style={{ background: '#fff', padding: `clamp(48px, 6vw, 72px) 0 clamp(64px, 8vw, 96px)` }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: `0 ${PAD_X}` }}>
+          <motion.div {...fade} style={twoCol}>
+            <div style={leftCol}>
+              <Kicker>Outside of work</Kicker>
+              <h2 style={{ fontFamily: SANS, fontWeight: 700, fontSize: 'clamp(20px, 2vw, 26px)', color: INK, margin: 0, lineHeight: 1.2 }}>
+                What I do for fun.
+              </h2>
+            </div>
+            <div style={rightCol}>
+              <p style={{ fontSize: 'clamp(17px, 1.4vw, 19px)', color: INK, lineHeight: 1.7, margin: 0, fontWeight: 500 }}>
+                I love cooking — especially things that take longer than they should and are entirely worth it. I travel whenever I get the chance, watch shows with unreasonable commitment, and think some of my best ideas have come on long flights or over a really good meal.
+              </p>
+              <a href="https://open.spotify.com/episode/7I5EGVw51a9Y68yW5Aqv7z" target="_blank" rel="noopener noreferrer" style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 20, minHeight: 44,
+                padding: '10px 20px', borderRadius: 999, border: '1.5px solid rgba(0,0,0,0.25)', color: INK,
+                fontFamily: SANS, fontSize: 14, fontWeight: 700, textDecoration: 'none',
+              }}>🎙️ I was recently on a podcast. Listen on Spotify ↗</a>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* photo strip */}
+        <motion.div {...fade} style={{ position: 'relative', zIndex: 1, width: '100vw', overflow: 'hidden', margin: 'clamp(36px, 4vw, 52px) 0 0 calc(50% - 50vw)' }}>
+          <div className="about-photostrip" style={{ display: 'flex', gap: 12, width: 'max-content' }}>
+            {[...Array(2)].map((_, rep) => (
+              <div key={rep} style={{ display: 'flex', gap: 12, flexShrink: 0 }} aria-hidden={rep === 1}>
+                {photos.map((photo, i) => (
+                  <div key={i} style={{ flexShrink: 0, width: photo.width, height: 280, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo.src} alt={photo.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       {peek && typeof window !== 'undefined' && (

@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RiskExplorer from './RiskExplorer'
-import NextProject from '@/components/NextProject'
+import OtherProjects from '@/components/OtherProjects'
+import ToolsUsed from '@/components/ToolsUsed'
 import './meridian.css'
 import '@/app/projects/_case/case-kit.css'
 
@@ -404,6 +405,10 @@ export default function MeridianPage() {
               <div className="mx-smeta-item">
                 <span className="mx-smeta-k">Year</span>
                 <span className="mx-smeta-v">2026</span>
+              </div>
+              <div className="mx-smeta-item tools-col">
+                <span className="mx-smeta-k">Tools I work with</span>
+                <span className="mx-smeta-v"><ToolsUsed /></span>
               </div>
             </div>
             <div className="mx-summary-cols">
@@ -934,12 +939,7 @@ export default function MeridianPage() {
         </div>
       </section>
 
-      <div className="cs-nav-wrap">
-        <div className="cs-next-bar">
-          <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
-          <a href="/projects/fireside" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → A Wildfire Exhibit Anyone Could Use</a>
-        </div>
-      </div>
+      <OtherProjects current="meridian" />
 
 
     </div>

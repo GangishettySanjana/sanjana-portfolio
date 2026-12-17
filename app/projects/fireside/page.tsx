@@ -11,7 +11,8 @@ import {
   CaseSpecStrip,
   CaseQuote,
 } from '@/components/case/CaseKit'
-import NextProject from '@/components/NextProject'
+import OtherProjects from '@/components/OtherProjects'
+import ToolsUsed from '@/components/ToolsUsed'
 import './fireside.css'
 import '@/app/projects/_case/case-kit.css'
 import '@/app/projects/_case/buildnative.css'
@@ -356,9 +357,9 @@ export default function FiresidePage() {
                     <span className="fx-smeta-k">Duration</span>
                     <span className="fx-smeta-v">5 months</span>
                   </div>
-                  <div className="fx-smeta-item">
-                    <span className="fx-smeta-k">Tools</span>
-                    <span className="fx-smeta-v">Figma · Framer · Procreate</span>
+                  <div className="fx-smeta-item tools-col">
+                    <span className="fx-smeta-k">Tools I work with</span>
+                    <span className="fx-smeta-v"><ToolsUsed tools={['Figma', 'Framer', 'Procreate']} /></span>
                   </div>
                 </div>
                 <div className="fx-summary-cols">
@@ -785,12 +786,7 @@ export default function FiresidePage() {
           </div>
         </section>
 
-        <div className="cs-nav-wrap">
-          <div className="cs-next-bar">
-            <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
-            <a href="/projects/flairx" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → Redesigning the Recruiter Workflow</a>
-          </div>
-        </div>
+        <OtherProjects current="fireside" />
 
 
       </div>

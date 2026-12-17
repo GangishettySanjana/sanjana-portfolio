@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import TyperHero from '@/components/TyperHero'
 import ResumeModal from '@/components/ResumeModal'
+import ToolsUsed from '@/components/ToolsUsed'
 import { Clock01Icon, RocketIcon, Award01Icon } from 'hugeicons-react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Linkedin01FreeIcons, Menu01FreeIcons, Cancel01FreeIcons } from '@hugeicons/core-free-icons'
@@ -221,7 +222,11 @@ export default function HomePage() {
             <span className="pill">Product Designer · 0 to 1 Designer</span>
             <TyperHero />
             <p className="hero-bio">I help product teams turn open-ended problems into clear direction, by understanding what users actually need and connecting that to real business outcomes. I bring business, design, and code to every decision.</p>
-            <div className="hero-highlights">
+            <div className="hero-highlights" style={{ flexWrap: 'wrap', justifyContent: 'center', marginTop: 20 }}>
+              <span className="hero-hl-label">Tools I work with</span>
+              <ToolsUsed tools={['Claude', 'Figma', 'Cursor', 'GitHub', 'VS Code']} />
+            </div>
+            <div className="hero-highlights" style={{ marginTop: 20 }}>
               <span className="hero-hl-label">Highlights</span>
               {highlights[hlIdx].href ? (
                 <Link href={highlights[hlIdx].href!} className={`hero-hl-track hero-hl-link${hlVisible ? ' hl-in' : ' hl-out'}`}>
@@ -238,7 +243,7 @@ export default function HomePage() {
             <div className="divider" />
             <div className="prev">
               <span className="lbl">Previously in</span>
-              <span className="p">Fintech</span><span className="p">AI</span><span className="p">SaaS</span>
+              <span className="p">Fintech</span><span className="p">AI workflows</span><span className="p">SaaS</span>
             </div>
           </div>
         </div>
@@ -263,7 +268,7 @@ export default function HomePage() {
               </div>
               <div className="pc-body">
                 <div className="pc-details-inner">
-                  <div className="pc-eye pc-eye-fx">Product Design · FlairX AI</div>
+                  <div className="pc-eye pc-eye-fx">Product Design · FlairX AI · 2025</div>
                   <div className="pc-title">Redesigning the Recruiter Workflow</div>
                   <div className="pc-desc">AI-powered résumé screening that cuts processing time and removes guesswork from the shortlist.</div>
                   <div className="pc-bullets">
@@ -319,7 +324,7 @@ export default function HomePage() {
               </div>
               <div className="pc-body">
                 <div className="pc-details-inner">
-                  <div className="pc-eye pc-eye-md">Simplified Management · Private Wealth</div>
+                  <div className="pc-eye pc-eye-md">Simplified Management · Private Wealth · 2026</div>
                   <div className="pc-title">A Risk Console for Wealth Advisors</div>
                   <div className="pc-desc">Surfaces over-exposed clients in seconds, replacing a 40-minute manual spreadsheet review.</div>
                   <div className="pc-bullets">

@@ -242,7 +242,6 @@ main:focus{outline:none}
 .prob-vis{margin-top:var(--s-10)}
 .prob-vis .pd-flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;gap:0}
 .prob-vis .pd-panel{background:#ffffff;border:1px solid rgba(61,75,107,.18);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.prob-vis .pd-panel.solve{border-color:rgba(204,58,37,.30);box-shadow:0 0 0 1px rgba(204,58,37,.10),0 16px 48px rgba(204,58,37,.07)}
 .prob-vis .pd-head{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .prob-vis .pd-state{font-family:var(--font-head);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .prob-vis .pd-panel.solve .pd-state{color:var(--case)}
@@ -260,6 +259,21 @@ main:focus{outline:none}
   .prob-vis .pd-arr{flex-direction:row;padding-top:0;padding:8px 0}
   .prob-vis .pd-arr svg{transform:rotate(90deg)}
 }
+
+@media(min-width:761px){.meta:has(.tools){grid-template-columns:repeat(5,auto);justify-content:space-between;column-gap:24px}}
+@media(max-width:760px){.meta div:has(.tools){grid-column:1/-1}}
+.meta p.tools{display:grid!important;grid-template-columns:repeat(2,max-content);gap:10px 16px!important}
+.meta p .tools-item{font:inherit;text-transform:none;letter-spacing:0;color:inherit}
+/* ── Other projects ── */
+.others{display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto 24px}
+.others h2{font-size:22px;margin-bottom:8px}
+.others a{display:flex;align-items:center;gap:16px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--head)}
+.others img,.others i{width:112px;height:76px;flex-shrink:0;border-radius:10px;object-fit:cover}
+.others i{display:flex;align-items:center;justify-content:center;background:var(--alt);font:700 12px var(--font-body);text-align:center}
+.others span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.others small{font-size:12px;font-weight:600;color:var(--muted)}
+.others b{font-size:16px;line-height:1.3}
+.others em{font-style:normal;font-size:13px;font-weight:600}
 
 /* ── Traveling border glow ── */
 @property --glow-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -367,6 +381,7 @@ main:focus{outline:none}
       <div><span>Team</span><p>Trinner, 2-person founding team</p></div>
       <div><span>Year</span><p>2026</p></div>
       <div><span>Status</span><p>Currently live</p></div>
+      <div><span>Tools I work with</span><p class="tools" style="display:flex;flex-wrap:wrap;gap:8px 16px"><span class="tools-item" style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><img src="/tools/claude.png" alt="" width="22" height="22">Claude</span><span class="tools-item" style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><img src="/tools/figma.png" alt="" width="22" height="22">Figma</span><span class="tools-item" style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><img src="/tools/cursor.png" alt="" width="22" height="22">Cursor</span><span class="tools-item" style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><img src="/tools/github.svg" alt="" width="22" height="22">GitHub</span></p></div>
     </div>
 
     <div class="statstrip" aria-label="Project at a glance">
@@ -1153,7 +1168,7 @@ main:focus{outline:none}
       <figure class="fig"><div class="frame"><img src="assets/ds-08.jpg" alt="Design system conditions page"></div><figcaption>Design system: conditions</figcaption></figure>
       <figure class="fig"><div class="frame"><img src="assets/ds-11.jpg" alt="Design system: 17 components"></div><figcaption>Design system: 17 components</figcaption></figure>
     </div>
-    <div class="glow-ring" style="margin-top:var(--s-8);border:1.5px solid var(--case);border-radius:12px;padding:var(--s-4) var(--s-5);background:#fff;display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap">
+    <div class="glow-ring" style="margin-top:var(--s-8);border:1px solid var(--line);border-radius:16px;padding:var(--s-5);background:#fff;display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap">
       <div style="flex:1;min-width:200px">
         <p style="font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--case);text-transform:uppercase;margin-bottom:4px">Skill built alongside this</p>
         <p style="font-size:var(--fs-4);font-weight:600;color:var(--head);margin-bottom:4px">design-system-keeper</p>
@@ -1333,7 +1348,15 @@ main:focus{outline:none}
 </main>
 
 
-<footer class="wrap"><div class="end"><a href="/#work" target="_parent">← Back to work</a><a href="/projects/flairx" target="_parent">Next project → Redesigning the Recruiter Workflow</a></div></footer>
+<footer class="wrap">
+  <nav class="others" aria-label="Other projects">
+    <h2>Other projects</h2>
+    <a href="/projects/flairx" target="_parent"><img src="/flairx/Screenshot%202025-12-08%20at%2011.07.15%20AM%201.jpg" alt="" loading="lazy"><span><small>FlairX AI · 2025</small><b>Redesigning the Recruiter Workflow</b><em>View case study →</em></span></a>
+    <a href="/projects/meridian" target="_parent"><i>40 min → 30 sec</i><span><small>Private Wealth · 2026</small><b>A Risk Console for Wealth Advisors</b><em>View case study →</em></span></a>
+    <a href="/projects/fireside" target="_parent"><img src="/projects/fireside/exhibit-in-use.png" alt="" loading="lazy"><span><small>CU Boulder · 2024</small><b>A Wildfire Exhibit Anyone Could Use</b><em>View case study →</em></span></a>
+  </nav>
+  <div class="end"><a href="/#work" target="_parent">← Back to work</a></div>
+</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image" tabindex="-1"><img alt=""></div>
 <script>

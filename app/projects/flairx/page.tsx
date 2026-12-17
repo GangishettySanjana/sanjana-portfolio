@@ -12,7 +12,8 @@ import {
   CaseSpecStrip,
   CaseQuote,
 } from '@/components/case/CaseKit'
-import NextProject from '@/components/NextProject'
+import OtherProjects from '@/components/OtherProjects'
+import ToolsUsed from '@/components/ToolsUsed'
 import './flairx.css'
 import '@/app/projects/_case/case-kit.css'
 import '@/app/projects/_case/buildnative.css'
@@ -547,6 +548,10 @@ export default function FlairXPage() {
                 <div className="fx-smeta-item">
                   <span className="fx-smeta-k">Duration</span>
                   <span className="fx-smeta-v">Apr – Dec 2025</span>
+                </div>
+                <div className="fx-smeta-item tools-col">
+                  <span className="fx-smeta-k">Tools I work with</span>
+                  <span className="fx-smeta-v"><ToolsUsed /></span>
                 </div>
               </div>
               <div className="fx-summary-cols">
@@ -1170,12 +1175,7 @@ export default function FlairXPage() {
         </section>
 
         {/* ── NEXT PROJECT ──────────────────────────────────── */}
-        <div className="cs-nav-wrap">
-          <div className="cs-next-bar">
-            <a href="/#work" onClick={() => sessionStorage.setItem('skipIntro', '1')}>← Back to work</a>
-            <a href="/projects/meridian" onClick={() => sessionStorage.setItem('skipIntro', '1')}>Next project → A Risk Console for Wealth Advisors</a>
-          </div>
-        </div>
+        <OtherProjects current="flairx" />
 
 
       </div>
