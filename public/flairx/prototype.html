@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FlairX upload prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#002447;--blue:#1c3f6e;--link:#0b6fe0;--teal:#2aa3a8;--line:#c9ccd3;--red:#b31217;--amber:#b35c00;--green:#2e8b3d;--muted:#5b6470}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--blue);background:#fff;font-size:12.5px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #e6e8ec;position:sticky;top:0;z-index:5}
+.switch{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.switch b{font-size:12.5px;font-weight:500}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{padding:4px 14px;border-radius:999px;font-weight:500;font-size:12px}
+.seg button.on{background:var(--navy);color:#fff}
+.hint{color:var(--muted);font-size:12px}
+.restart{text-decoration:underline;font-size:12px}
+.app{width:calc(100% - 32px);max-width:960px;margin:16px auto;background:#fff;border:1px solid #d9dde5;border-radius:14px;overflow:hidden}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 22px}
+.logo{font:700 18px Georgia,serif}
+.avatar{width:28px;height:28px;border-radius:50%;background:#6fb9be;display:grid;place-items:center;font-size:13px;font-weight:600}
+.body{padding:22px 5% 22px}
+.steps{display:flex;justify-content:space-between;max-width:500px;margin:0 auto 22px;position:relative}
+.steps:before{content:"";position:absolute;left:40px;right:40px;top:12px;height:1px;background:var(--blue)}
+.step{width:80px;text-align:center;font-size:10.5px;line-height:1.25;position:relative}
+.dot{width:24px;height:24px;font-size:11px;border-radius:50%;margin:0 auto 6px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.dot.open{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+h1{font-size:20px;font-weight:600}
+.sub{margin:2px 0 14px;font-size:12.5px}
+.card{border:1px solid #e0e3ea;border-radius:12px;padding:18px}
+.drop{width:100%;border:1.5px dashed #9fd0d3;border-radius:10px;padding:22px 16px;text-align:center;display:block;cursor:pointer;transition:background .15s}
+.drop:hover,.drop.over{background:#eff9fa}
+.drop .ic{color:var(--teal);margin-bottom:4px;display:block}
+.drop .ic svg{width:28px;height:34px}
+.drop b{display:block;font-weight:500;font-size:13px}
+.drop u{color:var(--link)}
+.drop small{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.csv{margin-top:10px;font-weight:500}
+.btn{border:1px solid var(--navy);border-radius:999px;padding:6px 18px;color:var(--navy);background:#fff;font-weight:500}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:disabled{background:#c4e3e5;border-color:#c4e3e5;cursor:default}
+.btn.sm{padding:4px 12px;font-size:12px}
+.link{text-decoration:underline;font-weight:400}
+.foot{margin-top:22px}
+.files h4{font-size:12.5px;margin:14px 0 2px;color:#222}
+.file{display:flex;align-items:center;gap:10px;border-bottom:1px solid #dfe2e7;padding:5px 2px;color:#222;font-size:12px}
+.ext{background:#dcdde1;border-radius:3px;font-size:9px;font-weight:600;width:34px;text-align:center;padding:5px 0}
+.file .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.file .err{display:block;color:var(--red);font-size:11px}
+.spin{width:14px;height:14px;border:2px solid #cdd6e3;border-top-color:var(--navy);border-radius:50%;animation:r .7s linear infinite;display:inline-block}
+@keyframes r{to{transform:rotate(360deg)}}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.icon{display:inline-grid;place-items:center;vertical-align:middle;padding:3px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;color:#222;font-size:11.5px}
+th,td{border:1px solid var(--line);padding:0 6px;height:32px;text-align:left;white-space:nowrap}
+tr:first-child th{border-top:0}tr:last-child td{border-bottom:0}th:first-child,td:first-child{border-left:0;text-align:center}th:last-child,td:last-child{border-right:0;text-align:center}
+tr.new td{animation:flash 2.4s ease-out}
+@keyframes flash{0%,50%{background:#d9f0f1}100%{background:transparent}}
+td.miss{border:1.5px solid var(--red);padding:0}
+td.miss button{color:var(--red);width:100%;height:30px;padding:0 7px;text-align:left;display:flex;gap:6px;align-items:center}
+td input,td select{width:100%;min-width:90px;border:1.5px solid var(--link);border-radius:4px;padding:4px 6px}
+.form{max-width:390px;margin:0 auto;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.form h3{background:#f4f5f7;padding:9px 18px;font-size:13px}
+.form .in{padding:14px 18px}
+.f{margin-bottom:9px}
+.f label{display:block;font-weight:500;font-size:11px;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:#222;background:#fff}
+.f.filled input,.f.filled select{animation:fill 1.6s ease-out}
+@keyframes fill{0%,40%{background:#d9f0f1;border-color:var(--teal)}}
+.f.err input,.f.err select{border-color:var(--red)}
+.f .msg{color:var(--red);font-size:11px}
+.ai{font-size:11px;background:#eff9fa;border-radius:6px;padding:8px 10px;margin-bottom:12px}
+.center{text-align:center;padding:36px 12px}
+.center .spin{width:34px;height:34px;border-width:4px;margin-bottom:12px}
+.bar{height:8px;background:#e9ebee;border-radius:99px;max-width:340px;margin:14px auto;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .35s}
+.veil{position:fixed;inset:0;background:rgba(30,42,62,.22);backdrop-filter:blur(2px);display:grid;place-items:center;padding:20px;z-index:10;animation:fade .2s ease-out}
+.modal{background:#fff;border:1px solid #e7e9ee;border-radius:14px;box-shadow:0 12px 36px rgba(20,35,60,.14);max-width:320px;width:100%;padding:18px 18px 14px;text-align:center;color:var(--muted);animation:rise .22s ease-out}
+.modal svg{width:17px;height:16px;box-sizing:content-box;padding:8px;border-radius:50%;background:#fbeeee;color:#c4565a}
+.modal.warn svg{background:#fdf4e7;color:#c0843a}
+.modal h2{font-size:12.5px;font-weight:600;color:#2b3442;margin:10px 0 4px;line-height:1.4}
+.modal p{margin-bottom:6px;font-size:10.5px}
+.modal .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.modal .btn{font-size:10.5px;padding:5px 12px;border-color:#d5d9e1}
+.modal .btn.primary{border-color:var(--navy)}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;z-index:20;white-space:nowrap}
+@media(max-width:640px){.app{width:100%;margin:0;border-radius:0;border-width:1px 0}.body{padding:22px 16px}h1{font-size:18px}.card{padding:14px}.step{width:70px;font-size:10px}.steps:before{left:30px;right:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tools">
+  <span class="hint" id="hint"></span>
+  <button class="restart" data-a="restart">Start over</button>
+  <div class="switch"><b id="switch-label">Check the flow depending on the switches</b><div class="seg" id="seg" role="group" aria-labelledby="switch-label"><button data-a="mode" data-v="single">Single upload</button><button data-a="mode" data-v="bulk">Bulk upload</button></div></div>
+</div>
+<div class="app">
+  <div class="top"><span class="logo">FlairX</span><span class="avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.7-4.6 4.2-7 8.500-7s7.800 2.400 8.500 7Z"/></svg></span></div>
+  <div class="body" id="view"></div>
+</div>
+<div id="layer"></div>
+<div id="toast" role="status"></div>
+
+<script>
+// Everything here is invented sample data. No file is ever read or uploaded.
+const P = (name,email,phone,company,exp,tz) => ({name,email,phone,company,exp,tz});
+const POOL = [
+  P('Maya Iyer','maya.iyer@example.com','+1 555-014-3496','Northwind Labs','11y 0m','EST'),
+  P('Theo Marsh','theo.marsh@example.com','+1 555-014-3497','Globex','7y 6m','PST'),
+  P('Lina Ortega','lina.ortega@example.com','+1 555-014-3498','Initech','9y 2m','CST'),
+  P('Ravi Menon','ravi.menon@example.com','+1 555-014-3504','Umbrella Co','5y 3m','IST'),
+  P('Nora Quinn','nora.quinn@example.com','+1 555-014-3505','Hooli','12y 0m','GMT'),
+  P('Sam Okafor','sam.okafor@example.com','+1 555-014-3506','Stark Works','4y 8m','CET')
+];
+const FILES = [
+  'ava_chen_resume.pdf','ben_hart_resume.docx','carla_diaz_cv.pdf','dev_patel_resume.doc','elena_rossi_cv.pdf',
+  'farid_khan_resume.pdf','grace_lee_resume.docx','theo_marsh_resume.pdf'
+];
+const FAILED = [
+  ['hugo_blanc_portfolio.pages','File not supported. Acceptable format: PDF, DOC, or DOCX'],
+  ['ivy_novak_resume.pdf','Failed to Upload'],
+  ['jon_bell_resume.docx','File size exceeds 2MB.']
+];
+const PARSED = [
+  P('Ava Chen','ava.chen@example.com','+1 555-018-2201','Vandelay','6y 0m',''),
+  P('Ben Hart','ben.hart@example.com','','','8y 6m','PST'),
+  P('Carla Diaz','carla.diaz@example.com','+1 555-018-2203','Wonka Digital','10y 0m','EST'),
+  P('Dev Patel','','+1 555-018-2204','Acme Health','3y 3m','IST'),
+  P('Elena Rossi','elena.rossi@example.com','+1 555-018-2205','Soylent','','CET'),
+  P('Farid Khan','farid.khan@example.com','+1 555-018-2206','Cyberdyne','14y 3m','GMT'),
+  P('Grace Lee','grace.lee@example.com','+1 555-018-2207','Pied Piper','5y 0m','CST'),
+  P('Theo Marsh','theo.marsh@example.com','+1 555-014-3497','Globex','7y 6m','PST')
+];
+const SAMPLES = {
+  fresh: P('Priya Raman','priya.raman@example.com','+1 555-018-7781','Northwind Labs','6y 4m',''),
+  dupe:  P('Theo Marsh','theo.marsh@example.com','+1 555-014-3497','Globex','7y 6m','PST')
+};
+const ZONES = ['EST','CST','PST','GMT','CET','IST'];
+const COLS = [['name','Name'],['email','Email'],['phone','Phone'],['company','Recent Company'],['exp','Experience'],['tz','Availability']];
+const NEED = ['name','email','phone','company','exp','tz'];
+const LABEL = {name:'Name',email:'Email',phone:'Phone',company:'Company',exp:'Experience',tz:'Time Zone'};
+
+let S, timers = [];
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const later = (fn,ms) => timers.push(setTimeout(fn,ms));
+const stop = () => { timers.forEach(clearTimeout); timers = []; };
+
+function reset(mode){
+  stop();
+  S = {mode: mode || 'single', screen:'home', pool: POOL.map(p=>({...p})), added:0,
+       form:null, shown:0, errors:{}, files:[], rows:[], edit:null, parsed:0, fresh:new Set()};
+  close(); render();
+}
+
+const svg = {
+  file:'<svg width="38" height="46" viewBox="0 0 38 46" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2h20l12 12v26a4 4 0 0 1-4 4H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#d5ecee"/><path d="M19 20v14M12 27h14"/></svg>',
+  alert:'<svg width="56" height="50" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 20h20L12 2Z"/><path d="M12 9v5M12 17v.1"/></svg>',
+  warn:'<svg width="14" height="13" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 20h20L12 2Z"/><path d="M12 9v5M12 17v.1"/></svg>',
+  trash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  pen:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 20 4-1L19 8l-3-3L5 16l-1 4Z"/></svg>',
+  doc:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>'
+};
+
+function steps(done){
+  return '<div class="steps">'+['Start','Interview Standards','Candidate Details','Finish'].map((t,i)=>
+    `<div class="step"><div class="dot ${i<done?'':'open'}">${i<done?'✓':'⚑'}</div>${t}</div>`).join('')+'</div>';
+}
+const head = () => '<h1>Upload your Talent Pool</h1><p class="sub">Upload your file(s) first; we’ll parse and fill in the details for you automatically.</p>';
+const dropzone = () => `<button class="drop" data-a="pick" id="drop"><span class="ic">${svg.file}</span><b><u>Select</u> or drag and drop one or more resumes</b><small>Supported file types: PDF, DOC, DOCX (Max 2MB each)</small></button>`;
+const foot = submit => `<div class="row foot"><button class="btn" data-a="back">Back</button><div class="row"><button class="link" data-a="skip">Skip and Post Jobs</button><button class="btn primary" data-a="submit" ${submit?'':'disabled'}>Submit</button></div></div>`;
+
+function cell(r,i,key,review){
+  const k = `${i}:${key}`;
+  if (S.edit && (S.edit===k || S.edit===`${i}:*`)) {
+    if (key==='tz') return `<td><select data-i="${i}" data-k="tz" aria-label="Time Zone"><option value="">Select</option>${ZONES.map(z=>`<option ${r.tz===z?'selected':''}>${z}</option>`).join('')}</select></td>`;
+    return `<td><input data-i="${i}" data-k="${key}" value="${esc(r[key])}" aria-label="${LABEL[key]}" placeholder="${LABEL[key]}"></td>`;
+  }
+  if (review && !r[key]) return `<td class="miss"><button data-a="fix" data-v="${k}" title="Add ${LABEL[key]}">${svg.warn} ${LABEL[key]}</button></td>`;
+  return `<td>${esc(r[key]||'-')}</td>`;
+}
+function table(rows,review){
+  return `<div class="scroll"><table><tr><th>Resume</th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}<th>Edit</th></tr>${rows.map((r,i)=>
+    `<tr class="${S.fresh.has(r.email)?'new':''}"><td><button class="icon" data-a="resume" data-v="${esc(r.name)}" aria-label="Open resume">${svg.doc}</button></td>${COLS.map(c=>cell(r,i,c[0],review)).join('')}<td><button class="icon" data-a="edit" data-v="${i}" aria-label="${S.edit===`${i}:*`?'Save':'Edit'} ${esc(r.name)}">${S.edit===`${i}:*`?'✓':svg.pen}</button> <button class="icon bad" data-a="del" data-v="${i}" aria-label="Delete ${esc(r.name)}">${svg.trash}</button></td></tr>`).join('')}</table></div>`;
+}
+
+const field = (k,label,optional) => {
+  const on = S.shown > NEED.indexOf(k), val = on ? S.form[k] : '', err = S.errors[k];
+  const inner = k==='tz'
+    ? `<select data-f="tz" id="f-tz"><option value="">Select a time zone</option>${ZONES.map(z=>`<option ${val===z?'selected':''}>${z}</option>`).join('')}</select>`
+    : `<input data-f="${k}" id="f-${k}" value="${esc(val)}" placeholder="Enter ${label}">`;
+  return `<div class="f ${err?'err':''} ${S.shown===NEED.indexOf(k)+1&&val?'filled':''}"><label for="f-${k}">${label}${optional?' <span style="font-weight:400">(optional)</span>':''}</label>${inner}${err?`<span class="msg">${err}</span>`:''}</div>`;
+};
+
+const VIEWS = {
+  home: () => head()+dropzone()+`<div class="row csv"><span>Need to upload CSV?</span><span class="row"><button class="link" data-a="format">Download Format</button><button class="btn sm" data-a="csv">Upload CSV</button></span></div>`+foot(false),
+
+  reading: () => head()+`<div class="card center"><span class="spin"></span><p><b>Reading the resume…</b></p><p>Filling in the details for you.</p></div>`+foot(false),
+
+  form: () => head()+`<div class="form"><h3>Add Candidate</h3><div class="in">
+    <div class="f"><label>Resume</label><u style="color:var(--link)">${esc(S.form.file)}</u></div>
+    <div class="ai">Filled from the resume. Check it and add anything missing.</div>
+    ${field('name','Candidate Full Name')}${field('email','Candidate Email Id')}${field('phone','Candidate Phone Number')}${field('tz','Time Zone')}${field('company','Recent Company',true)}${field('exp','Experience')}
+    <div class="row" style="margin-top:16px"><button class="link" data-a="clear">Clear All</button><span class="row"><button class="btn sm" data-a="back">Cancel</button><button class="btn sm primary" data-a="add" ${S.shown<NEED.length?'disabled':''}>Add</button></span></div>
+    </div></div>`+foot(false),
+
+  uploading: () => {
+    const group = state => S.files.filter(f=>f.state===state);
+    const row = f => `<div class="file"><span class="ext">${esc(f.name.split('.').pop().toUpperCase().slice(0,4))}</span><span class="n">${esc(f.name)}${f.state==='fail'?`<span class="err">${f.err}</span>`:''}</span>${f.state==='up'?'<span class="spin" aria-label="Uploading"></span>':f.state==='fail'?'<span class="bad" aria-label="Failed">ⓘ</span>':'<span class="ok" aria-label="Uploaded">✓</span>'}<button class="icon" data-a="rmfile" data-v="${esc(f.name)}" aria-label="Remove ${esc(f.name)}">${svg.trash}</button></div>`;
+    const up=group('up'), bad=group('fail'), ok=group('ok');
+    return head()+`<div class="card files">${dropzone()}
+      ${up.length?`<div class="row"><h4>Uploading (${up.length})</h4><button class="link" data-a="cancelup">Cancel Uploads</button></div>${up.map(row).join('')}`:''}
+      ${bad.length?`<h4>Failed Uploads (${bad.length})</h4>${bad.map(row).join('')}`:''}
+      ${ok.length?`<h4>Successfully Uploaded (${ok.length})</h4>${ok.map(row).join('')}`:''}
+      <div class="row" style="margin-top:22px"><button class="btn" data-a="back">Cancel</button><button class="btn primary" data-a="parse" ${ok.length?'':'disabled'}>Parse Resumes</button></div></div>`+foot(false);
+  },
+
+  parsing: () => head()+`<div class="card center"><span class="spin"></span><p><b>Parsing resume ${Math.min(S.parsed+1,S.rows.length)} of ${S.rows.length}</b></p><div class="bar"><i style="width:${S.parsed/S.rows.length*100}%"></i></div></div>`+foot(false),
+
+  review: () => {
+    const n = S.rows.filter(missing).length;
+    return head()+`<div class="card"><p style="color:#222"><b>Please review, edit, and fill in any missing candidate details</b></p>
+      <p class="${n?'bad':'ok'}" style="margin-bottom:14px">${n?`${n} candidate${n>1?'s':''} with missing details`:'All details are complete'}</p>${table(S.rows,true)}
+      <div class="row" style="margin-top:20px"><button class="btn" data-a="back">Cancel</button><button class="btn primary" data-a="confirm">Confirm</button></div></div>`+foot(false);
+  },
+
+  list: () => head()+`<div class="row" style="margin-bottom:10px"><b>Candidate List (${S.pool.length})</b><button class="btn sm" data-a="more">Add Candidates</button></div>${table(S.pool,false)}`+foot(true),
+
+  done: () => `<div class="center"><h1>Job posted</h1><p class="sub">${S.added?`${S.added} new candidate${S.added>1?'s':''} added to your pipeline.`:'You can add candidates later from the job dashboard.'}</p><button class="btn primary" data-a="restart">Try it again</button></div>`
+};
+
+function render(){
+  const view = $('#view');
+  view.innerHTML = steps(S.screen==='done'?4:3) + VIEWS[S.screen]();
+  document.querySelectorAll('#seg button').forEach(b=>{ const on=b.dataset.v===S.mode; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  const hints = {
+    home: S.mode==='single' ? 'Click Select to upload a sample resume.' : 'Click Select to drop in a batch of 11 sample resumes.',
+    form: 'Fill in what is missing, then press Add.',
+    uploading: 'Try Parse Resumes before every file has finished.',
+    review: 'Click any red cell to fill it in, or press Confirm to see what happens.',
+    list: 'Press Submit to post the job.'
+  };
+  $('#hint').textContent = hints[S.screen] || 'Sample data only. Nothing is uploaded.';
+  if (S.edit && !S.edit.endsWith('*')) view.querySelector('td input, td select')?.focus({preventScroll:true});
+}
+const go = s => { S.screen = s; S.edit = null; render(); window.scrollTo(0,0); };
+
+function modal({title,text,warn,extra,buttons}){
+  const layer = $('#layer');
+  layer.innerHTML = `<div class="veil"><div class="modal ${warn?'warn':''}" role="alertdialog" aria-modal="true" aria-label="${esc(title)}">${svg.alert}<h2>${title}</h2>${extra||''}<p>${text}</p><div class="acts">${buttons.map((b,i)=>`<button class="btn ${b[2]?'primary':''}" data-m="${i}">${b[0]}</button>`).join('')}</div></div></div>`;
+  layer.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{ const b=buttons[el.dataset.m]; close(); b[1] && b[1](); });
+  layer.querySelector('.btn.primary')?.focus({preventScroll:true});
+}
+function close(){ $('#layer').innerHTML=''; }
+let toastT;
+function toast(msg){ $('#toast').innerHTML=`<div class="toast">${esc(msg)}</div>`; clearTimeout(toastT); toastT=setTimeout(()=>$('#toast').innerHTML='',2600); }
+
+const missing = r => NEED.some(k=>!r[k]);
+const exists = r => r.email && S.pool.some(p=>p.email.toLowerCase()===r.email.toLowerCase());
+const unsaved = () => ['reading','form','uploading','parsing','review'].includes(S.screen);
+function leave(then){
+  if (!unsaved()) return then();
+  modal({warn:true,title:'You have unsaved files',text:'Are you sure you want to leave without saving your uploaded candidates?',
+    buttons:[['Yes, Leave Without Saving',()=>{stop();then();}],['No, Go Back',null,true]]});
+}
+function toList(rows){
+  S.fresh = new Set(rows.map(r=>r.email));
+  S.pool = [...rows, ...S.pool]; S.added += rows.length; S.rows=[]; S.files=[];
+  go('list'); toast(rows.length ? `${rows.length} candidate${rows.length>1?'s':''} added` : 'Nothing new to add');
+}
+
+/* single */
+function startSingle(which){
+  S.form = {...SAMPLES[which], file: which==='dupe' ? 'theo_marsh_resume.pdf' : 'priya_raman_resume.pdf'};
+  S.shown = 0; S.errors = {}; go('reading');
+  later(()=>{ go('form'); const tick=()=>{ if(S.screen!=='form')return; S.shown++; render(); if(S.shown<NEED.length) later(tick,260); }; later(tick,260); },1100);
+}
+function chooseSample(){
+  modal({warn:true,title:'Choose a sample resume',text:'Pick one to see what the system does with it.',
+    buttons:[['Someone already in the pool',()=>startSingle('dupe')],['A new candidate',()=>startSingle('fresh'),true]]});
+}
+function addSingle(){
+  const f = S.form; S.errors = {};
+  ['name','email','phone','tz','exp'].forEach(k=>{ if(!f[k]) S.errors[k] = `${LABEL[k]} is required`; });
+  if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) S.errors.email = 'Enter a valid email';
+  if (Object.keys(S.errors).length) return render();
+  if (exists(f)) return duplicate(f.email, ()=>go('home'), null);
+  const {file, ...person} = f; toList([person]);
+}
+function duplicate(email, discard, back){
+  modal({title:'Duplicate Candidate Detected',extra:`<p>${esc(email)}</p>`,
+    text:'A candidate with this email address already exists in your system. Only one profile per email can be maintained.',
+    buttons:[['Continue Without Saving',discard],['Go Back',back,true]]});
+}
+
+/* bulk */
+function startBulk(){
+  stop();
+  S.files = [...FILES.map(name=>({name,state:'up'})), ...FAILED.map(([name,err])=>({name,err,state:'up'}))];
+  go('uploading');
+  const order = [...S.files];
+  [8,0,1,9,2,3,10,4,5,6,7].forEach((idx,n)=> later(()=>{
+    const f = order[idx];
+    f.state = f.err ? 'fail' : 'ok';
+    if (S.screen==='uploading' && S.files.includes(f)) render();
+  }, 700 + n*600));
+}
+function parse(){
+  const run = () => {
+    stop();
+    const ok = new Set(S.files.filter(f=>f.state==='ok').map(f=>f.name));
+    S.rows = PARSED.filter((_,i)=>ok.has(FILES[i])).map(p=>({...p}));
+    if (!S.rows.length) return toast('No uploaded resumes to parse');
+    S.parsed = 0; go('parsing');
+    const tick=()=>{ S.parsed++; if (S.parsed>=S.rows.length) return go('review'); render(); later(tick,280); };
+    later(tick,400);
+  };
+  if (S.files.some(f=>f.state!=='ok'))
+    modal({warn:true,title:'Only successfully uploaded resumes will be parsed.',text:'Files that are still uploading and failed files will not be parsed.',
+      buttons:[['Go Back'],['Proceed',run,true]]});
+  else run();
+}
+function confirmRows(){
+  S.edit = null; render();
+  const finish = rows => {
+    const dupe = rows.find(exists);
+    if (dupe) return duplicate(dupe.email, ()=>finish(rows.filter(r=>r!==dupe)), null);
+    toList(rows);
+  };
+  if (S.rows.some(missing))
+    modal({title:'Incomplete Candidate Information',text:'Some candidates are missing required information and won’t be added to this job. Please review and complete their details.',
+      buttons:[['Review Details'],['Add Valid Candidates Only',()=>finish(S.rows.filter(r=>!missing(r))),true]]});
+  else finish(S.rows);
+}
+
+/* csv */
+function csv(){
+  modal({warn:true,title:'Upload CSV',text:'Columns are matched to candidate fields before anything is saved.',
+    buttons:[['Cancel'],['Use sample CSV',()=>{ S.rows = PARSED.slice(0,6).map(p=>({...p})); go('review'); },true]]});
+}
+
+const ACT = {
+  mode: v => leave(()=>{ S.mode=v; go('home'); }),
+  restart: () => reset(S.mode),
+  pick: () => S.mode==='bulk' ? startBulk() : chooseSample(),
+  format: () => toast('The CSV template would download here'),
+  csv,
+  back: () => S.screen==='home' ? toast('This is the first step of the prototype') : leave(()=>go('home')),
+  clear: () => { NEED.forEach(k=>S.form[k]=''); S.shown=NEED.length; S.errors={}; render(); },
+  add: addSingle,
+  cancelup: () => { stop(); S.files = S.files.filter(f=>f.state!=='up'); S.files.length ? render() : go('home'); },
+  rmfile: v => { S.files = S.files.filter(f=>f.name!==v); S.files.length ? render() : go('home'); },
+  parse,
+  fix: v => { S.edit = v; render(); },
+  edit: v => { S.edit = S.edit===`${v}:*` ? null : `${v}:*`; render(); },
+  del: v => { (S.screen==='list'?S.pool:S.rows).splice(+v,1); S.edit=null; render(); },
+  resume: v => toast(`${v}'s resume would open here`),
+  confirm: confirmRows,
+  more: () => go('home'),
+  skip: () => {
+    if (S.added) return go('done');
+    modal({title:'Post Job Without Candidates?',text:'You haven’t added any candidates to this job posting. You can always add candidates later from the job dashboard.',
+      buttons:[['Add Candidates'],['Post Job Now',()=>{stop();go('done');},true]]});
+  },
+  submit: () => go('done')
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el && !el.disabled) ACT[el.dataset.a](el.dataset.v);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.f) { S.form[t.dataset.f] = t.value.trim(); delete S.errors[t.dataset.f]; }
+  if (t.dataset.k) (S.screen==='list'?S.pool:S.rows)[t.dataset.i][t.dataset.k] = t.value.trim();
+});
+// A single fixed cell saves itself on change or Enter. Deferred so a click elsewhere still lands.
+const saveCell = () => { if (S.edit && !S.edit.endsWith('*')) { S.edit=null; render(); } };
+document.addEventListener('change', e => { if (e.target.dataset.k) setTimeout(saveCell,150); });
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') close();
+  if (e.key==='Enter' && e.target.dataset.k) saveCell();
+});
+['dragover','drop'].forEach(type => document.addEventListener(type, e => {
+  e.preventDefault();
+  const zone = e.target.closest?.('#drop');
+  if (zone) zone.classList.toggle('over', type==='dragover');
+  if (zone && type==='drop') { const n = e.dataTransfer.files.length; if (n) S.mode = n>1 ? 'bulk' : 'single'; S.mode==='bulk' ? startBulk() : startSingle('fresh'); }
+}));
+document.addEventListener('dragleave', e => e.target.closest?.('#drop')?.classList.remove('over'));
+
+reset('single');
+</script>
+</body>
+</html>

@@ -883,6 +883,14 @@ export default function FlairXPage() {
             <p className="fx-sec-decision">Decision: Three separate flows over one universal one. Single, bulk, and CSV users have different mental models and different ways of failing.</p>
             <h2 className="fx-sec-title">What each upload path actually looks like.</h2>
 
+            <div className="fx-design-block">
+              <iframe
+                src="/flairx/prototype.html"
+                title="Interactive FlairX upload prototype"
+                loading="lazy"
+                style={{ width: '100%', height: 'min(94vh, 880px)', border: '1px solid rgba(0, 36, 72, 0.15)', borderRadius: 16 }}
+              />            </div>
+
             {[
               {
                 title: 'Single upload',
@@ -925,13 +933,10 @@ export default function FlairXPage() {
                 <h3 className="fx-design-title">{title}</h3>
                 {/* full-bleed: these are ~3600px composites and need every
                     pixel of width they can get before the lightbox */}
-                <CaseFigure
-                  src={img}
-                  alt={alt}
-                  caption={caption}
-                  width="full"
-                  frame="browser"
-                />
+                {/* single and bulk are covered by the live prototype above */}
+                {title === 'CSV upload' && (
+                  <CaseFigure src={img} alt={alt} caption={caption} width="full" frame="browser" />
+                )}
                 <ul className="fx-bullets fx-bullets-inline">
                   {bullets.map(item => <li key={item}>{item}</li>)}
                 </ul>

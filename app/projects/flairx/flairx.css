@@ -1270,3 +1270,6 @@
   margin-bottom: 16px !important;
 }
 
+
+/* All sections sit on plain white */
+.fx-page .fx-sec.fx-sec-alt, .fx-page .fx-sec.cs-band-tint { background: #ffffff !important; }
