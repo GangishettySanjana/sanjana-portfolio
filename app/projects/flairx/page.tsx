@@ -551,7 +551,7 @@ export default function FlairXPage() {
                 </div>
                 <div className="fx-smeta-item tools-col">
                   <span className="fx-smeta-k">Tools I work with</span>
-                  <span className="fx-smeta-v"><ToolsUsed /></span>
+                  <span className="fx-smeta-v"><ToolsUsed tools={['Claude', 'Figma', 'Cursor']} /></span>
                 </div>
               </div>
               <div className="fx-summary-cols">
@@ -618,7 +618,7 @@ export default function FlairXPage() {
                 { label: 'Role', value: 'Founding Product Designer' },
                 { label: 'Scope', value: 'Résumé parsing, bulk upload and CSV upload, with ATS integration designed for the next phase' },
                 { label: 'Team', value: 'Founder/CEO, product, frontend + backend engineers' },
-                { label: 'Timeline', value: '3 months: discovery sprint, design and testing, handoff' },
+                { label: 'Timeline', value: 'MVP shipped in 3 weeks, two months ahead of schedule' },
                 { label: 'Research', value: '6 recruiter interviews, 3 rounds of testing' },
               ]}
             />
