@@ -616,7 +616,7 @@ export default function FlairXPage() {
             <CaseSpecStrip
               items={[
                 { label: 'Role', value: 'Founding Product Designer' },
-                { label: 'Scope', value: 'Résumé parsing, bulk upload, ATS integration, all three at once' },
+                { label: 'Scope', value: 'Résumé parsing, bulk upload and CSV upload, with ATS integration designed for the next phase' },
                 { label: 'Team', value: 'Founder/CEO, product, frontend + backend engineers' },
                 { label: 'Timeline', value: '3 months: discovery sprint, design and testing, handoff' },
                 { label: 'Research', value: '6 recruiter interviews, 3 rounds of testing' },
@@ -710,9 +710,6 @@ export default function FlairXPage() {
               ))}
             </div>
 
-            <CaseQuote attribution="Recruiter, from 6 structured interviews during a 2-week discovery sprint, before any design work began.">
-              &ldquo;Why am I entering the same information again and again?&rdquo;
-            </CaseQuote>
 
             {/* The baseline, in the recruiter's own screen */}
             <CaseBeforeAfter
@@ -746,20 +743,6 @@ export default function FlairXPage() {
               ))}
             </div>
 
-            <div className="fx-before-row">
-              <img src={FX.beforeMockup} alt="The original upload flow before the redesign" className="fx-before-img" />
-              <div style={{ flex: 1 }}>
-                <span className="fx-before-label">Before</span>
-                <ul className="fx-bullets">
-                  {[
-                    'Scheduling started before anyone had finished entering the data',
-                    'No feedback while files were processing. You uploaded and waited.',
-                    'Errors showed up at the end, after all the work was already done',
-                    'Every field typed by hand, every time',
-                  ].map(item => <li key={item}>{item}</li>)}
-                </ul>
-              </div>
-            </div>
             </Reveal>
           </div>
         </section>
@@ -790,8 +773,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">04 · Design Decisions</p>
-            <p className="fx-sec-decision">Decision: Correct instead of create. Review AI output instead of filling blank fields. That single shift changed the entire interaction model.</p>
-            <h2 className="fx-sec-title">The four calls that actually mattered.</h2>
+            <h2 className="fx-sec-title">Four design decisions</h2>
             <p className="fx-hero-sub" style={{ marginBottom: 40 }}>
               The obvious fix looked like a cleaner form. It wasn&apos;t the problem, and testing it is what proved that.
             </p>
@@ -826,47 +808,43 @@ export default function FlairXPage() {
               {[
                 {
                   num: '01',
-                  title: 'AI-first, not manual-first',
-                  what: 'Upload a résumé, the system fills in the fields. You review what it got. You are not starting from a blank form.',
-                  why: "If I hand you a pre-filled form and ask you to check it, that is a completely different job than handing you a blank one. You're correcting instead of creating. That shift matters more than it sounds.",
-                  diff: "I'd want to test what happens when the AI gets a field wrong. Does a wrong pre-fill feel worse than a blank? I don't actually know. That needs real data.",
+                  title: 'AI-assisted form filling',
+                  what: "The résumé fills in the form, and you check it.",
+                  why: "Correcting is a different job from starting with a blank.",
+                  diff: "Test whether a wrong pre-fill feels worse than a blank one.",
                 },
                 {
                   num: '02',
-                  title: 'One page, not multiple screens',
-                  what: 'Upload, review, confirm. All one page. No back button, no losing your place.',
-                  why: 'Multiple screens failed in testing. People lost track of where they were and what was left. One long page with a clear sense of progress worked better.',
-                  diff: "I'd want to test this with someone doing 100+ candidates in a session. At that volume, a page that long might get exhausting. A stepper could work better. I haven't tested it at that scale.",
+                  title: 'Everything on one page',
+                  what: "Upload, review and confirm happen on the same page.",
+                  why: "In testing, people lost their place across multiple screens.",
+                  diff: "Test how this holds up at higher volume.",
                 },
                 {
                   num: '03',
-                  title: 'Bulk as a first-class workflow',
-                  what: 'Bulk upload has its own dedicated flow: parsing progress in real time, a summary table, inline editing for anything the AI missed.',
-                  why: "In the old system it was an afterthought. It lost data and gave you no feedback while it was working. Recruiters doing high-volume hiring needed it to actually be reliable.",
-                  diff: "Parsing everything synchronously blocks the UI on large batches. I'd look at async processing with a notification when it finishes so recruiters can do something else while they wait.",
+                  title: 'A separate flow for bulk upload',
+                  what: "Its own flow, with live progress and editing in the table.",
+                  why: "The old version lost data and gave no feedback.",
+                  diff: "Process large batches in the background and notify when done.",
                 },
                 {
                   num: '04',
-                  title: 'Errors where they happen',
-                  what: 'If a field is wrong or missing, it shows in the review table right where the problem is. Nothing blocks you until you have actually seen the issue.',
-                  why: "A separate error screen means stopping, reading a list, then going back. Inline means you fix the phone number while you're looking at that row. Much less switching around.",
-                  diff: "I'd add undo for dismissed warnings. Recruiters close things by accident, and right now the only way to get that back is to reprocess the whole file.",
+                  title: 'Fixing missing details in place',
+                  what: "Missing or wrong fields are flagged in the review table.",
+                  why: "You fix it while looking at the row, with less switching.",
+                  diff: "Add undo for dismissed warnings.",
                 },
               ].map(({ num, title, what, why, diff }, i) => (
                 <div key={num} className="fx-decision" style={{ '--i': i } as React.CSSProperties}>
                   <div className="fx-decision-num">{num}</div>
                   <div className="fx-decision-body">
                     <h3>{title}</h3>
-                    {[
-                      { label: 'What I did',              text: what },
-                      { label: 'Why',                     text: why  },
-                      { label: "What I'd do differently", text: diff },
-                    ].map(({ label, text }) => (
-                      <div key={label} className="fx-dblock">
-                        <span className="fx-dblock-label">{label}</span>
-                        <p>{text}</p>
-                      </div>
-                    ))}
+                    <div className="fx-dblock"><p>{what}</p></div>
+                    <div className="fx-dblock"><p><strong>Why:</strong> {why}</p></div>
+                    <details className="fx-more">
+                      <summary>What I&rsquo;d do differently</summary>
+                      <p>{diff}</p>
+                    </details>
                   </div>
                 </div>
               ))}
@@ -880,8 +858,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">05 · Final Designs</p>
-            <p className="fx-sec-decision">Decision: Three separate flows over one universal one. Single, bulk, and CSV users have different mental models and different ways of failing.</p>
-            <h2 className="fx-sec-title">What each upload path actually looks like.</h2>
+            <h2 className="fx-sec-title">The final designs</h2>
 
             <div className="fx-design-block">
               <iframe
@@ -891,31 +868,26 @@ export default function FlairXPage() {
                 style={{ width: '100%', height: 'min(94vh, 880px)', border: '1px solid rgba(0, 36, 72, 0.15)', borderRadius: 16 }}
               />            </div>
 
+            <div className="fx-design-block">
+              <h3 className="fx-design-title">Single vs bulk upload</h3>
+              <table className="fx-compare">
+                <thead>
+                  <tr><th scope="col"><span className="fx-sr">What differs</span></th><th scope="col">Single upload</th><th scope="col">Bulk upload</th></tr>
+                </thead>
+                <tbody>
+                  {[
+                    ['What you drop in', 'One résumé', 'A batch of résumés, all processed at once'],
+                    ['What the system does', 'Fills in the fields from the résumé', 'Shows parsing progress in real time as files come through'],
+                    ['How you review', 'One page: upload, review, confirm', 'A review table, with incomplete fields shown inline'],
+                    ['How you fix mistakes', 'Fix what it missed. You are editing, not entering from scratch', 'Fix errors directly in the table, no separate forms'],
+                  ].map(([label, single, bulk]) => (
+                    <tr key={label}><th scope="row">{label}</th><td>{single}</td><td>{bulk}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
             {[
-              {
-                title: 'Single upload',
-                img: FX.singleUpload,
-                alt: 'Single upload flow shown across three steps: drop the résumé, review the parsed fields, confirm the candidate',
-                caption: 'Upload, review, confirm on one page. The recruiter is editing what the AI extracted, not typing from scratch.',
-                bullets: [
-                  'Drop in a résumé, the system fills in the fields',
-                  'Review what it got right. Fix what it missed.',
-                  'One page: upload, review, confirm',
-                  'You are editing, not entering from scratch',
-                ],
-              },
-              {
-                title: 'Bulk upload',
-                img: FX.bulkUpload,
-                alt: 'Bulk upload flow showing a batch of résumés parsing in real time into a reviewable table',
-                caption: 'Parsing progress is visible per file, and incomplete fields are fixed inline in the table rather than in a separate form.',
-                bullets: [
-                  'Drop in a batch of résumés, all processed at once',
-                  'Parsing progress shows in real time as files come through',
-                  'Incomplete fields show inline in the review table',
-                  'Fix errors directly in the table, no separate forms',
-                ],
-              },
               {
                 title: 'CSV upload',
                 img: FX.csvUpload,
@@ -933,10 +905,7 @@ export default function FlairXPage() {
                 <h3 className="fx-design-title">{title}</h3>
                 {/* full-bleed: these are ~3600px composites and need every
                     pixel of width they can get before the lightbox */}
-                {/* single and bulk are covered by the live prototype above */}
-                {title === 'CSV upload' && (
-                  <CaseFigure src={img} alt={alt} caption={caption} width="full" frame="browser" />
-                )}
+                <CaseFigure src={img} alt={alt} caption={caption} width="full" frame="browser" />
                 <ul className="fx-bullets fx-bullets-inline">
                   {bullets.map(item => <li key={item}>{item}</li>)}
                 </ul>
@@ -951,7 +920,6 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">06 · Edge Cases</p>
-            <p className="fx-sec-decision">Decision: Design the failure states before the happy path. In high-volume hiring, something always breaks.</p>
             <h2 className="fx-sec-title">Real hiring doesn&apos;t go smoothly. The system had to be ready for that.</h2>
 
             <div style={{ marginBottom: 48 }}>
@@ -1007,7 +975,7 @@ export default function FlairXPage() {
                     title: 'Empty pipeline warning',
                     bullets: [
                       'Fires if you try to post a job with no candidates',
-                      'Makes you add at least one candidate first',
+                      'Lets you add candidates first, or post the job without them',
                       'A simple check that catches an embarrassing mistake',
                     ],
                   },
@@ -1049,7 +1017,7 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">07 · Impact</p>
-            <h2 className="fx-sec-title">It shipped, it worked, and it changed how the team hired.</h2>
+            <h2 className="fx-sec-title">Results</h2>
 
             {/* the numbers pop on the accent before the detail below */}
             <CaseStats
@@ -1138,7 +1106,6 @@ export default function FlairXPage() {
           <div className="fx-container">
             <Reveal>
             <p className="fx-sec-label">09 · Reflection</p>
-            <p className="fx-sec-decision">Decision: Hide the confidence score. Visible AI certainty added anxiety without adding anything actionable.</p>
             <h2 className="fx-sec-title">The hardest design call was knowing when to stay quiet.</h2>
 
             <div className="fx-prose">

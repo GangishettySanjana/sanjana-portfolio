@@ -1273,3 +1273,27 @@
 
 /* All sections sit on plain white */
 .fx-page .fx-sec.fx-sec-alt, .fx-page .fx-sec.cs-band-tint { background: #ffffff !important; }
+
+/* Single vs bulk comparison */
+.fx-compare { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15px; line-height: 1.5; }
+.fx-compare th, .fx-compare td { padding: 14px 18px; text-align: start; vertical-align: top; border-top: 1px solid var(--border); }
+.fx-compare thead th { border-top: 0; font-weight: 600; background: #f7f9fc; }
+.fx-compare tbody th { width: 24%; font-weight: 600; }
+.fx-compare td { width: 38%; border-left: 1px solid var(--border); }
+.fx-compare thead th + th { border-left: 1px solid var(--border); }
+.fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 640px) { .fx-compare { font-size: 12.5px; } .fx-compare th, .fx-compare td { padding: 10px 8px; } }
+
+/* Shorter decision cards */
+.fx-page .fx-decision-body .fx-dblock { margin-bottom: 8px; }
+.fx-page .fx-decision-body .fx-dblock p { font-weight: 400; }
+.fx-page .fx-decision-body .fx-dblock strong { font-weight: 600; }
+.fx-more summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; color: #2f6bd6; }
+.fx-more summary::-webkit-details-marker { display: none; }
+.fx-more summary::before { content: "+ "; }
+.fx-more[open] summary::before { content: "\2212  "; }
+.fx-more p { margin-top: 6px; font-size: 15px; }
+
+/* One divider between the ruled-out ideas and the decisions */
+.fx-page .fx-decisions-list { border-top: 0; padding-top: 0; }
+.fx-page .fx-ruled-out { margin-bottom: 40px; border-bottom: 0; padding-bottom: 0; }
